@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="kn">
 <head>
@@ -15,7 +16,7 @@
   <style>
     :root {
       --font-kn: 'Anek Kannada', 'Noto Sans Kannada', sans-serif;
-      --title-size: 27px;
+      --title-size: 38px;
       --body-size: 15px;
       --sign-size: 56px;
       --sheet-pad-v: 13mm;
@@ -348,13 +349,14 @@
 
     .school-name {
       font-size: var(--title-size);
-      font-weight: 800;
+      font-weight: 900;
+      letter-spacing: -0.015em;
       color: var(--accent);
-      line-height: 1.2;
+      line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
-      margin: 2px auto 3px;
+      text-overflow: clip;
+      margin: 4px auto 5px;
       max-width: 100%;
       outline: none;
     }
@@ -622,6 +624,10 @@
         overflow: visible !important;
       }
 
+      .sheet .school-name {
+        font-size: clamp(30px, var(--title-size), 46px) !important;
+      }
+
       .emblem-placeholder {
         display: none !important;
       }
@@ -813,7 +819,7 @@
         preset: 'normal',
         theme: 'blue',
         font: "'Anek Kannada', 'Noto Sans Kannada', sans-serif",
-        titleSize: 27,
+        titleSize: 38,
         bodySize: 15,
         signSize: 56,
         margin: 'normal',
@@ -923,9 +929,11 @@
 
       function fitSchoolTitleSingleLine() {
         const el = els.schoolName;
-        el.style.fontSize = state.titleSize + 'px';
-        let size = state.titleSize;
-        while (el.scrollWidth > el.clientWidth + 1 && size > 15) {
+        const targetSize = Math.max(20, Math.min(52, Number(state.titleSize) || 38));
+        el.style.fontSize = targetSize + 'px';
+        let size = targetSize;
+        const minSize = window.matchMedia && window.matchMedia('print').matches ? 28 : 20;
+        while (el.scrollWidth > el.clientWidth + 1 && size > minSize) {
           size -= 0.5;
           el.style.fontSize = size + 'px';
         }
@@ -1093,7 +1101,13 @@
       });
 
       document.getElementById('titleMinus').addEventListener('click', () => {
-        state.titleSize = Math.max(18, state.titleSize - 1.5);
+        state.titleSize = Math.max(20, state.titleSize - 2);
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('titlePlus').addEventListener('click', () => {
+        state.titleSize = Math.min(52, state.titleSize + 2);
         saveState();
         renderAll();
       });
@@ -1222,7 +1236,7 @@
                 '.sheet{width:190mm;min-height:277mm;padding:6mm 8mm;margin:0 auto;display:flex;flex-direction:column;zoom:' + zoomVal + ';transform:none!important;}' +
                 '.letter-header{text-align:center;padding-bottom:8px;border-bottom:2.2px solid ' + accentVal + ';margin-bottom:10px;}' +
                 '.emblem-wrap{display:flex;justify-content:center;margin-bottom:4px;}.emblem-img{width:66px;height:66px;object-fit:contain;}.emblem-placeholder{display:none;}' +
-                '.school-name{font-size:' + state.titleSize + 'px;font-weight:800;white-space:nowrap;color:' + accentVal + ';}' +
+                '.school-name{font-size:' + Math.max(30, Math.min(46, state.titleSize)) + 'px;font-weight:900;letter-spacing:-0.015em;line-height:1.15;white-space:nowrap;color:' + accentVal + ';}' +
                 '.ref-date-row{display:flex;justify-content:space-between;padding:6px 0 10px;border-bottom:1px solid #cbd5e1;margin-bottom:12px;font-weight:700;}' +
                 '.body-area{flex:1;white-space:pre-wrap;font-size:' + state.bodySize + 'px;line-height:1.75;}' +
                 '.sign-section{display:flex;justify-content:flex-end;margin-top:14px;}.sign-box{width:220px;text-align:center;}.sign-img{max-height:' + state.signSize + 'px;mix-blend-mode:multiply;}.sign-line{border-top:1px solid #334155;padding-top:4px;font-weight:700;}' +
@@ -1361,3 +1375,4 @@
   </script>
 </body>
 </html>
+```
