@@ -15,7 +15,7 @@
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 
-  <style>
+  <style id="appStyles">
     :root {
       --font-kn: 'Noto Sans Kannada', 'Anek Kannada', sans-serif;
       --title-size: 38px;
@@ -25,6 +25,9 @@
       --sheet-pad-h: 10mm;
       --preview-scale: 1;
       --print-margin: 10mm;
+      --photo-aspect: 16 / 10;
+      --photo-gap: 8px;
+      --body-min-h: 112mm;
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
       --ink: #0f172a;
@@ -404,6 +407,63 @@
       border: 1px solid #e2e8f0;
     }
 
+    .sheet.fit-one-page {
+      max-height: 297mm;
+      overflow: hidden;
+    }
+
+    /* Compact mode when photos are uploaded and auto-fit one page is active */
+    .sheet.photo-one-page {
+      --body-min-h: 36mm;
+      --photo-gap: 5px;
+    }
+
+    .sheet.photo-one-page .letter-header {
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+    }
+
+    .sheet.photo-one-page .ref-date-row {
+      padding: 4px 2px 6px;
+      margin-bottom: 6px;
+    }
+
+    .sheet.photo-one-page .subject-row {
+      padding: 3px 2px 5px;
+      margin-bottom: 5px;
+    }
+
+    .sheet.photo-one-page .body-area {
+      line-height: 1.5;
+    }
+
+    .sheet.photo-one-page .activities-section {
+      margin-top: 6px;
+      padding-top: 5px;
+    }
+
+    .sheet.photo-one-page .sign-section {
+      margin-top: 7px;
+      padding-top: 3px;
+    }
+
+    .sheet.photo-one-page .letter-footer {
+      margin-top: 6px;
+      padding-top: 4px;
+    }
+
+    .sheet.photo-density-6 {
+      --photo-aspect: 16 / 8.5;
+      --photo-gap: 5px;
+      --body-min-h: 24mm;
+    }
+
+    .sheet.photo-density-8 {
+      --photo-aspect: 16 / 7.5;
+      --photo-gap: 4px;
+      --body-min-h: 18mm;
+    }
+
     /* Letterhead Header */
     .letter-header {
       text-align: center;
@@ -416,15 +476,16 @@
 
     .header-top {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 6px;
       min-width: 0;
     }
 
     .header-emblem {
-      width: 52px;
-      height: 52px;
+      width: 64px;
+      height: 64px;
       object-fit: contain;
       mix-blend-mode: multiply;
       flex: 0 0 auto;
@@ -535,7 +596,7 @@
     /* Editable Body */
     .body-area {
       flex: 1 0 auto;
-      min-height: 112mm;
+      min-height: var(--body-min-h);
       font-size: var(--body-size);
       line-height: 1.75;
       color: #0f172a;
@@ -553,7 +614,7 @@
       color: #94a3b8;
     }
 
-    /* 2-Column Activity Photo Grid (4 / 6 / 8 slots, space-collapsing) */
+    /* Activity Photo Grid (2 / 4 / 6 / 8 slots, space-collapsing) */
     .activities-section {
       margin-top: 10px;
       padding-top: 8px;
@@ -574,7 +635,11 @@
     .activities-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: var(--photo-gap);
+    }
+
+    .activities-grid.cols-1 {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .activity-card {
@@ -601,7 +666,7 @@
     .activity-media {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: var(--photo-aspect);
       overflow: hidden;
       border-radius: 6px;
       background: #e2e8f0;
@@ -660,8 +725,8 @@
       font-size: 12px;
       font-weight: 700;
       color: #1e293b;
-      padding: 3px 4px;
-      min-height: 18px;
+      padding: 2px 4px;
+      min-height: 16px;
     }
 
     .activity-caption:empty::before {
@@ -789,7 +854,7 @@
     .preview-scale-box {
       position: relative;
       flex: 0 0 auto;
-      overflow: visible;
+      overflow: hidden;
       border-radius: 6px;
       background: #ffffff;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
@@ -953,6 +1018,15 @@
         -webkit-print-color-adjust: exact !important;
       }
 
+      .sheet.fit-one-page {
+        max-height: 272mm !important;
+        overflow: hidden !important;
+      }
+
+      .sheet.print-scaled-one-page {
+        transform-origin: top left !important;
+      }
+
       .letter-header,
       .ref-date-row,
       .subject-row,
@@ -1014,6 +1088,7 @@
       </div>
       <div class="quick-actions">
         <button type="button" class="btn btn-primary" id="btnPrintNow">🖨️ ಮುದ್ರಣ</button>
+        <button type="button" class="btn" id="btnOpenPreview">👁️ ವೀಕ್ಷಣೆ</button>
         <button type="button" class="btn" id="btnStandalonePrint">🗗 ಹೊಸ ಟ್ಯಾಬ್</button>
         <button type="button" class="btn" id="btnQuickPdf">📄 PDF ಡೌನ್‌ಲೋಡ್</button>
         <button type="button" class="btn btn-wa" id="btnOpenWa">💬 ವಾಟ್ಸಾಪ್ PDF</button>
@@ -1059,7 +1134,7 @@
           <button type="button" class="btn btn-toggle on" data-toggle="footer">ಕೆಳಗಿನ ವಿಳಾಸ</button>
         </div>
 
-        <!-- Row 2: Title Size (22-52px, default 38px), Body Size, Margins, Standalone Print -->
+        <!-- Row 2: Title Size, Body Size, Margins, One-Page Controls, Standalone Print -->
         <div class="toolbar-row" data-row="2">
           <span class="row-tag">ಸಾಲು 2</span>
           <span class="ctrl-label">ಶೀರ್ಷಿಕೆ (22–52px):</span>
@@ -1078,10 +1153,11 @@
           </select>
 
           <button type="button" class="btn btn-toggle off" id="btnFitOnePage">1 ಪುಟಕ್ಕೆ ಹೊಂದಿಸಿ</button>
+          <button type="button" class="btn btn-toggle on" id="btnAutoFitPhotoOnePage">ಫೋಟೋ ಇದ್ರೂ 1 ಪುಟ</button>
           <button type="button" class="btn" id="btnStandalonePrintRow">🗗 ಹೊಸ ಟ್ಯಾಬ್ ಮುದ್ರಣ</button>
         </div>
 
-        <!-- Row 3: Emblem & HM Signature (multiply), 4/6/8 Activity Photo Slots, Save & Reset -->
+        <!-- Row 3: Emblem & HM Signature, 2/4/6/8 Activity Photo Slots, Save & Reset -->
         <div class="toolbar-row" data-row="3">
           <span class="row-tag">ಸಾಲು 3</span>
           <button type="button" class="btn" id="btnUploadEmblem">ಲಾಂಛನ</button>
@@ -1096,6 +1172,7 @@
 
           <span class="ctrl-label">ಸ್ಲಾಟ್:</span>
           <select class="ctrl" id="photoSlotsSelect">
+            <option value="2">2</option>
             <option value="4" selected>4</option>
             <option value="6">6</option>
             <option value="8">8</option>
@@ -1155,7 +1232,7 @@
           <!-- Editable Body -->
           <div class="body-area" id="letterBody" contenteditable="true" spellcheck="false"></div>
 
-          <!-- 2-Column 4/6/8 Space-Collapsing Activity Photo Grid -->
+          <!-- 2/4/6/8 Space-Collapsing Activity Photo Grid -->
           <section class="activities-section" id="activitiesSection">
             <div class="activities-title" id="activitiesTitle" contenteditable="true" spellcheck="false">
               ಶಾಲಾ ಚಟುವಟಿಕೆಗಳ ಛಾಯಾಚಿತ್ರಗಳು
@@ -1224,7 +1301,8 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v5';
+      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v6';
+      const VALID_SLOTS = [2, 4, 6, 8];
 
       const PRESETS = {
         normal: {
@@ -1251,6 +1329,7 @@
         signSize: 56,
         margin: 'normal',
         fitOnePage: false,
+        autoFitPhotoOnePage: true,
         photoSlots: 4,
         showEmptySlots: false,
         toggles: {
@@ -1289,8 +1368,13 @@
         return JSON.parse(JSON.stringify(DEFAULTS));
       }
 
+      function normalizeSlotCount(val) {
+        const n = Number(val);
+        return VALID_SLOTS.includes(n) ? n : 4;
+      }
+
       function normalizeActivities(list, count) {
-        const limit = [4, 6, 8].includes(Number(count)) ? Number(count) : 4;
+        const limit = normalizeSlotCount(count);
         const out = [];
         for (let i = 0; i < limit; i++) {
           const item = (Array.isArray(list) && list[i]) || {};
@@ -1308,7 +1392,7 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return cloneDefaults();
           const parsed = JSON.parse(raw);
-          const photoSlots = [4, 6, 8].includes(Number(parsed.photoSlots)) ? Number(parsed.photoSlots) : 4;
+          const photoSlots = normalizeSlotCount(parsed.photoSlots);
           const titleSize = Math.min(52, Math.max(22, Number(parsed.titleSize) || DEFAULTS.titleSize));
           return {
             ...cloneDefaults(),
@@ -1316,6 +1400,7 @@
             toolbarCollapsed: typeof parsed.toolbarCollapsed === 'boolean' ? parsed.toolbarCollapsed : true,
             titleSize,
             photoSlots,
+            autoFitPhotoOnePage: typeof parsed.autoFitPhotoOnePage === 'boolean' ? parsed.autoFitPhotoOnePage : true,
             showEmptySlots: Boolean(parsed.showEmptySlots),
             activities: normalizeActivities(parsed.activities, photoSlots),
             toggles: { ...DEFAULTS.toggles, ...(parsed.toggles || {}) }
@@ -1337,6 +1422,7 @@
         themeSelect: document.getElementById('themeSelect'),
         marginSelect: document.getElementById('marginSelect'),
         btnFitOnePage: document.getElementById('btnFitOnePage'),
+        btnAutoFitPhotoOnePage: document.getElementById('btnAutoFitPhotoOnePage'),
         photoSlotsSelect: document.getElementById('photoSlotsSelect'),
         btnShowEmptySlots: document.getElementById('btnShowEmptySlots'),
         sheetStage: document.getElementById('sheetStage'),
@@ -1368,6 +1454,10 @@
         signSub: document.getElementById('signSub'),
         signInput: document.getElementById('signInput'),
         letterFooter: document.getElementById('letterFooter'),
+        previewModal: document.getElementById('previewModal'),
+        previewStage: document.getElementById('previewStage'),
+        previewScaleBox: document.getElementById('previewScaleBox'),
+        previewSheetHost: document.getElementById('previewSheetHost'),
         waModal: document.getElementById('waModal'),
         waPhone: document.getElementById('waPhone'),
         waMessage: document.getElementById('waMessage'),
@@ -1375,6 +1465,15 @@
         waDirectLink: document.getElementById('waDirectLink'),
         toast: document.getElementById('toast')
       };
+
+      function getUploadedPhotoCount() {
+        return normalizeActivities(state.activities, state.photoSlots).filter((a) => a.photo && !a.collapsed).length;
+      }
+
+      function shouldFitOnePage() {
+        if (state.fitOnePage) return true;
+        return state.autoFitPhotoOnePage && state.toggles.activities && getUploadedPhotoCount() > 0;
+      }
 
       function showToast(msg) {
         if (!els.toast) return;
@@ -1432,6 +1531,15 @@
         }
       }
 
+      function applyPhotoPageMode(sheetEl) {
+        const photoCount = getUploadedPhotoCount();
+        const activePhotoFit = state.autoFitPhotoOnePage && state.toggles.activities && photoCount > 0;
+        sheetEl.classList.toggle('photo-one-page', activePhotoFit);
+        sheetEl.classList.toggle('photo-density-6', activePhotoFit && photoCount >= 5 && photoCount <= 6);
+        sheetEl.classList.toggle('photo-density-8', activePhotoFit && photoCount >= 7);
+        sheetEl.classList.toggle('fit-one-page', !!state.fitOnePage);
+      }
+
       function updatePreviewScale() {
         const stageWidth = els.sheetStage.clientWidth || window.innerWidth;
         const availWidth = Math.max(220, stageWidth - 8);
@@ -1444,10 +1552,25 @@
         els.sheetScaleBox.style.height = Math.round(rawHeight * scale) + 'px';
       }
 
+      function updateModalPreviewScale() {
+        if (!els.previewModal.classList.contains('open')) return;
+        const hostSheet = els.previewSheetHost.querySelector('.sheet');
+        if (!hostSheet) return;
+        const stageW = els.previewStage.clientWidth || window.innerWidth;
+        const availW = Math.max(220, stageW - 24);
+        const sheetW = hostSheet.offsetWidth || 718;
+        const scale = Math.min(1, availW / sheetW);
+        const sheetH = hostSheet.scrollHeight || 1047;
+        els.previewSheetHost.style.transform = 'scale(' + scale.toFixed(4) + ')';
+        els.previewScaleBox.style.width = Math.round(sheetW * scale) + 'px';
+        els.previewScaleBox.style.height = Math.round(sheetH * scale) + 'px';
+      }
+
       function renderActivitiesGrid() {
         state.activities = normalizeActivities(state.activities, state.photoSlots);
         els.activitiesGrid.innerHTML = '';
         let visibleCount = 0;
+        let uploadedVisibleCount = 0;
 
         state.activities.forEach((item, idx) => {
           const card = document.createElement('div');
@@ -1456,7 +1579,10 @@
           if (item.collapsed) classes.push('is-collapsed');
           card.className = classes.join(' ');
 
-          if (item.photo && !item.collapsed) visibleCount += 1;
+          if (item.photo && !item.collapsed) {
+            visibleCount += 1;
+            uploadedVisibleCount += 1;
+          }
           if (!item.photo && !item.collapsed && state.showEmptySlots) visibleCount += 1;
 
           const media = document.createElement('div');
@@ -1514,6 +1640,7 @@
           els.activitiesGrid.appendChild(card);
         });
 
+        els.activitiesGrid.classList.toggle('cols-1', uploadedVisibleCount === 1 && !state.showEmptySlots);
         els.activitiesSection.classList.toggle('hidden', !state.toggles.activities || visibleCount === 0);
       }
 
@@ -1535,6 +1662,8 @@
         els.marginSelect.value = state.margin;
         els.btnFitOnePage.classList.toggle('on', !!state.fitOnePage);
         els.btnFitOnePage.classList.toggle('off', !state.fitOnePage);
+        els.btnAutoFitPhotoOnePage.classList.toggle('on', !!state.autoFitPhotoOnePage);
+        els.btnAutoFitPhotoOnePage.classList.toggle('off', !state.autoFitPhotoOnePage);
         els.photoSlotsSelect.value = String(state.photoSlots);
 
         els.btnShowEmptySlots.classList.toggle('on', !!state.showEmptySlots);
@@ -1588,10 +1717,12 @@
         }
 
         renderActivitiesGrid();
+        applyPhotoPageMode(els.letterSheet);
 
         requestAnimationFrame(() => {
           fitSchoolTitle();
           updatePreviewScale();
+          updateModalPreviewScale();
         });
       }
 
@@ -1710,6 +1841,13 @@
         renderAll();
       });
 
+      els.btnAutoFitPhotoOnePage.addEventListener('click', () => {
+        state.autoFitPhotoOnePage = !state.autoFitPhotoOnePage;
+        saveState(false);
+        renderAll();
+        showToast(state.autoFitPhotoOnePage ? 'ಫೋಟೋ ಇದ್ರೂ 1 ಪುಟದಲ್ಲಿ ಹೊಂದಿಸಲಾಗುವುದು.' : 'ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ಪುಟ ವಿಸ್ತರಿಸಲಾಗುವುದು.');
+      });
+
       // Emblem
       document.getElementById('btnUploadEmblem').addEventListener('click', () => els.emblemInput.click());
       els.emblemInput.addEventListener('change', (e) => {
@@ -1765,9 +1903,7 @@
       }
 
       els.photoSlotsSelect.addEventListener('change', () => {
-        const nextCount = [4, 6, 8].includes(Number(els.photoSlotsSelect.value))
-          ? Number(els.photoSlotsSelect.value)
-          : 4;
+        const nextCount = normalizeSlotCount(els.photoSlotsSelect.value);
         state.photoSlots = nextCount;
         state.activities = normalizeActivities(state.activities, nextCount);
         saveState(false);
@@ -1852,7 +1988,35 @@
         showToast('ಲೆಟರ್‌ಪ್ಯಾಡ್ ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
       });
 
-      // Direct Print & Standalone Tab Fallback (No Print Preview Modal)
+      // Print Preview Modal Controls
+      function openPrintPreview() {
+        const clone = buildCleanSheetClone();
+        applyPhotoPageMode(clone);
+        els.previewSheetHost.innerHTML = '';
+        els.previewSheetHost.appendChild(clone);
+        els.previewModal.classList.add('open');
+        requestAnimationFrame(updateModalPreviewScale);
+      }
+
+      function closePrintPreview() {
+        els.previewModal.classList.remove('open');
+      }
+
+      document.getElementById('btnOpenPreview').addEventListener('click', openPrintPreview);
+      document.getElementById('btnClosePreview').addEventListener('click', closePrintPreview);
+      document.getElementById('btnPreviewPrint').addEventListener('click', () => {
+        closePrintPreview();
+        triggerDirectPrint();
+      });
+      document.getElementById('btnPreviewPdf').addEventListener('click', downloadPdf);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && els.previewModal.classList.contains('open')) {
+          closePrintPreview();
+        }
+      });
+
+      // Direct Print & Standalone Tab Fallback
       function buildCleanSheetClone() {
         const clone = els.letterSheet.cloneNode(true);
         clone.style.transform = 'none';
@@ -1875,17 +2039,15 @@
         const clone = buildCleanSheetClone();
         clone.style.width = '190mm';
         clone.style.minHeight = '0';
-        const styleNodes = Array.from(document.querySelectorAll('style'))
-          .map((s) => '<style>' + s.textContent + '</style>')
-          .join('\n');
+        applyPhotoPageMode(clone);
+
+        const appStyleEl = document.getElementById('appStyles');
+        const styleCss = appStyleEl ? appStyleEl.textContent : '';
         const fontLinks = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
           .map((l) => '<link rel="stylesheet" href="' + l.href + '" />')
           .join('\n');
         const marginV = state.margin === 'tight' ? '7mm' : state.margin === 'wide' ? '16mm' : '10mm';
         const marginH = state.margin === 'tight' ? '8mm' : state.margin === 'wide' ? '16mm' : '10mm';
-        const fitStyle = state.fitOnePage
-          ? '.sheet{max-height:272mm;overflow:hidden;}'
-          : '';
         const rootVars = [
           '--font-kn:' + state.font,
           '--title-size:' + state.titleSize + 'px',
@@ -1895,16 +2057,23 @@
           '--sheet-pad-h:' + marginH
         ].join(';');
 
+        const autoScaleScript = shouldFitOnePage()
+          ? [
+              'var s=document.querySelector(".sheet");',
+              'if(s){var maxH=277*3.7795;var h=s.scrollHeight;if(h>maxH){var k=(maxH/h).toFixed(4);s.style.transform="scale("+k+")";s.style.transformOrigin="top left";}}'
+            ].join('')
+          : '';
+
         return [
           '<!DOCTYPE html><html lang="kn"><head><meta charset="UTF-8" />',
           '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
           '<title>' + escapeHtmlTitle(state.schoolName) + '</title>',
           fontLinks,
-          styleNodes,
-          '<style>:root{' + rootVars + '} @page{size:A4 portrait;margin:10mm;} ' + fitStyle + ' .quick-print-bar,.toolbar-wrap,.modal-backdrop,.ambient-bg,.toast{display:none!important;} body{background:#fff!important;margin:0;padding:0;}</style>',
+          '<style>' + styleCss + '</style>',
+          '<style>:root{' + rootVars + '} @page{size:A4 portrait;margin:10mm;} .quick-print-bar,.toolbar-wrap,.preview-modal,.modal-backdrop,.ambient-bg,.toast{display:none!important;} body{background:#fff!important;margin:0;padding:0;}</style>',
           '</head><body data-theme="' + escapeHtmlTitle(state.theme) + '">',
           clone.outerHTML,
-          '<script>window.addEventListener("load",function(){setTimeout(function(){window.print();},260);});<\/script>',
+          '<script>window.addEventListener("load",function(){' + autoScaleScript + 'setTimeout(function(){window.print();},280);});<\/script>',
           '</body></html>'
         ].join('');
       }
@@ -1925,8 +2094,10 @@
           return true;
         }
         try {
-          const dataUrl = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
-          const opened = window.open(dataUrl, '_blank');
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const opened = window.open(url, '_blank');
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
           if (opened) {
             showToast('ಹೊಸ ಮುದ್ರಣ ಟ್ಯಾಬ್ ತೆರೆಯಲಾಗಿದೆ.');
             return true;
@@ -1939,20 +2110,21 @@
       function triggerDirectPrint() {
         if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
         applyMargins();
-        const prevTransform = els.letterSheet.style.transform;
-        const prevMaxH = els.letterSheet.style.maxHeight;
-        const prevOverflow = els.letterSheet.style.overflow;
-        if (state.fitOnePage) {
-          els.letterSheet.style.maxHeight = '272mm';
-          els.letterSheet.style.overflow = 'hidden';
-        }
         const inIframe = window.self !== window.top;
         if (inIframe) {
-          els.letterSheet.style.transform = prevTransform;
-          els.letterSheet.style.maxHeight = prevMaxH;
-          els.letterSheet.style.overflow = prevOverflow;
           openStandalonePrintTab();
           return;
+        }
+        const prevTransform = els.letterSheet.style.transform;
+        if (shouldFitOnePage()) {
+          const pxPerMm = 3.7795;
+          const maxPx = 277 * pxPerMm;
+          const curPx = els.letterSheet.scrollHeight;
+          if (curPx > maxPx) {
+            const k = (maxPx / curPx).toFixed(4);
+            els.letterSheet.style.transform = 'scale(' + k + ')';
+            els.letterSheet.classList.add('print-scaled-one-page');
+          }
         }
         try {
           window.print();
@@ -1960,8 +2132,7 @@
           openStandalonePrintTab();
         } finally {
           els.letterSheet.style.transform = prevTransform;
-          els.letterSheet.style.maxHeight = prevMaxH;
-          els.letterSheet.style.overflow = prevOverflow;
+          els.letterSheet.classList.remove('print-scaled-one-page');
         }
       }
 
@@ -1969,7 +2140,7 @@
       document.getElementById('btnStandalonePrint').addEventListener('click', openStandalonePrintTab);
       document.getElementById('btnStandalonePrintRow').addEventListener('click', openStandalonePrintTab);
 
-      // PDF Export via html2canvas + jsPDF
+      // PDF Export via html2canvas + jsPDF (1-page when photo auto-fit or fitOnePage is active)
       async function generatePdfBlob() {
         if (!window.html2canvas || !window.jspdf) {
           throw new Error('PDF library not available');
@@ -1984,7 +2155,8 @@
 
         const clone = buildCleanSheetClone();
         clone.style.width = '210mm';
-        clone.style.minHeight = '297mm';
+        clone.style.minHeight = shouldFitOnePage() ? '0' : '297mm';
+        applyPhotoPageMode(clone);
         host.appendChild(clone);
         document.body.appendChild(host);
 
@@ -1992,14 +2164,27 @@
           const canvas = await window.html2canvas(clone, {
             scale: 2,
             useCORS: true,
-            backgroundColor: '#ffffff'
+            backgroundColor: '#ffffff',
+            scrollY: 0,
+            windowWidth: clone.scrollWidth
           });
           const { jsPDF } = window.jspdf;
           const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
           const pageWidth = 210;
           const pageHeight = 297;
-          const imgWidth = pageWidth;
-          const imgHeight = (canvas.height * imgWidth) / canvas.width;
+          const forceOnePage = shouldFitOnePage();
+
+          let imgWidth = pageWidth;
+          let imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+          if (forceOnePage && imgHeight > pageHeight) {
+            const ratio = pageHeight / imgHeight;
+            imgHeight = pageHeight;
+            imgWidth = pageWidth * ratio;
+            const offsetX = (pageWidth - imgWidth) / 2;
+            pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', offsetX, 0, imgWidth, imgHeight);
+            return pdf.output('blob');
+          }
 
           let heightLeft = imgHeight;
           let position = 0;
@@ -2099,6 +2284,7 @@
         const ro = new ResizeObserver(() => {
           fitSchoolTitle();
           updatePreviewScale();
+          updateModalPreviewScale();
         });
         ro.observe(els.sheetStage);
       }
@@ -2106,12 +2292,14 @@
       window.addEventListener('resize', () => {
         fitSchoolTitle();
         updatePreviewScale();
+        updateModalPreviewScale();
       });
 
       window.addEventListener('orientationchange', () => {
         setTimeout(() => {
           fitSchoolTitle();
           updatePreviewScale();
+          updateModalPreviewScale();
         }, 120);
       });
 
@@ -2120,6 +2308,7 @@
         document.fonts.ready.then(() => {
           fitSchoolTitle();
           updatePreviewScale();
+          updateModalPreviewScale();
         });
       }
     })();
