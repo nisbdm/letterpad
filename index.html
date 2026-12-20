@@ -497,6 +497,28 @@
       color: #475569;
     }
 
+    /* Bottom school address footer */
+    .letter-footer {
+      margin-top: 12px;
+      padding-top: 7px;
+      border-top: 1.5px solid var(--accent);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.45;
+      outline: none;
+    }
+
+    .letter-footer.hidden {
+      display: none;
+    }
+
+    .letter-footer:focus {
+      background: #fef9c3;
+      border-radius: 3px;
+    }
+
     /* WhatsApp PDF Modal */
     .modal-backdrop {
       position: fixed;
@@ -672,6 +694,7 @@
           <button type="button" class="btn btn-toggle on" data-toggle="refDate">ಪತ್ರ ಸಂಖ್ಯೆ/ದಿನಾಂಕ</button>
           <button type="button" class="btn btn-toggle on" data-toggle="body">ಒಳಾಂಶ</button>
           <button type="button" class="btn btn-toggle on" data-toggle="sign">ಸಹಿ</button>
+          <button type="button" class="btn btn-toggle on" data-toggle="footer">ಕೆಳಗಿನ ವಿಳಾಸ</button>
           <button type="button" class="btn btn-toggle" id="btnFitOnePage">1 ಪುಟಕ್ಕೆ ಹೊಂದಿಸಿ</button>
           <button type="button" class="btn btn-danger" id="btnReset">ಮರುಹೊಂದಿಸಿ</button>
         </div>
@@ -778,6 +801,10 @@
               <div class="sign-sub" id="signSub" contenteditable="true" spellcheck="false">ಸ.ಹಿ.ಪ್ರಾ. ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ</div>
             </div>
           </section>
+
+          <footer class="letter-footer" id="letterFooter" contenteditable="true" spellcheck="false">
+            ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ತಾ. ಬಾದಾಮಿ, ಜಿ. ಬಾಗಲಕೋಟ, ಪಿನ್: 587201 | DISE: 29020104501 | ಇ-ಮೇಲ್: ghpskarlakoppa@gmail.com
+          </footer>
         </article>
       </div>
     </div>
@@ -829,7 +856,8 @@
           meta: true,
           refDate: true,
           body: true,
-          sign: true
+          sign: true,
+          footer: true
         },
         schoolName: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ',
         schoolAddress: 'ತಾ. ಬಾದಾಮಿ, ಜಿ. ಬಾಗಲಕೋಟ',
@@ -841,6 +869,7 @@
         letterBody: 'ವಿಷಯ: —\n\nಮೇಲ್ಕಂಡ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ಅಗತ್ಯ ಮಾಹಿತಿ/ಕ್ರಮಕ್ಕಾಗಿ ಈ ಪತ್ರವನ್ನು ಸಲ್ಲಿಸಲಾಗಿದೆ.',
         signLabel: 'ಮುಖ್ಯಗುರುಗಳು',
         signSub: 'ಸ.ಹಿ.ಪ್ರಾ. ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ',
+        letterFooter: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ತಾ. ಬಾದಾಮಿ, ಜಿ. ಬಾಗಲಕೋಟ, ಪಿನ್: 587201 | DISE: 29020104501 | ಇ-ಮೇಲ್: ghpskarlakoppa@gmail.com',
         emblemData: '',
         signData: ''
       };
@@ -899,6 +928,7 @@
         signImg: document.getElementById('signImg'),
         signLabel: document.getElementById('signLabel'),
         signSub: document.getElementById('signSub'),
+        letterFooter: document.getElementById('letterFooter'),
         emblemInput: document.getElementById('emblemInput'),
         signInput: document.getElementById('signInput'),
         waModal: document.getElementById('waModal'),
@@ -985,14 +1015,14 @@
         els.letterBody.textContent = state.letterBody;
         els.signLabel.textContent = state.signLabel;
         els.signSub.textContent = state.signSub;
+        els.letterFooter.textContent = state.letterFooter;
 
         els.emblemWrap.classList.toggle('hidden', !state.toggles.emblem);
         els.schoolMeta.classList.toggle('hidden', !state.toggles.meta);
         els.refDateRow.classList.toggle('hidden', !state.toggles.refDate);
         els.letterBody.classList.toggle('hidden', !state.toggles.body);
         els.signSection.classList.toggle('hidden', !state.toggles.sign);
-
-        document.querySelectorAll('.btn-toggle[data-toggle]').forEach((btn) => {
+        els.letterFooter.classList.toggle('hidden', !state.toggles.footer);
           const key = btn.dataset.toggle;
           const active = !!state.toggles[key];
           btn.classList.toggle('on', active);
@@ -1055,7 +1085,8 @@
         [els.letterDate, 'letterDate'],
         [els.letterBody, 'letterBody'],
         [els.signLabel, 'signLabel'],
-        [els.signSub, 'signSub']
+        [els.signSub, 'signSub'],
+        [els.letterFooter, 'letterFooter']
       ].forEach(([el, key]) => bindEditable(el, key));
 
       els.btnToggleToolbar.addEventListener('click', () => {
@@ -1240,6 +1271,7 @@
                 '.ref-date-row{display:flex;justify-content:space-between;padding:6px 0 10px;border-bottom:1px solid #cbd5e1;margin-bottom:12px;font-weight:700;}' +
                 '.body-area{flex:1;white-space:pre-wrap;font-size:' + state.bodySize + 'px;line-height:1.75;}' +
                 '.sign-section{display:flex;justify-content:flex-end;margin-top:14px;}.sign-box{width:220px;text-align:center;}.sign-img{max-height:' + state.signSize + 'px;mix-blend-mode:multiply;}.sign-line{border-top:1px solid #334155;padding-top:4px;font-weight:700;}' +
+                '.letter-footer{margin-top:12px;padding-top:7px;border-top:1.5px solid ' + accentVal + ';text-align:center;font-size:12px;font-weight:700;color:#334155;}' +
                 '.hidden{display:none !important;}' +
                 '</style></head><body>' +
                 els.letterSheet.outerHTML +
