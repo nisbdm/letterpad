@@ -6,9 +6,12 @@
   <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700;800&family=Baloo+Tamma+2:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Noto+Serif+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700;800&family=Baloo+Tamma+2:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Noto+Serif+Kannada:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
   <style>
     :root {
       --font-kn: 'Anek Kannada', 'Noto Sans Kannada', sans-serif;
@@ -18,13 +21,13 @@
       --sheet-pad-v: 13mm;
       --sheet-pad-h: 13mm;
       --preview-scale: 1;
-      --print-scale: 1;
+      --print-zoom: 1;
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
       --ink: #0f172a;
       --muted: #475569;
       --line: #cbd5e1;
-      --bg-a: #e0f2fe;
+      --bg-a: #dbeafe;
       --bg-b: #fef3c7;
       --bg-c: #dcfce7;
     }
@@ -57,16 +60,18 @@
       box-sizing: border-box;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       font-family: var(--font-kn);
       color: var(--ink);
       background: #e2e8f0;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* Live dynamic animated background */
+    /* Animated background (hidden on print) */
     .dynamic-bg {
       position: fixed;
       inset: 0;
@@ -83,24 +88,24 @@
       content: "";
       position: absolute;
       border-radius: 999px;
-      filter: blur(70px);
+      filter: blur(72px);
       opacity: 0.55;
       animation: floatBlob 14s ease-in-out infinite alternate;
     }
 
     .dynamic-bg::before {
-      width: 440px;
-      height: 440px;
+      width: 420px;
+      height: 420px;
       top: -120px;
       left: -100px;
       background: var(--bg-a);
     }
 
     .dynamic-bg::after {
-      width: 500px;
-      height: 500px;
-      bottom: -160px;
-      right: -120px;
+      width: 480px;
+      height: 480px;
+      bottom: -150px;
+      right: -110px;
       background: var(--bg-c);
       animation-delay: -6s;
     }
@@ -113,26 +118,27 @@
 
     @keyframes floatBlob {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(45px, -35px) scale(1.12); }
+      100% { transform: translate(36px, -28px) scale(1.1); }
     }
 
     .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 1120px;
+      width: 100%;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 14px 12px 48px;
+      padding: 12px 10px 44px;
     }
 
     /* Collapsible 3-row toolbar */
     .toolbar-wrap {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(15, 23, 42, 0.12);
+      border: 1px solid rgba(15, 23, 42, 0.14);
       border-radius: 14px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
       padding: 10px 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .toolbar-top-bar {
@@ -147,9 +153,7 @@
       font-weight: 800;
       font-size: 15px;
       color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      line-height: 1.3;
     }
 
     .toolbar-actions {
@@ -186,23 +190,28 @@
       margin-right: 2px;
     }
 
-    .btn, select.ctrl {
+    .btn,
+    select.ctrl {
       font-family: var(--font-kn);
       font-size: 12.5px;
       font-weight: 700;
-      border-radius: 8px;
+      min-height: 40px;
+      border-radius: 9px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #0f172a;
-      padding: 6px 10px;
+      padding: 6px 11px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
-      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
     }
 
-    .btn:hover, select.ctrl:hover {
+    .btn:hover,
+    select.ctrl:hover {
       background: #f8fafc;
       border-color: #94a3b8;
     }
@@ -217,19 +226,10 @@
       border-color: var(--accent);
     }
 
-    .btn-primary:hover {
-      filter: brightness(0.95);
-      background: var(--accent);
-    }
-
     .btn-wa {
       background: #16a34a;
       color: #ffffff;
       border-color: #15803d;
-    }
-
-    .btn-wa:hover {
-      background: #15803d;
     }
 
     .btn-danger {
@@ -259,7 +259,7 @@
       background: #fffbeb;
       border: 1px solid #f59e0b;
       color: #78350f;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       align-items: center;
       justify-content: space-between;
@@ -271,18 +271,19 @@
       display: flex;
     }
 
-    /* A4 preview stage */
+    /* Proportional A4 preview wrapper */
     .sheet-stage {
       width: 100%;
       display: flex;
       justify-content: center;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
     .sheet-scale-box {
       width: calc(210mm * var(--preview-scale));
       height: calc(297mm * var(--preview-scale));
       position: relative;
+      flex-shrink: 0;
     }
 
     .sheet {
@@ -305,7 +306,7 @@
       overflow: hidden;
     }
 
-    /* Header layout: emblem top center -> single-line title -> address -> PIN/DISE/Email */
+    /* Header layout */
     .letter-header {
       text-align: center;
       padding-bottom: 8px;
@@ -325,15 +326,15 @@
     }
 
     .emblem-img {
-      width: 64px;
-      height: 64px;
+      width: 66px;
+      height: 66px;
       object-fit: contain;
       border-radius: 6px;
     }
 
     .emblem-placeholder {
-      width: 64px;
-      height: 64px;
+      width: 66px;
+      height: 66px;
       border: 1.5px dashed #94a3b8;
       border-radius: 50%;
       display: flex;
@@ -342,6 +343,7 @@
       font-size: 11px;
       color: #64748b;
       font-weight: 700;
+      cursor: pointer;
     }
 
     .school-name {
@@ -352,15 +354,16 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin: 2px 0 3px;
+      margin: 2px auto 3px;
+      max-width: 100%;
       outline: none;
     }
 
     .school-meta {
       display: flex;
       flex-direction: column;
-      gap: 1.5px;
-      font-size: 12.8px;
+      gap: 2px;
+      font-size: 13px;
       color: #1e293b;
       font-weight: 600;
     }
@@ -370,7 +373,7 @@
     }
 
     .school-address {
-      font-size: 13.5px;
+      font-size: 13.8px;
       font-weight: 700;
       outline: none;
     }
@@ -379,25 +382,21 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
+      gap: 6px 14px;
       font-size: 12.2px;
       color: #334155;
     }
 
-    .school-ids span[contenteditable="true"] {
-      outline: none;
-      border-bottom: 1px dotted transparent;
-    }
-
-    .school-ids span[contenteditable="true"]:focus,
     .school-name:focus,
     .school-address:focus,
+    .school-ids strong:focus,
     .meta-val:focus,
     .body-area:focus,
     .sign-label:focus,
     .sign-sub:focus {
       background: #fef9c3;
       border-radius: 3px;
+      outline: none;
     }
 
     /* Inline Ref No & Date row */
@@ -405,7 +404,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 8px 16px;
       font-size: var(--body-size);
       font-weight: 700;
       padding: 6px 2px 10px;
@@ -427,7 +427,6 @@
     .meta-val {
       min-width: 110px;
       display: inline-block;
-      outline: none;
       font-weight: 600;
     }
 
@@ -438,7 +437,6 @@
       font-size: var(--body-size);
       line-height: 1.75;
       color: #0f172a;
-      outline: none;
       white-space: pre-wrap;
       word-break: break-word;
       padding: 4px 2px;
@@ -453,7 +451,7 @@
       color: #94a3b8;
     }
 
-    /* Signature block */
+    /* Right-aligned HM Signature block */
     .sign-section {
       display: flex;
       justify-content: flex-end;
@@ -490,25 +488,23 @@
       padding-top: 4px;
       font-size: 13.5px;
       font-weight: 700;
-      outline: none;
     }
 
     .sign-sub {
       font-size: 12px;
       color: #475569;
-      outline: none;
     }
 
     /* WhatsApp PDF Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.58);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 50;
-      padding: 14px;
+      z-index: 60;
+      padding: 12px;
     }
 
     .modal-backdrop.open {
@@ -517,10 +513,12 @@
 
     .modal-card {
       width: 100%;
-      max-width: 470px;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
       background: #ffffff;
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
       box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
       display: flex;
       flex-direction: column;
@@ -541,14 +539,14 @@
       color: #334155;
     }
 
-    .modal-card input, .modal-card textarea {
+    .modal-card input,
+    .modal-card textarea {
       width: 100%;
       font-family: var(--font-kn);
       font-size: 13.5px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       padding: 8px 10px;
-      outline: none;
     }
 
     .modal-status {
@@ -566,7 +564,21 @@
       margin-top: 4px;
     }
 
-    /* Print styling */
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 8px 8px 36px;
+      }
+
+      .toolbar-actions {
+        width: 100%;
+      }
+
+      .toolbar-actions .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    /* Reliable A4 portrait print rules */
     @page {
       size: A4 portrait;
       margin: 10mm;
@@ -580,28 +592,42 @@
         display: none !important;
       }
 
-      html, body, .app-shell, .sheet-stage, .sheet-scale-box {
+      html,
+      body,
+      .app-shell,
+      .sheet-stage,
+      .sheet-scale-box {
         background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
-        width: auto !important;
+        width: 190mm !important;
+        max-width: 190mm !important;
         height: auto !important;
         overflow: visible !important;
+        display: block !important;
       }
 
       .sheet {
-        width: 100% !important;
-        min-height: auto !important;
+        width: 190mm !important;
+        max-width: 190mm !important;
+        min-height: 277mm !important;
         height: auto !important;
+        padding: 6mm 8mm !important;
+        margin: 0 auto !important;
         box-shadow: none !important;
         border: none !important;
-        padding: 0 !important;
-        transform: scale(var(--print-scale)) !important;
-        transform-origin: top left !important;
+        border-radius: 0 !important;
+        transform: none !important;
+        zoom: var(--print-zoom, 1);
+        overflow: visible !important;
       }
 
       .emblem-placeholder {
         display: none !important;
+      }
+
+      .sign-section {
+        justify-content: flex-end !important;
       }
 
       .sign-img {
@@ -618,9 +644,7 @@
   <div class="app-shell">
     <div class="toolbar-wrap" id="toolbarWrap">
       <div class="toolbar-top-bar">
-        <div class="toolbar-title">
-          <span>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್</span>
-        </div>
+        <div class="toolbar-title">ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್</div>
         <div class="toolbar-actions">
           <button type="button" class="btn btn-primary" id="btnPrint">ಮುದ್ರಣ</button>
           <button type="button" class="btn btn-wa" id="btnOpenWa">ವಾಟ್ಸಾಪ್ PDF</button>
@@ -697,11 +721,11 @@
     </div>
 
     <div class="fallback-bar" id="fallbackBar">
-      <span>ಮುದ್ರಣ ಸಂವಾದ ತೆರೆಯದಿದ್ದರೆ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ PDF/ಮುದ್ರಣ ತೆರೆಯಿರಿ:</span>
+      <span>ಮುದ್ರಣ ಸಂವಾದ ತೆರೆಯದಿದ್ದರೆ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ:</span>
       <a class="btn btn-primary" id="fallbackLink" target="_blank" rel="noopener">ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಮುದ್ರಿಸಿ</a>
     </div>
 
-    <div class="sheet-stage">
+    <div class="sheet-stage" id="sheetStage">
       <div class="sheet-scale-box" id="sheetScaleBox">
         <article class="sheet" id="letterSheet">
           <header class="letter-header">
@@ -780,7 +804,9 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v1';
+      'use strict';
+
+      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v2';
 
       const DEFAULTS = {
         toolbarCollapsed: false,
@@ -813,8 +839,28 @@
         signData: ''
       };
 
+      function cloneDefaults() {
+        return JSON.parse(JSON.stringify(DEFAULTS));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefaults();
+          const parsed = JSON.parse(raw);
+          return {
+            ...cloneDefaults(),
+            ...parsed,
+            toggles: { ...DEFAULTS.toggles, ...(parsed.toggles || {}) }
+          };
+        } catch (_) {
+          return cloneDefaults();
+        }
+      }
+
       let state = loadState();
       let isPrinting = false;
+      let fallbackBlobUrl = '';
 
       const els = {
         toolbarWrap: document.getElementById('toolbarWrap'),
@@ -827,6 +873,7 @@
         btnPrint: document.getElementById('btnPrint'),
         fallbackBar: document.getElementById('fallbackBar'),
         fallbackLink: document.getElementById('fallbackLink'),
+        sheetStage: document.getElementById('sheetStage'),
         sheetScaleBox: document.getElementById('sheetScaleBox'),
         letterSheet: document.getElementById('letterSheet'),
         emblemWrap: document.getElementById('emblemWrap'),
@@ -855,26 +902,11 @@
         waDirectLink: document.getElementById('waDirectLink')
       };
 
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return structuredClone(DEFAULTS);
-          const parsed = JSON.parse(raw);
-          return {
-            ...structuredClone(DEFAULTS),
-            ...parsed,
-            toggles: { ...DEFAULTS.toggles, ...(parsed.toggles || {}) }
-          };
-        } catch {
-          return structuredClone(DEFAULTS);
-        }
-      }
-
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch {
-          // Ignore quota errors
+        } catch (_) {
+          // Ignore storage quota errors
         }
       }
 
@@ -900,21 +932,21 @@
       }
 
       function updatePreviewScale() {
-        const stageWidth = els.letterSheet.parentElement.clientWidth || window.innerWidth;
-        const sheetPx = 210 * 3.7795275591;
-        const scale = Math.min(1, Math.max(0.35, (stageWidth - 8) / sheetPx));
+        const stageWidth = els.sheetStage.clientWidth || window.innerWidth;
+        const sheetPx = (210 * 96) / 25.4;
+        const scale = Math.min(1, Math.max(0.32, (stageWidth - 6) / sheetPx));
         document.documentElement.style.setProperty('--preview-scale', scale.toFixed(4));
       }
 
-      function computePrintScale() {
+      function computePrintZoom() {
         if (!state.fitOnePage) {
-          document.documentElement.style.setProperty('--print-scale', '1');
+          document.documentElement.style.setProperty('--print-zoom', '1');
           return;
         }
-        const printableHeightPx = (297 - 20) * 3.7795275591;
+        const printableHeightPx = (277 * 96) / 25.4;
         const currentHeight = els.letterSheet.scrollHeight;
         const ratio = currentHeight > printableHeightPx ? printableHeightPx / currentHeight : 1;
-        document.documentElement.style.setProperty('--print-scale', Math.max(0.65, ratio).toFixed(3));
+        document.documentElement.style.setProperty('--print-zoom', Math.max(0.65, Math.min(1, ratio)).toFixed(3));
       }
 
       function renderAll() {
@@ -1096,11 +1128,16 @@
         renderAll();
       });
 
-      document.getElementById('btnUploadEmblem').addEventListener('click', () => els.emblemInput.click());
+      function openEmblemPicker() {
+        els.emblemInput.click();
+      }
+
+      document.getElementById('btnUploadEmblem').addEventListener('click', openEmblemPicker);
+      els.emblemPlaceholder.addEventListener('click', openEmblemPicker);
       els.emblemInput.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        compressImage(file, 260, (dataUrl) => {
+        compressImage(file, 280, (dataUrl) => {
           state.emblemData = dataUrl;
           saveState();
           renderAll();
@@ -1118,7 +1155,7 @@
       els.signInput.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        compressImage(file, 420, (dataUrl) => {
+        compressImage(file, 440, (dataUrl) => {
           state.signData = dataUrl;
           saveState();
           renderAll();
@@ -1145,51 +1182,69 @@
       });
 
       document.getElementById('btnReset').addEventListener('click', () => {
-        if (!confirm('ಎಲ್ಲಾ ಬದಲಾವಣೆಗಳನ್ನು ಮರುಹೊಂದಿಸಬೇಕೇ?')) return;
-        state = structuredClone(DEFAULTS);
+        state = cloneDefaults();
         saveState();
         renderAll();
       });
 
-      // Print flow with iframe fallback
+      function cleanupPrint() {
+        document.documentElement.style.setProperty('--print-zoom', '1');
+        isPrinting = false;
+      }
+
       function handlePrint() {
         if (isPrinting) return;
         isPrinting = true;
+
         if (document.activeElement && typeof document.activeElement.blur === 'function') {
           document.activeElement.blur();
         }
-        computePrintScale();
+        computePrintZoom();
 
         requestAnimationFrame(() => {
           setTimeout(() => {
             try {
               window.print();
-            } catch {
-              // Fallback below
+            } catch (_) {
+              // Fallback handled below
             }
+
             if (window.self !== window.top) {
-              const html = '<!doctype html><html><head><meta charset="utf-8"><style>@page{size:A4 portrait;margin:10mm;}body{margin:0;}</style></head><body>' +
+              if (fallbackBlobUrl) {
+                URL.revokeObjectURL(fallbackBlobUrl);
+              }
+              const zoomVal = document.documentElement.style.getPropertyValue('--print-zoom') || '1';
+              const accentVal = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#1d4ed8';
+              const html =
+                '<!doctype html><html><head><meta charset="utf-8"><style>' +
+                '@page{size:A4 portrait;margin:10mm;}' +
+                'body{margin:0;font-family:' + state.font + ';}' +
+                '.sheet{width:190mm;min-height:277mm;padding:6mm 8mm;margin:0 auto;display:flex;flex-direction:column;zoom:' + zoomVal + ';transform:none!important;}' +
+                '.letter-header{text-align:center;padding-bottom:8px;border-bottom:2.2px solid ' + accentVal + ';margin-bottom:10px;}' +
+                '.emblem-wrap{display:flex;justify-content:center;margin-bottom:4px;}.emblem-img{width:66px;height:66px;object-fit:contain;}.emblem-placeholder{display:none;}' +
+                '.school-name{font-size:' + state.titleSize + 'px;font-weight:800;white-space:nowrap;color:' + accentVal + ';}' +
+                '.ref-date-row{display:flex;justify-content:space-between;padding:6px 0 10px;border-bottom:1px solid #cbd5e1;margin-bottom:12px;font-weight:700;}' +
+                '.body-area{flex:1;white-space:pre-wrap;font-size:' + state.bodySize + 'px;line-height:1.75;}' +
+                '.sign-section{display:flex;justify-content:flex-end;margin-top:14px;}.sign-box{width:220px;text-align:center;}.sign-img{max-height:' + state.signSize + 'px;mix-blend-mode:multiply;}.sign-line{border-top:1px solid #334155;padding-top:4px;font-weight:700;}' +
+                '.hidden{display:none !important;}' +
+                '</style></head><body>' +
                 els.letterSheet.outerHTML +
-                '<script>window.onload=function(){window.print();};<\/script></body></html>';
-              const blob = new Blob([html], { type: 'text/html' });
-              els.fallbackLink.href = URL.createObjectURL(blob);
+                '<script>window.onload=function(){setTimeout(function(){window.print();},200);};<\/script></body></html>';
+              const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+              fallbackBlobUrl = URL.createObjectURL(blob);
+              els.fallbackLink.href = fallbackBlobUrl;
               els.fallbackBar.classList.add('show');
             }
-            setTimeout(() => {
-              document.documentElement.style.setProperty('--print-scale', '1');
-              isPrinting = false;
-            }, 700);
+
+            setTimeout(cleanupPrint, 700);
           }, 60);
         });
       }
 
       els.btnPrint.addEventListener('click', handlePrint);
-      window.addEventListener('afterprint', () => {
-        document.documentElement.style.setProperty('--print-scale', '1');
-        isPrinting = false;
-      });
+      window.addEventListener('afterprint', cleanupPrint);
 
-      // WhatsApp PDF generation & sharing
+      // WhatsApp PDF sharing
       function updateWaLink() {
         const phone = (els.waPhone.value || '').replace(/\D/g, '');
         const text = encodeURIComponent(els.waMessage.value || '');
@@ -1205,24 +1260,25 @@
         const prevTransform = els.letterSheet.style.transform;
         els.letterSheet.style.transform = 'scale(1)';
 
-        const canvas = await window.html2canvas(els.letterSheet, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: '#ffffff'
-        });
-
-        els.letterSheet.style.transform = prevTransform;
-
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        const pageW = pdf.internal.pageSize.getWidth();
-        const pageH = pdf.internal.pageSize.getHeight();
-        const imgData = canvas.toDataURL('image/jpeg', 0.94);
-        const ratio = Math.min(pageW / canvas.width, pageH / canvas.height);
-        const drawW = canvas.width * ratio;
-        const drawH = canvas.height * ratio;
-        pdf.addImage(imgData, 'JPEG', (pageW - drawW) / 2, 0, drawW, drawH);
-        return pdf.output('blob');
+        try {
+          const canvas = await window.html2canvas(els.letterSheet, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#ffffff'
+          });
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+          const pageW = pdf.internal.pageSize.getWidth();
+          const pageH = pdf.internal.pageSize.getHeight();
+          const imgData = canvas.toDataURL('image/jpeg', 0.94);
+          const ratio = Math.min(pageW / canvas.width, pageH / canvas.height);
+          const drawW = canvas.width * ratio;
+          const drawH = canvas.height * ratio;
+          pdf.addImage(imgData, 'JPEG', (pageW - drawW) / 2, 0, drawW, drawH);
+          return pdf.output('blob');
+        } finally {
+          els.letterSheet.style.transform = prevTransform;
+        }
       }
 
       document.getElementById('btnOpenWa').addEventListener('click', () => {
@@ -1239,11 +1295,14 @@
       els.waPhone.addEventListener('input', updateWaLink);
       els.waMessage.addEventListener('input', updateWaLink);
 
-      document.getElementById('btnCopyWaMsg').addEventListener('click', async () => {
+      document.getElementById('btnCopyWaMsg').addEventListener('click', () => {
         try {
-          await navigator.clipboard.writeText(els.waMessage.value);
+          const ta = els.waMessage;
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
           els.waStatus.textContent = 'ಸಂದೇಶ ನಕಲಿಸಲಾಗಿದೆ.';
-        } catch {
+        } catch (_) {
           els.waStatus.textContent = 'ಸಂದೇಶವನ್ನು ಕೈಯಾರೆ ನಕಲಿಸಿ.';
         }
       });
@@ -1287,7 +1346,7 @@
             window.open(els.waDirectLink.href, '_blank', 'noopener');
             els.waStatus.textContent = 'PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ — ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಲಗತ್ತಿಸಿ ಕಳುಹಿಸಿ.';
           }
-        } catch (err) {
+        } catch (_) {
           els.waStatus.textContent = 'ಹಂಚಿಕೆ ರದ್ದಾಗಿದೆ ಅಥವಾ ವಿಫಲವಾಗಿದೆ.';
         }
       });
