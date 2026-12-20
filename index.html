@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಪತ್ರ ಪ್ಯಾಡ್</title>
+
+  <!-- Google Fonts for Kannada Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;600;700;800&family=Baloo+Tamma+2:wght@500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700;800&family=Noto+Serif+Kannada:wght@500;700;800&family=Tiro+Kannada:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --primary: #0f3d6e;
+      --primary-soft: #26598a;
+      --ink: #111827;
+      --muted: #4b5563;
+      --paper: #ffffff;
+      --letter-font: 'Anek Kannada', 'Noto Sans Kannada', sans-serif;
+      --title-size: 28px;
+      --body-size: 15px;
+      --logo-height: 76px;
+      --sign-height: 54px;
+      --sheet-padding: 14mm;
+      --preview-scale: 1;
+      --print-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--letter-font);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* 4 Dynamic Animated Background Themes */
+    body.bg-blue {
+      background: linear-gradient(135deg, #0b2545 0%, #134074 45%, #1d6fa5 100%);
+    }
+    body.bg-gold {
+      background: linear-gradient(135deg, #451a03 0%, #92400e 50%, #d97706 100%);
+    }
+    body.bg-green {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #0d9488 100%);
+    }
+    body.bg-white {
+      background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 50%, #cbd5e1 100%);
+    }
+
+    .bg-wave-layer {
+      position: fixed;
+      inset: -25%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.32;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.42), transparent 42%),
+        radial-gradient(circle at 80% 75%, rgba(254, 240, 138, 0.28), transparent 45%);
+      animation: driftWaves 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftWaves {
+      0% {
+        transform: translate3d(-2%, -2%, 0) scale(1);
+      }
+      100% {
+        transform: translate3d(3%, 3%, 0) scale(1.08);
+      }
+    }
+
+    /* Collapsible 3-Row Toolbar */
+    .toolbar-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      color: #f8fafc;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .toolbar-top-bar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .primary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toolbar-rows {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 14px 11px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .toolbar-shell.open .toolbar-rows {
+      display: flex;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .row-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #93c5fd;
+      min-width: 74px;
+      letter-spacing: 0.02em;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .btn.primary {
+      background: #2563eb;
+      border-color: #60a5fa;
+    }
+    .btn.primary:hover {
+      background: #1d4ed8;
+    }
+    .btn.whatsapp {
+      background: #16a34a;
+      border-color: #4ade80;
+    }
+    .btn.whatsapp:hover {
+      background: #15803d;
+    }
+    .btn.danger {
+      background: rgba(220, 38, 38, 0.25);
+      border-color: rgba(248, 113, 113, 0.55);
+    }
+    .btn.toggle.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .btn.toggle:not(.active) {
+      background: rgba(255, 255, 255, 0.05);
+      color: #94a3b8;
+    }
+
+    select.ctrl-select {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .size-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+    .size-chip button {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .size-chip button:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Sandboxed Iframe Fallback Bar */
+    .iframe-print-bar {
+      display: none;
+      max-width: 210mm;
+      margin: 10px auto 0;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #fef3c7;
+      color: #78350f;
+      border: 1px solid #f59e0b;
+      font-size: 13px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 5;
+    }
+    .iframe-print-bar.visible {
+      display: flex;
+    }
+
+    /* A4 Preview Wrapper & Proportional Scaling Stage */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      padding: 18px 10px 44px;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .sheet-scale-stage {
+      width: calc(210mm * var(--preview-scale));
+      height: calc(297mm * var(--preview-scale));
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--paper);
+      border-radius: 6px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+      padding: var(--sheet-padding);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transform: scale(var(--preview-scale));
+      transform-origin: top center;
+    }
+
+    /* Header Layout */
+    .letterhead {
+      text-align: center;
+      border-bottom: 2.5px solid var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .logo-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 5px;
+      min-height: calc(var(--logo-height) + 2px);
+    }
+    .logo-box img {
+      height: var(--logo-height);
+      width: auto;
+      max-width: 170px;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-placeholder {
+      height: var(--logo-height);
+      width: var(--logo-height);
+      border: 1.5px dashed #94a3b8;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #64748b;
+      cursor: pointer;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .school-title {
+      font-size: var(--title-size);
+      font-weight: 800;
+      color: var(--primary);
+      margin: 2px 0 3px;
+      line-height: 1.2;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .school-address-line {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-soft);
+      margin: 0 0 3px;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .school-meta-line {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 14px;
+      line-height: 1.35;
+    }
+
+    /* Inline Ref No & Date Row */
+    .ref-date-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: var(--body-size);
+      font-weight: 600;
+      padding: 6px 0 10px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .ref-field {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+    .section-label {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .inline-line {
+      min-width: 125px;
+      border-bottom: 1px dotted #64748b;
+      padding: 0 4px;
+      outline: none;
+    }
+
+    /* Free-Form Editable Writing Area */
+    .body-section {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      margin-top: 4px;
+      margin-bottom: 16px;
+      min-height: 0;
+    }
+    .body-editor {
+      flex: 1 1 auto;
+      min-height: 125mm;
+      font-size: var(--body-size);
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+      outline: none;
+      border-radius: 4px;
+      padding: 2px;
+    }
+    .editable-area {
+      outline: none;
+      border-radius: 4px;
+      transition: background 0.15s ease;
+    }
+    .editable-area:focus,
+    .body-editor:focus {
+      background: rgba(37, 99, 235, 0.05);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+    }
+
+    /* Right-Aligned Signature Block */
+    .signature-block {
+      margin-top: auto;
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 8px;
+    }
+    .signature-box {
+      width: 225px;
+      text-align: center;
+      font-size: var(--body-size);
+    }
+    .sign-img-wrap {
+      min-height: calc(var(--sign-height) + 4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .sign-img-wrap img {
+      height: var(--sign-height);
+      width: auto;
+      max-width: 205px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: block;
+    }
+    .sign-caption {
+      font-weight: 700;
+      color: var(--primary);
+      border-top: 1px solid #94a3b8;
+      padding-top: 4px;
+    }
+
+    .hidden-section {
+      display: none !important;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* WhatsApp Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-card h3 {
+      margin: 0;
+      font-size: 17px;
+      color: #15803d;
+    }
+    .modal-card label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+    .modal-card input,
+    .modal-card textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .modal-actions .btn.secondary {
+      background: #475569;
+      border-color: #64748b;
+    }
+
+    @media (max-width: 640px) {
+      .page-wrap {
+        padding: 10px 6px 36px;
+      }
+      .ref-date-row {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+
+    /* Clean A4 Portrait Print CSS */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      .no-print,
+      .toolbar-shell,
+      .iframe-print-bar,
+      .bg-wave-layer,
+      .toast,
+      .modal-backdrop {
+        display: none !important;
+      }
+      html,
+      body {
+        background: #ffffff !important;
+        animation: none !important;
+        min-height: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .page-wrap {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      .sheet-scale-stage {
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+      }
+      .a4-sheet {
+        width: 194mm !important;
+        min-height: 279mm !important;
+        height: auto !important;
+        padding: var(--sheet-padding) !important;
+        margin: 0 auto !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        transform: scale(var(--print-scale)) !important;
+        transform-origin: top left !important;
+        overflow: visible !important;
+      }
+      .school-title {
+        white-space: nowrap !important;
+        overflow: visible !important;
+      }
+      .sign-img-wrap img {
+        mix-blend-mode: multiply !important;
+      }
+      .editable-area:focus,
+      .body-editor:focus,
+      .inline-line:focus {
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      .inline-line {
+        border-bottom: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-blue">
+  <div class="bg-wave-layer" aria-hidden="true"></div>
+
+  <!-- Collapsible 3-Row Toolbar -->
+  <header class="toolbar-shell open no-print" id="toolbarShell">
+    <div class="toolbar-top-bar">
+      <div class="brand-pill">
+        <span>📜 GHPS ಕರ್ಲಕೊಪ್ಪ ಪತ್ರ ಪ್ಯಾಡ್</span>
+      </div>
+      <div class="primary-actions">
+        <button type="button" class="btn primary" id="printBtn">🖨️ ಮುದ್ರಣ</button>
+        <button type="button" class="btn whatsapp" id="whatsappOpenBtn">💬 ವಾಟ್ಸಾಪ್‌ಗೆ ಕಳುಹಿಸಿ</button>
+        <button type="button" class="btn" id="toggleToolbarBtn">⚙️ ಟೂಲ್‌ಬಾರ್</button>
+      </div>
+    </div>
+
+    <div class="toolbar-rows" id="toolbarRows">
+      <!-- Row 1: Preset, Font, Sizes, Margins & Theme -->
+      <div class="toolbar-row">
+        <span class="row-label">ವಿನ್ಯಾಸ</span>
+        <select class="ctrl-select" id="presetSelect" title="ಪತ್ರ ಮಾದರಿ">
+          <option value="standard">ಸಾಮಾನ್ಯ ಪತ್ರ</option>
+          <option value="blank">ಖಾಲಿ ಪತ್ರ</option>
+        </select>
+
+        <select class="ctrl-select" id="fontSelect" title="ಕನ್ನಡ ಫಾಂಟ್">
+          <option value="Anek Kannada">Anek Kannada</option>
+          <option value="Baloo Tamma 2">Baloo Tamma 2</option>
+          <option value="Noto Sans Kannada">Noto Sans Kannada</option>
+          <option value="Noto Serif Kannada">Noto Serif Kannada</option>
+          <option value="Tiro Kannada">Tiro Kannada</option>
+        </select>
+
+        <span class="size-chip" title="ಶೀರ್ಷಿಕೆ ಗಾತ್ರ">
+          <span>ಹೆಸರು</span>
+          <button type="button" data-size-target="titleSize" data-delta="-1">−</button>
+          <span id="titleSizeVal">28px</span>
+          <button type="button" data-size-target="titleSize" data-delta="1">+</button>
+        </span>
+
+        <span class="size-chip" title="ಪಠ್ಯ ಗಾತ್ರ">
+          <span>ಪಠ್ಯ</span>
+          <button type="button" data-size-target="bodySize" data-delta="-1">−</button>
+          <span id="bodySizeVal">15px</span>
+          <button type="button" data-size-target="bodySize" data-delta="1">+</button>
+        </span>
+
+        <select class="ctrl-select" id="marginPresetSelect" title="ಪುಟದ ಅಂಚು">
+          <option value="compact">ಅಂಚು: ಕಡಿಮೆ</option>
+          <option value="normal" selected>ಅಂಚು: ಸಾಮಾನ್ಯ</option>
+          <option value="wide">ಅಂಚು: ವಿಶಾಲ</option>
+        </select>
+
+        <button type="button" class="btn toggle active" id="fitOnePageBtn" title="1 ಪುಟಕ್ಕೆ ಹೊಂದಿಸಿ">
+          1 ಪುಟಕ್ಕೆ ಹೊಂದಿಸಿ
+        </button>
+
+        <select class="ctrl-select" id="themeSelect" title="ಹಿನ್ನೆಲೆ ಥೀಮ್">
+          <option value="bg-blue">ನೀಲಿ ಅಲೆಗಳು</option>
+          <option value="bg-gold">ಚಿನ್ನದ ಮೆರುಗು</option>
+          <option value="bg-green">ಹಸಿರು ಪ್ರಕೃತಿ</option>
+          <option value="bg-white">ಶುದ್ಧ ಬಿಳಿ</option>
+        </select>
+      </div>
+
+      <!-- Row 2: Section Show/Hide Toggles -->
+      <div class="toolbar-row">
+        <span class="row-label">ವಿಭಾಗಗಳು</span>
+        <button type="button" class="btn toggle active" data-toggle-key="logo">ಲಾಂಛನ</button>
+        <button type="button" class="btn toggle active" data-toggle-key="meta">ವಿಳಾಸ/ಮಾಹಿತಿ</button>
+        <button type="button" class="btn toggle active" data-toggle-key="refDate">ಪತ್ರ ಸಂಖ್ಯೆ/ದಿನಾಂಕ</button>
+        <button type="button" class="btn toggle active" data-toggle-key="body">ಒಳಾಂಶ</button>
+        <button type="button" class="btn toggle active" data-toggle-key="signature">ಸಹಿ</button>
+      </div>
+
+      <!-- Row 3: Emblem & HM Signature Controls -->
+      <div class="toolbar-row">
+        <span class="row-label">ಸಹಿ & ಲಾಂಛನ</span>
+        <button type="button" class="btn" id="uploadLogoBtn">🖼️ ಲಾಂಛನ ಅಪ್‌ಲೋಡ್</button>
+        <button type="button" class="btn danger" id="removeLogoBtn">ಲಾಂಛನ ತೆಗೆ</button>
+        <input type="file" id="logoFileInput" accept="image/*" hidden />
+
+        <button type="button" class="btn" id="uploadSignBtn">✍️ ಸಹಿ ಅಪ್‌ಲೋಡ್</button>
+        <span class="size-chip" title="ಸಹಿ ಗಾತ್ರ">
+          <span>ಸಹಿ</span>
+          <button type="button" data-size-target="signHeight" data-delta="-4">−</button>
+          <span id="signHeightVal">54px</span>
+          <button type="button" data-size-target="signHeight" data-delta="4">+</button>
+        </span>
+        <button type="button" class="btn danger" id="removeSignBtn">ಸಹಿ ತೆಗೆ</button>
+        <input type="file" id="signFileInput" accept="image/*" hidden />
+
+        <button type="button" class="btn danger" id="resetAllBtn">↺ ಮರುಹೊಂದಿಸಿ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fallback Bar for Sandboxed Iframes -->
+  <div class="iframe-print-bar no-print" id="iframePrintBar">
+    <span>ಎಂಬೆಡೆಡ್ ವೀಕ್ಷಣೆಯಲ್ಲಿ ನೇರ ಮುದ್ರಣ ನಿರ್ಬಂಧಿತವಾಗಿದ್ದರೆ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.</span>
+    <button type="button" class="btn primary" id="openPrintTabBtn">ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಮುದ್ರಿಸಿ</button>
+  </div>
+
+  <!-- A4 Portrait Letterhead Sheet -->
+  <main class="page-wrap">
+    <div class="sheet-scale-stage" id="sheetScaleStage">
+      <article class="a4-sheet" id="a4Sheet">
+        <header class="letterhead">
+          <div class="logo-box" id="logoSection">
+            <img id="logoImg" alt="ಶಾಲೆಯ ಲಾಂಛನ" style="display: none;" />
+            <div class="logo-placeholder" id="logoPlaceholder">ಲಾಂಛನ<br />ಅಪ್‌ಲೋಡ್</div>
+          </div>
+
+          <h1 class="school-title editable-area" id="schoolNameEl" contenteditable="true" data-field="schoolName">
+            ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ
+          </h1>
+
+          <div id="metaSection">
+            <p class="school-address-line editable-area" contenteditable="true" data-field="schoolAddress">
+              ತಾ. ಬಾದಾಮಿ, ಜಿ. ಬಾಗಲಕೋಟ
+            </p>
+            <div class="school-meta-line">
+              <span>ಪಿನ್: <span class="editable-area" contenteditable="true" data-field="pinCode">587201</span></span>
+              <span>DISE: <span class="editable-area" contenteditable="true" data-field="diseNo">29020104502</span></span>
+              <span>ಇ-ಮೇಲ್: <span class="editable-area" contenteditable="true" data-field="emailId">ghpskarlakoppa@gmail.com</span></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="ref-date-row" id="refDateSection">
+          <div class="ref-field">
+            <span class="section-label">ಪತ್ರ ಸಂಖ್ಯೆ:</span>
+            <span class="inline-line" contenteditable="true" data-field="refNo">ಸಹಿಪ್ರಾಶಾ/ಕ/2026-27/01</span>
+          </div>
+          <div class="ref-field">
+            <span class="section-label">ದಿನಾಂಕ:</span>
+            <span class="inline-line" contenteditable="true" data-field="date">20/12/2026</span>
+          </div>
+        </div>
+
+        <section class="body-section" id="bodySection">
+          <div class="body-editor" contenteditable="true" data-field="body">ಮಾನ್ಯರೆ,
+
+ಇವರಿಗೆ,
+ಕ್ಷೇತ್ರ ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು, ಬಾದಾಮಿ.
+
+ವಿಷಯ: ಶಾಲೆಯ ದೈನಂದಿನ ಶೈಕ್ಷಣಿಕ ವರದಿ ಸಲ್ಲಿಕೆ ಕುರಿತು.
+
+ಮೇಲ್ಕಂಡ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ನಮ್ಮ ಶಾಲೆಯ ಶೈಕ್ಷಣಿಕ ಹಾಗೂ ಆಡಳಿತಾತ್ಮಕ ಮಾಹಿತಿಯನ್ನು ತಮ್ಮ ಅವಗಾಹನೆಗಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.
+
+ವಂದನೆಗಳೊಂದಿಗೆ.</div>
+        </section>
+
+        <footer class="signature-block" id="signatureSection">
+          <div class="signature-box">
+            <div class="sign-img-wrap">
+              <img id="signImg" alt="ಮುಖ್ಯಗುರುಗಳ ಸಹಿ" style="display: none;" />
+            </div>
+            <div class="sign-caption editable-area" contenteditable="true" data-field="signCaption">
+              ಮುಖ್ಯಗುರುಗಳ ಸಹಿ
+            </div>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <!-- WhatsApp Share Modal -->
+  <div class="modal-backdrop no-print" id="whatsappModal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
+    <div class="modal-card">
+      <h3 id="waModalTitle">💬 ವಾಟ್ಸಾಪ್‌ಗೆ ಪತ್ರ ಕಳುಹಿಸಿ</h3>
+      <div>
+        <label for="waPhoneInput">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (ಐಚ್ಛಿಕ, ದೇಶದ ಕೋಡ್ ಸಹಿತ ಉದಾ: 919876543210)</label>
+        <input type="tel" id="waPhoneInput" placeholder="91XXXXXXXXXX" />
+      </div>
+      <div>
+        <label for="waMessageTextarea">ಸಂದೇಶ ಪೂರ್ವವೀಕ್ಷಣೆ</label>
+        <textarea id="waMessageTextarea" rows="7"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn secondary" id="waCopyBtn">📋 ನಕಲಿಸಿ</button>
+        <button type="button" class="btn" style="background:#0284c7;border-color:#0ea5e9;" id="waNativeShareBtn">📤 ಶೇರ್ ಮಾಡಿ</button>
+        <a class="btn whatsapp" id="waDirectLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer">ವಾಟ್ಸಾಪ್ ತೆರೆಯಿರಿ</a>
+        <button type="button" class="btn secondary" id="waCloseBtn">ಮುಚ್ಚಿ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v4';
+
+      const DEFAULT_TOGGLES = {
+        logo: true,
+        meta: true,
+        refDate: true,
+        body: true,
+        signature: true
+      };
+
+      const DEFAULT_FIELDS = {
+        schoolName: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ',
+        schoolAddress: 'ತಾ. ಬಾದಾಮಿ, ಜಿ. ಬಾಗಲಕೋಟ',
+        pinCode: '587201',
+        diseNo: '29020104502',
+        emailId: 'ghpskarlakoppa@gmail.com',
+        refNo: 'ಸಹಿಪ್ರಾಶಾ/ಕ/2026-27/01',
+        date: '20/12/2026',
+        body: 'ಮಾನ್ಯರೆ,\n\nಇವರಿಗೆ,\nಕ್ಷೇತ್ರ ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು, ಬಾದಾಮಿ.\n\nವಿಷಯ: ಶಾಲೆಯ ದೈನಂದಿನ ಶೈಕ್ಷಣಿಕ ವರದಿ ಸಲ್ಲಿಕೆ ಕುರಿತು.\n\nಮೇಲ್ಕಂಡ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ನಮ್ಮ ಶಾಲೆಯ ಶೈಕ್ಷಣಿಕ ಹಾಗೂ ಆಡಳಿತಾತ್ಮಕ ಮಾಹಿತಿಯನ್ನು ತಮ್ಮ ಅವಗಾಹನೆಗಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.\n\nವಂದನೆಗಳೊಂದಿಗೆ.',
+        signCaption: 'ಮುಖ್ಯಗುರುಗಳ ಸಹಿ'
+      };
+
+      const MARGIN_PRESETS = {
+        compact: { screenPadding: '10mm', printPadding: '8mm' },
+        normal: { screenPadding: '14mm', printPadding: '11mm' },
+        wide: { screenPadding: '18mm', printPadding: '15mm' }
+      };
+
+      const state = {
+        preset: 'standard',
+        fontFamily: 'Anek Kannada',
+        titleSize: 28,
+        bodySize: 15,
+        bgTheme: 'bg-blue',
+        marginPreset: 'normal',
+        fitToOnePage: true,
+        logoHeight: 76,
+        signHeight: 54,
+        logoDataUrl: '',
+        signDataUrl: '',
+        toggles: { ...DEFAULT_TOGGLES },
+        fields: { ...DEFAULT_FIELDS }
+      };
+
+      let isPrinting = false;
+      let printTimer = null;
+      let toastTimer = null;
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      function readFieldsFromDOM() {
+        document.querySelectorAll('[data-field]').forEach((el) => {
+          const key = el.getAttribute('data-field');
+          if (key) {
+            state.fields[key] = el.innerText;
+          }
+        });
+      }
+
+      function writeFieldsToDOM() {
+        document.querySelectorAll('[data-field]').forEach((el) => {
+          const key = el.getAttribute('data-field');
+          if (key && state.fields[key] !== undefined) {
+            el.innerText = state.fields[key];
+          }
+        });
+      }
+
+      function saveState() {
+        try {
+          readFieldsFromDOM();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('localStorage save failed:', err);
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          state.preset = parsed.preset === 'blank' ? 'blank' : 'standard';
+          state.fontFamily = parsed.fontFamily || 'Anek Kannada';
+          state.titleSize = clamp(Number(parsed.titleSize) || 28, 20, 38);
+          state.bodySize = clamp(Number(parsed.bodySize) || 15, 12, 22);
+          state.bgTheme = ['bg-blue', 'bg-gold', 'bg-green', 'bg-white'].includes(parsed.bgTheme)
+            ? parsed.bgTheme
+            : 'bg-blue';
+          state.marginPreset = MARGIN_PRESETS[parsed.marginPreset] ? parsed.marginPreset : 'normal';
+          state.fitToOnePage = parsed.fitToOnePage !== undefined ? Boolean(parsed.fitToOnePage) : true;
+          state.logoHeight = clamp(Number(parsed.logoHeight) || 76, 40, 110);
+          state.signHeight = clamp(Number(parsed.signHeight) || 54, 28, 92);
+          state.logoDataUrl = typeof parsed.logoDataUrl === 'string' ? parsed.logoDataUrl : '';
+          state.signDataUrl = typeof parsed.signDataUrl === 'string' ? parsed.signDataUrl : '';
+          state.toggles = { ...DEFAULT_TOGGLES, ...(parsed.toggles || {}) };
+          state.fields = { ...DEFAULT_FIELDS, ...(parsed.fields || {}) };
+        } catch (err) {
+          console.warn('localStorage load failed:', err);
+        }
+      }
+
+      function applySectionToggles() {
+        const map = {
+          logo: 'logoSection',
+          meta: 'metaSection',
+          refDate: 'refDateSection',
+          body: 'bodySection',
+          signature: 'signatureSection'
+        };
+
+        Object.keys(map).forEach((key) => {
+          const el = document.getElementById(map[key]);
+          const active = Boolean(state.toggles[key]);
+          if (el) el.classList.toggle('hidden-section', !active);
+          const btn = document.querySelector(`[data-toggle-key="${key}"]`);
+          if (btn) btn.classList.toggle('active', active);
+        });
+      }
+
+      function fitSchoolTitleSingleLine() {
+        const titleEl = document.getElementById('schoolNameEl');
+        if (!titleEl) return;
+        let size = state.titleSize;
+        titleEl.style.fontSize = `${size}px`;
+        let guard = 0;
+        while (titleEl.scrollWidth > titleEl.clientWidth + 1 && size > 15 && guard < 24) {
+          size -= 1;
+          titleEl.style.fontSize = `${size}px`;
+          guard += 1;
+        }
+      }
+
+      function updatePageSetupScale() {
+        const wrap = document.querySelector('.page-wrap');
+        const sheet = document.getElementById('a4Sheet');
+        if (!wrap || !sheet) return;
+
+        const marginCfg = MARGIN_PRESETS[state.marginPreset] || MARGIN_PRESETS.normal;
+        document.documentElement.style.setProperty('--sheet-padding', marginCfg.screenPadding);
+
+        const availWidth = Math.max(260, wrap.clientWidth - 16);
+        const sheetWidthPx = sheet.offsetWidth || 794;
+        const previewScale = Math.min(1, availWidth / sheetWidthPx);
+        document.documentElement.style.setProperty('--preview-scale', previewScale.toFixed(4));
+
+        if (!state.fitToOnePage) {
+          document.documentElement.style.setProperty('--print-scale', '1');
+          return;
+        }
+
+        const prevTransform = sheet.style.transform;
+        const prevHeight = sheet.style.height;
+        sheet.style.transform = 'none';
+        sheet.style.height = 'auto';
+
+        const contentHeight = sheet.scrollHeight;
+        const a4PrintablePx = (281 * 96) / 25.4;
+        const printScale = contentHeight > a4PrintablePx
+          ? Math.max(0.68, a4PrintablePx / contentHeight)
+          : 1;
+
+        sheet.style.transform = prevTransform;
+        sheet.style.height = prevHeight;
+
+        document.documentElement.style.setProperty('--print-scale', printScale.toFixed(4));
+      }
+
+      function syncImages() {
+        const logoImg = document.getElementById('logoImg');
+        const logoPlaceholder = document.getElementById('logoPlaceholder');
+        if (logoImg && logoPlaceholder) {
+          if (state.logoDataUrl) {
+            logoImg.src = state.logoDataUrl;
+            logoImg.style.display = 'block';
+            logoPlaceholder.style.display = 'none';
+          } else {
+            logoImg.removeAttribute('src');
+            logoImg.style.display = 'none';
+            logoPlaceholder.style.display = 'flex';
+          }
+        }
+
+        const signImg = document.getElementById('signImg');
+        if (signImg) {
+          if (state.signDataUrl) {
+            signImg.src = state.signDataUrl;
+            signImg.style.display = 'block';
+          } else {
+            signImg.removeAttribute('src');
+            signImg.style.display = 'none';
+          }
+        }
+      }
+
+      function syncUI() {
+        document.body.classList.remove('bg-blue', 'bg-gold', 'bg-green', 'bg-white');
+        document.body.classList.add(state.bgTheme);
+
+        document.documentElement.style.setProperty('--letter-font', `'${state.fontFamily}', 'Noto Sans Kannada', sans-serif`);
+        document.documentElement.style.setProperty('--title-size', `${state.titleSize}px`);
+        document.documentElement.style.setProperty('--body-size', `${state.bodySize}px`);
+        document.documentElement.style.setProperty('--logo-height', `${state.logoHeight}px`);
+        document.documentElement.style.setProperty('--sign-height', `${state.signHeight}px`);
+
+        document.getElementById('presetSelect').value = state.preset;
+        document.getElementById('fontSelect').value = state.fontFamily;
+        document.getElementById('themeSelect').value = state.bgTheme;
+        document.getElementById('marginPresetSelect').value = state.marginPreset;
+        document.getElementById('fitOnePageBtn').classList.toggle('active', Boolean(state.fitToOnePage));
+
+        document.getElementById('titleSizeVal').textContent = `${state.titleSize}px`;
+        document.getElementById('bodySizeVal').textContent = `${state.bodySize}px`;
+        document.getElementById('signHeightVal').textContent = `${state.signHeight}px`;
+
+        applySectionToggles();
+        syncImages();
+        fitSchoolTitleSingleLine();
+        updatePageSetupScale();
+      }
+
+      function compressImage(file, maxDim, quality) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/png', quality));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function cleanupPrint() {
+        isPrinting = false;
+        if (printTimer) {
+          clearTimeout(printTimer);
+          printTimer = null;
+        }
+        const marginCfg = MARGIN_PRESETS[state.marginPreset] || MARGIN_PRESETS.normal;
+        document.documentElement.style.setProperty('--sheet-padding', marginCfg.screenPadding);
+        fitSchoolTitleSingleLine();
+        updatePageSetupScale();
+      }
+
+      function openPrintTab() {
+        saveState();
+        fitSchoolTitleSingleLine();
+        updatePageSetupScale();
+        const sheet = document.getElementById('a4Sheet');
+        if (!sheet) return;
+        const marginCfg = MARGIN_PRESETS[state.marginPreset] || MARGIN_PRESETS.normal;
+        const printScale = document.documentElement.style.getPropertyValue('--print-scale') || 1;
+        const html = `<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <title>ಮುದ್ರಣ — ${state.fields.schoolName}</title>
+  <link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(state.fontFamily)}:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 8mm; }
+    body { margin: 0; font-family: '${state.fontFamily}', sans-serif; color: #111827; }
+    .a4-sheet { width: 194mm; min-height: 279mm; padding: ${marginCfg.printPadding}; display: flex; flex-direction: column; transform: scale(${printScale}); transform-origin: top left; }
+    .letterhead { text-align: center; border-bottom: 2.5px solid #0f3d6e; padding-bottom: 8px; margin-bottom: 10px; }
+    .logo-box { display: flex; justify-content: center; margin-bottom: 5px; }
+    .logo-box img { height: ${state.logoHeight}px; width: auto; }
+    .logo-placeholder { display: none; }
+    .school-title { font-size: ${state.titleSize}px; font-weight: 800; color: #0f3d6e; margin: 2px 0 3px; white-space: nowrap; }
+    .school-address-line { font-size: 15px; font-weight: 700; color: #26598a; margin: 0 0 3px; }
+    .school-meta-line { font-size: 12.5px; color: #4b5563; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .ref-date-row { display: flex; justify-content: space-between; font-size: ${state.bodySize}px; font-weight: 600; padding: 6px 0 10px; border-bottom: 1px solid #e2e8f0; margin-bottom: 12px; }
+    .section-label { font-weight: 700; color: #0f3d6e; }
+    .inline-line { border-bottom: none; }
+    .body-section { flex: 1 1 auto; margin-top: 4px; margin-bottom: 16px; }
+    .body-editor { font-size: ${state.bodySize}px; line-height: 1.7; white-space: pre-wrap; }
+    .signature-block { display: flex; justify-content: flex-end; margin-top: auto; }
+    .signature-box { width: 225px; text-align: center; font-size: ${state.bodySize}px; }
+    .sign-img-wrap { min-height: ${state.signHeight + 4}px; display: flex; align-items: flex-end; justify-content: center; }
+    .sign-img-wrap img { height: ${state.signHeight}px; width: auto; mix-blend-mode: multiply; }
+    .sign-caption { font-weight: 700; color: #0f3d6e; border-top: 1px solid #94a3b8; padding-top: 4px; }
+    .hidden-section { display: none !important; }
+  </style>
+</head>
+<body>
+  ${sheet.outerHTML}
+  <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
+</body>
+</html>`;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank', 'noopener,noreferrer');
+        setTimeout(() => URL.revokeObjectURL(url), 15000);
+      }
+
+      function handlePrint() {
+        if (isPrinting) return;
+        isPrinting = true;
+
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+        saveState();
+        fitSchoolTitleSingleLine();
+        updatePageSetupScale();
+
+        const marginCfg = MARGIN_PRESETS[state.marginPreset] || MARGIN_PRESETS.normal;
+        document.documentElement.style.setProperty('--sheet-padding', marginCfg.printPadding);
+
+        const bar = document.getElementById('iframePrintBar');
+        if (window.self !== window.top && bar) {
+          bar.classList.add('visible');
+        }
+
+        requestAnimationFrame(() => {
+          printTimer = setTimeout(() => {
+            try {
+              window.print();
+            } catch (err) {
+              console.warn('Direct print failed:', err);
+              if (bar) bar.classList.add('visible');
+              openPrintTab();
+            } finally {
+              setTimeout(cleanupPrint, 800);
+            }
+          }, 60);
+        });
+      }
+
+      function buildWhatsAppMessage() {
+        readFieldsFromDOM();
+        const f = state.fields;
+        const lines = [
+          `*${f.schoolName}*`,
+          state.toggles.meta ? `${f.schoolAddress}` : '',
+          state.toggles.refDate ? `ಪತ್ರ ಸಂಖ್ಯೆ: ${f.refNo} | ದಿನಾಂಕ: ${f.date}` : '',
+          state.toggles.body ? `\n${f.body}` : '',
+          state.toggles.signature ? `\n— ${f.signCaption}` : ''
+        ].filter(Boolean);
+        return lines.join('\n');
+      }
+
+      function refreshWhatsAppLink() {
+        const phone = document.getElementById('waPhoneInput').value.replace(/\D/g, '');
+        const text = document.getElementById('waMessageTextarea').value;
+        const link = document.getElementById('waDirectLink');
+        const encoded = encodeURIComponent(text);
+        link.href = phone ? `https://wa.me/${phone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+      }
+
+      function bindEvents() {
+        document.getElementById('toggleToolbarBtn').addEventListener('click', () => {
+          document.getElementById('toolbarShell').classList.toggle('open');
+          updatePageSetupScale();
+        });
+
+        document.getElementById('printBtn').addEventListener('click', handlePrint);
+        document.getElementById('openPrintTabBtn').addEventListener('click', openPrintTab);
+        window.addEventListener('afterprint', cleanupPrint);
+
+        document.getElementById('presetSelect').addEventListener('change', (e) => {
+          state.preset = e.target.value;
+          if (state.preset === 'blank') {
+            state.fields.refNo = '';
+            state.fields.date = '';
+            state.fields.body = '';
+            writeFieldsToDOM();
+            showToast('ಖಾಲಿ ಪತ್ರ ಸಿದ್ಧವಾಗಿದೆ');
+          } else {
+            state.fields = { ...DEFAULT_FIELDS };
+            writeFieldsToDOM();
+            showToast('ಸಾಮಾನ್ಯ ಪತ್ರ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ');
+          }
+          syncUI();
+          saveState();
+        });
+
+        document.getElementById('fontSelect').addEventListener('change', (e) => {
+          state.fontFamily = e.target.value;
+          syncUI();
+          saveState();
+        });
+
+        document.getElementById('marginPresetSelect').addEventListener('change', (e) => {
+          state.marginPreset = MARGIN_PRESETS[e.target.value] ? e.target.value : 'normal';
+          syncUI();
+          saveState();
+        });
+
+        document.getElementById('fitOnePageBtn').addEventListener('click', () => {
+          state.fitToOnePage = !state.fitToOnePage;
+          syncUI();
+          saveState();
+        });
+
+        document.getElementById('themeSelect').addEventListener('change', (e) => {
+          state.bgTheme = e.target.value;
+          syncUI();
+          saveState();
+        });
+
+        document.querySelectorAll('[data-size-target]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-size-target');
+            const delta = Number(btn.getAttribute('data-delta')) || 0;
+            if (target === 'titleSize') {
+              state.titleSize = clamp(state.titleSize + delta, 20, 38);
+            } else if (target === 'bodySize') {
+              state.bodySize = clamp(state.bodySize + delta, 12, 22);
+            } else if (target === 'signHeight') {
+              state.signHeight = clamp(state.signHeight + delta, 28, 92);
+            }
+            syncUI();
+            saveState();
+          });
+        });
+
+        document.querySelectorAll('[data-toggle-key]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-toggle-key');
+            if (!key) return;
+            state.toggles[key] = !state.toggles[key];
+            syncUI();
+            saveState();
+          });
+        });
+
+        const logoInput = document.getElementById('logoFileInput');
+        document.getElementById('uploadLogoBtn').addEventListener('click', () => logoInput.click());
+        document.getElementById('logoPlaceholder').addEventListener('click', () => logoInput.click());
+        logoInput.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            state.logoDataUrl = await compressImage(file, 320, 0.9);
+            syncImages();
+            saveState();
+            showToast('ಲಾಂಛನ ಅಪ್‌ಲೋಡ್ ಆಗಿದೆ');
+          } catch (_) {
+            showToast('ಲಾಂಛನ ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ');
+          }
+          e.target.value = '';
+        });
+        document.getElementById('removeLogoBtn').addEventListener('click', () => {
+          state.logoDataUrl = '';
+          syncImages();
+          saveState();
+          showToast('ಲಾಂಛನ ತೆಗೆದುಹಾಕಲಾಗಿದೆ');
+        });
+
+        const signInput = document.getElementById('signFileInput');
+        document.getElementById('uploadSignBtn').addEventListener('click', () => signInput.click());
+        signInput.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            state.signDataUrl = await compressImage(file, 480, 0.92);
+            syncImages();
+            saveState();
+            showToast('ಮುಖ್ಯಗುರುಗಳ ಸಹಿ ಅಪ್‌ಲೋಡ್ ಆಗಿದೆ');
+          } catch (_) {
+            showToast('ಸಹಿ ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ');
+          }
+          e.target.value = '';
+        });
+        document.getElementById('removeSignBtn').addEventListener('click', () => {
+          state.signDataUrl = '';
+          syncImages();
+          saveState();
+          showToast('ಸಹಿ ತೆಗೆದುಹಾಕಲಾಗಿದೆ');
+        });
+
+        document.getElementById('resetAllBtn').addEventListener('click', () => {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (_) {}
+          state.preset = 'standard';
+          state.fontFamily = 'Anek Kannada';
+          state.titleSize = 28;
+          state.bodySize = 15;
+          state.bgTheme = 'bg-blue';
+          state.marginPreset = 'normal';
+          state.fitToOnePage = true;
+          state.logoHeight = 76;
+          state.signHeight = 54;
+          state.logoDataUrl = '';
+          state.signDataUrl = '';
+          state.toggles = { ...DEFAULT_TOGGLES };
+          state.fields = { ...DEFAULT_FIELDS };
+          writeFieldsToDOM();
+          syncUI();
+          saveState();
+          showToast('ಎಲ್ಲವೂ ಮೂಲ ಸ್ಥಿತಿಗೆ ಮರುಹೊಂದಿಸಲಾಗಿದೆ');
+        });
+
+        document.querySelectorAll('[data-field]').forEach((el) => {
+          el.addEventListener('input', () => {
+            if (el.getAttribute('data-field') === 'schoolName') {
+              fitSchoolTitleSingleLine();
+            }
+            updatePageSetupScale();
+            saveState();
+          });
+        });
+
+        const waModal = document.getElementById('whatsappModal');
+        document.getElementById('whatsappOpenBtn').addEventListener('click', () => {
+          document.getElementById('waMessageTextarea').value = buildWhatsAppMessage();
+          refreshWhatsAppLink();
+          waModal.classList.add('open');
+        });
+        document.getElementById('waCloseBtn').addEventListener('click', () => {
+          waModal.classList.remove('open');
+        });
+        waModal.addEventListener('click', (e) => {
+          if (e.target === waModal) waModal.classList.remove('open');
+        });
+        document.getElementById('waPhoneInput').addEventListener('input', refreshWhatsAppLink);
+        document.getElementById('waMessageTextarea').addEventListener('input', refreshWhatsAppLink);
+
+        document.getElementById('waCopyBtn').addEventListener('click', () => {
+          const ta = document.getElementById('waMessageTextarea');
+          ta.focus();
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('ಸಂದೇಶ ನಕಲಿಸಲಾಗಿದೆ');
+          } catch (_) {
+            showToast('ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ');
+          }
+        });
+
+        document.getElementById('waNativeShareBtn').addEventListener('click', async () => {
+          const text = document.getElementById('waMessageTextarea').value;
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: state.fields.schoolName, text });
+            } catch (_) {}
+          } else {
+            showToast('ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ನೇರ ಶೇರ್ ಲಭ್ಯವಿಲ್ಲ');
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          fitSchoolTitleSingleLine();
+          updatePageSetupScale();
+        });
+      }
+
+      loadState();
+      writeFieldsToDOM();
+      syncUI();
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
