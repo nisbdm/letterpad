@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್ (v19)</title>
+  <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್ (v20)</title>
 
   <!-- Google Fonts for Kannada & English Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -223,8 +223,31 @@
       transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
+    .ctrl-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 11px;
+      min-height: 44px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ctrl-check input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+
     input.ctrl-input { cursor: text; min-width: 170px; justify-content: flex-start; }
-    .btn:hover, select.ctrl:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .btn:hover, select.ctrl:hover, .ctrl-check:hover { background: #f1f5f9; border-color: #94a3b8; }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
     .btn-wa { background: #15803d; color: #ffffff; border-color: #166534; }
@@ -340,6 +363,7 @@
       overflow-wrap: break-word;
       max-width: 100%;
     }
+    .school-name-en.hidden { display: none !important; }
 
     .school-meta {
       display: flex;
@@ -684,6 +708,7 @@
       input,
       select { display: none !important; visibility: hidden !important; }
 
+      .school-name-en.hidden { display: none !important; }
       .sign-name:empty::before { content: "" !important; }
       .sign-name { color: var(--accent) !important; font-weight: 800 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
@@ -725,7 +750,7 @@
       .quick-print-bar { position: static; padding: 9px 10px; }
       .quick-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .quick-actions .btn:last-child { grid-column: 1 / -1; }
-      .toolbar-row .btn, .toolbar-row select.ctrl, .toolbar-row input.ctrl-input { flex: 1 1 calc(50% - 6px); }
+      .toolbar-row .btn, .toolbar-row select.ctrl, .toolbar-row input.ctrl-input, .toolbar-row .ctrl-check { flex: 1 1 calc(50% - 6px); }
       .toolbar-row .row-tag, .toolbar-row .ctrl-label { flex: 1 0 100%; }
     }
   </style>
@@ -782,6 +807,11 @@
             <option value="royal">Royal</option>
             <option value="maroon">Maroon</option>
           </select>
+          <button type="button" class="btn btn-toggle on" id="toggleEnglishBtn" data-toggle="english">ಇಂಗ್ಲಿಷ್ ಹೆಸರು</button>
+          <label class="ctrl-check" for="englishNameCheck">
+            <input type="checkbox" id="englishNameCheck" checked />
+            <span>EN Title</span>
+          </label>
           <button type="button" class="btn btn-toggle on" data-toggle="meta">ವಿಳಾಸ/ಮಾಹಿತಿ</button>
           <button type="button" class="btn btn-toggle on" data-toggle="refDate">ಸಂಖ್ಯೆ/ದಿನಾಂಕ</button>
           <button type="button" class="btn btn-toggle on" data-toggle="to">ಇವರಿಗೆ</button>
@@ -951,7 +981,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v19';
+      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v20';
       const VALID_SLOTS = [2, 4, 6, 8];
       const DEFAULT_SIGN_POS = { x: 62, y: 78 };
       const THEME_COLORS = {
@@ -987,7 +1017,9 @@
         autoFitPhotoOnePage: true,
         photoSlots: 4,
         showEmptySlots: false,
+        showEnglishSchoolName: true,
         toggles: {
+          english: true,
           meta: true,
           refDate: true,
           to: true,
@@ -1060,15 +1092,21 @@
           const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
           if (!parsed) return JSON.parse(JSON.stringify(DEFAULTS));
           const photoSlots = normalizeSlotCount(parsed.photoSlots);
+          const mergedToggles = { ...DEFAULTS.toggles, ...(parsed.toggles || {}) };
+          const showEn = typeof parsed.showEnglishSchoolName === 'boolean'
+            ? parsed.showEnglishSchoolName
+            : Boolean(mergedToggles.english);
+          mergedToggles.english = showEn;
           return {
             ...JSON.parse(JSON.stringify(DEFAULTS)),
             ...parsed,
+            showEnglishSchoolName: showEn,
             titleSize: Math.min(52, Math.max(22, Number(parsed.titleSize) || DEFAULTS.titleSize)),
             enTitleSize: Math.min(32, Math.max(14, Number(parsed.enTitleSize) || DEFAULTS.enTitleSize)),
             signPos: normalizeSignPos(parsed.signPos),
             photoSlots,
             activities: normalizeActivities(parsed.activities, photoSlots),
-            toggles: { ...DEFAULTS.toggles, ...(parsed.toggles || {}) }
+            toggles: mergedToggles
           };
         } catch (_) {
           return JSON.parse(JSON.stringify(DEFAULTS));
@@ -1085,6 +1123,8 @@
         presetSelect: document.getElementById('presetSelect'),
         fontSelect: document.getElementById('fontSelect'),
         themeSelect: document.getElementById('themeSelect'),
+        toggleEnglishBtn: document.getElementById('toggleEnglishBtn'),
+        englishNameCheck: document.getElementById('englishNameCheck'),
         marginSelect: document.getElementById('marginSelect'),
         btnFitOnePage: document.getElementById('btnFitOnePage'),
         btnAutoFitPhotoOnePage: document.getElementById('btnAutoFitPhotoOnePage'),
@@ -1151,6 +1191,17 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           if (notify) showToast('ಸಂರಕ್ಷಿಸಲಾಗಿದೆ.');
         } catch (_) {}
+      }
+
+      function setEnglishSchoolNameVisible(visible, notify) {
+        const next = Boolean(visible);
+        state.showEnglishSchoolName = next;
+        state.toggles.english = next;
+        saveState(false);
+        renderAll();
+        if (notify) {
+          showToast(next ? 'ಇಂಗ್ಲಿಷ್ ಶಾಲಾ ಹೆಸರು ಸೇರಿಸಲಾಗಿದೆ.' : 'ಇಂಗ್ಲಿಷ್ ಶಾಲಾ ಹೆಸರು ತೆಗೆದುಹಾಕಲಾಗಿದೆ.');
+        }
       }
 
       function getUploadedPhotoCount() {
@@ -1260,6 +1311,10 @@
 
       function renderAll() {
         const themeHex = THEME_COLORS[state.theme] || THEME_COLORS.classic;
+        const showEn = Boolean(state.showEnglishSchoolName && state.toggles.english);
+        state.showEnglishSchoolName = showEn;
+        state.toggles.english = showEn;
+
         document.body.setAttribute('data-theme', state.theme);
         document.documentElement.style.setProperty('--font-kn', state.font);
         document.documentElement.style.setProperty('--title-size', state.titleSize + 'px');
@@ -1280,6 +1335,7 @@
         els.themeSelect.value = state.theme;
         els.marginSelect.value = state.margin;
         els.photoSlotsSelect.value = String(state.photoSlots);
+        els.englishNameCheck.checked = showEn;
 
         els.btnFitOnePage.classList.toggle('on', !!state.fitOnePage);
         els.btnFitOnePage.classList.toggle('off', !state.fitOnePage);
@@ -1291,6 +1347,7 @@
 
         els.schoolName.textContent = state.schoolName;
         els.schoolNameEn.textContent = state.schoolNameEn;
+        els.schoolNameEn.classList.toggle('hidden', !showEn);
         els.schoolAddress.textContent = state.schoolAddress;
         els.pinCode.textContent = state.pinCode;
         els.diseNo.textContent = state.diseNo;
@@ -1483,7 +1540,11 @@
       };
       els.fontSelect.onchange = () => { state.font = els.fontSelect.value; saveState(false); renderAll(); };
       els.themeSelect.onchange = () => { state.theme = els.themeSelect.value; saveState(false); renderAll(); };
+      els.toggleEnglishBtn.onclick = () => setEnglishSchoolNameVisible(!state.showEnglishSchoolName, true);
+      els.englishNameCheck.onchange = () => setEnglishSchoolNameVisible(els.englishNameCheck.checked, true);
+
       document.querySelectorAll('.btn-toggle[data-toggle]').forEach((b) => {
+        if (b.dataset.toggle === 'english') return;
         b.onclick = () => { state.toggles[b.dataset.toggle] = !state.toggles[b.dataset.toggle]; saveState(false); renderAll(); };
       });
       document.getElementById('titleMinus').onclick = () => { state.titleSize = Math.max(22, state.titleSize - 2); saveState(false); renderAll(); };
@@ -1544,6 +1605,12 @@
         c.style.transform = 'none';
         c.querySelectorAll('[contenteditable]').forEach((n) => n.removeAttribute('contenteditable'));
         c.querySelectorAll('.sign-drag-handle, .photo-controls, .activity-empty, button, input, select').forEach((n) => n.remove());
+        const enClone = c.querySelector('.school-name-en');
+        if (enClone) {
+          const showEn = Boolean(state.showEnglishSchoolName && state.toggles.english);
+          enClone.classList.toggle('hidden', !showEn);
+          if (!showEn) enClone.remove();
+        }
         const themeHex = THEME_COLORS[state.theme] || THEME_COLORS.classic;
         const signNameClone = c.querySelector('.sign-name');
         if (signNameClone) {
@@ -1746,7 +1813,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'GHPS_Karlakoppa_Letterpad_v19.pdf';
+          a.download = 'GHPS_Karlakoppa_Letterpad_v20.pdf';
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
           showToast('PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ.');
@@ -1779,7 +1846,7 @@
         els.waStatus.textContent = 'PDF ಸಿದ್ಧವಾಗುತ್ತಿದೆ...';
         try {
           const blob = await generatePdfBlob();
-          const file = new File([blob], 'GHPS_Karlakoppa_Letterpad_v19.pdf', { type: 'application/pdf' });
+          const file = new File([blob], 'GHPS_Karlakoppa_Letterpad_v20.pdf', { type: 'application/pdf' });
           if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
             await navigator.share({ title: state.schoolName, text: els.waMessage.value, files: [file] });
             els.waStatus.textContent = 'ಹಂಚಲಾಗಿದೆ.';
