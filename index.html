@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್ (v27)</title>
+  <title>letterpad (v27)</title>
 
   <!-- Google Fonts for Kannada & English Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,6 +26,7 @@
       --sheet-pad-v: 10mm;
       --sheet-pad-h: 10mm;
       --preview-scale: 1;
+      --print-fit-scale: 1;
       --print-margin: 10mm;
       --photo-aspect: 16 / 10;
       --photo-gap: 8px;
@@ -717,7 +718,7 @@
     .preview-stage { flex: 1 0 auto; background: #334155; padding: 18px 12px 48px; display: flex; justify-content: center; align-items: flex-start; }
     .preview-scale-box { position: relative; overflow: hidden; border-radius: 6px; background: #fff; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38); }
     .preview-sheet-host { transform-origin: top left; }
-    .preview-sheet-host .sheet { width: 190mm; min-height: 277mm; transform: none !important; border: none; }
+    .preview-sheet-host .sheet { width: 210mm; height: 297mm; min-height: 297mm; transform: none !important; border: none; }
 
     .modal-backdrop { background: rgba(15, 23, 42, 0.58); align-items: center; justify-content: center; padding: 14px; z-index: 50000; }
     .modal-backdrop.open { display: flex; }
@@ -756,7 +757,9 @@
       opacity: 0;
       pointer-events: none;
     }
+
     @page { size: A4 portrait; margin: 0; }
+
     @media print {
       body > *:not(.app-shell) { display: none !important; visibility: hidden !important; }
       .app-shell > *:not(.sheet-stage) { display: none !important; visibility: hidden !important; }
@@ -781,6 +784,7 @@
 
       .school-name-en.hidden { display: none !important; }
       .photo-gallery-wrap.hidden { display: none !important; }
+      .sign-section.hidden { display: none !important; }
       .to-row,
       .subject-row {
         border: none !important;
@@ -788,21 +792,36 @@
       }
       .to-body:empty::before { content: "" !important; }
       .sign-name:empty::before { content: "" !important; }
-      .sign-name { color: var(--accent) !important; font-weight: 800 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .sign-name {
+        color: var(--accent) !important;
+        font-weight: 800 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
 
-      html, body, .app-shell, .sheet-stage, .sheet-scale-box {
+      /* Avoid double-clipping: let .sheet own the exact 210mm x 297mm box */
+      html, body {
         background: #fff !important;
         margin: 0 !important;
         padding: 0 !important;
         width: 210mm !important;
-        height: 297mm !important;
-        max-height: 297mm !important;
-        overflow: hidden !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      .app-shell,
+      .sheet-stage,
+      .sheet-scale-box {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm !important;
+        max-width: 210mm !important;
+        height: auto !important;
+        overflow: visible !important;
         transform: none !important;
         box-shadow: none !important;
         display: block !important;
-        page-break-after: avoid !important;
-        break-after: avoid !important;
       }
 
       .sheet {
@@ -813,11 +832,14 @@
         margin: 0 !important;
         padding: var(--sheet-pad-v) var(--sheet-pad-h) !important;
         border: none !important;
+        transform: scale(var(--print-fit-scale, 1)) !important;
         transform-origin: top left !important;
         display: flex !important;
         flex-direction: column !important;
         position: relative !important;
         overflow: hidden !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
         print-color-adjust: exact !important;
         -webkit-print-color-adjust: exact !important;
       }
@@ -830,9 +852,16 @@
 
       .sign-section {
         position: absolute !important;
+        visibility: visible !important;
+        opacity: 1 !important;
         background: transparent !important;
         box-shadow: none !important;
         outline: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .sign-section * {
+        visibility: visible !important;
       }
     }
 
@@ -944,107 +973,112 @@
           <button type="button" class="btn" id="btnUploadEmblem">ಲಾಂಛನ</button>
           <button type="button" class="btn" id="btnClearEmblem">ಲಾಂಛನ ತೆಗೆ</button>
           <input type="file" id="emblemInput" accept="image/*" hidden />
-          <button type="button" class="btn" id="btnUploadSign">ಮುಖ್ಯಗುರು ಸಹಿ</button>
-          <button type="button" class="btn" id="signMinus">ಸಹಿ -</button>
-          <button type="button" class="btn" id="signPlus">ಸಹಿ +</button>
+          <button type="button" class="btn" id="btnUploadSign">ಸಹಿ ಅಪ್‌ಲೋಡ್</button>
           <button type="button" class="btn" id="btnClearSign">ಸಹಿ ತೆಗೆ</button>
-          <button type="button" class="btn" id="btnResetSignPos">↺ ಸಹಿ ಸ್ಥಾನ ಮರುಹೊಂದಿಸಿ</button>
           <input type="file" id="signInput" accept="image/*" hidden />
-          <span class="ctrl-label">ಸ್ಲಾಟ್:</span>
-          <select class="ctrl" id="photoSlotsSelect">
-            <option value="2">2</option>
-            <option value="4" selected>4</option>
-            <option value="6">6</option>
-            <option value="8">8</option>
+          <button type="button" class="btn" id="btnResetSignPos">ಸಹಿ ಸ್ಥಾನ ಮರುಹೊಂದಿಸಿ</button>
+          <span class="ctrl-label">ಸಹಿ ಗಾತ್ರ:</span>
+          <button type="button" class="btn" id="signMinus">S-</button>
+          <button type="button" class="btn" id="signPlus">S+</button>
+          <span class="ctrl-label">ಫೋಟೋ ಸ್ಲಾಟ್‌ಗಳು:</span>
+          <select class="ctrl" id="photoSlotCount">
+            <option value="2">2 ಫೋಟೋ</option>
+            <option value="4" selected>4 ಫೋಟೋ</option>
+            <option value="6">6 ಫೋಟೋ</option>
+            <option value="8">8 ಫೋಟೋ</option>
           </select>
-          <span class="ctrl-label">ಫೋಟೋ ಕೆಳಗೆ ಜಾಗ:</span>
-          <button type="button" class="btn" id="photoBottomMinus">ಫೋಟೋ ಕೆಳಗೆ -</button>
-          <button type="button" class="btn" id="photoBottomPlus">ಫೋಟೋ ಕೆಳಗೆ +</button>
-          <button type="button" class="btn" id="btnUploadPhoto">+ ಫೋಟೋ</button>
-          <button type="button" class="btn btn-toggle off" id="btnPhotoFitMode">ಫೋಟೋ ಫಿಟ್: Cover</button>
-          <button type="button" class="btn btn-toggle off" id="btnShowEmptySlots">ಖಾಲಿ ಸ್ಲಾಟ್</button>
-          <button type="button" class="btn btn-danger" id="btnClearAllPhotos">ಎಲ್ಲಾ ಫೋಟೋ ತೆಗೆ</button>
-          <button type="button" class="btn" id="btnSaveNow">💾 ಉಳಿಸಿ</button>
-          <button type="button" class="btn btn-danger" id="btnReset">ಮರುಹೊಂದಿಸಿ</button>
+          <button type="button" class="btn" id="btnAddPhotos">📷 ಫೋಟೋ ಸೇರಿಸಿ</button>
+          <button type="button" class="btn btn-toggle off" id="btnToggleEmptySlots">ಖಾಲಿ ಸ್ಲಾಟ್</button>
+          <button type="button" class="btn btn-toggle on" id="btnPhotoFitMode">ಫೋಟೋ: Crop</button>
           <input type="file" id="photoInput" accept="image/*" multiple hidden />
+          <button type="button" class="btn btn-danger" id="btnResetAll">ಮರುಹೊಂದಿಸಿ</button>
         </div>
       </div>
     </section>
 
     <!-- Live A4 Preview Stage -->
-    <div class="sheet-stage" id="sheetStage">
+    <main class="sheet-stage" id="sheetStage">
       <div class="sheet-scale-box" id="sheetScaleBox">
-        <article class="sheet" id="letterSheet">
+        <article class="sheet photo-one-page photo-density-4" id="letterSheet">
+          <!-- Letterhead Header -->
           <header class="letter-header">
             <div class="header-top">
               <img id="headerEmblem" class="header-emblem" alt="ಶಾಲಾ ಲಾಂಛನ" style="display:none;" />
-              <div class="school-name" id="schoolName" contenteditable="true" spellcheck="false">ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ</div>
-              <div class="school-name-en" id="schoolNameEn" contenteditable="true" spellcheck="false">Govt. Higher Primary School, Karlakoppa</div>
+              <h1 class="school-name" id="schoolName" contenteditable="true">ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ</h1>
+              <div class="school-name-en" id="schoolNameEn" contenteditable="true">GHPS KARLAKOPPA</div>
             </div>
             <div class="school-meta" id="schoolMeta">
-              <div class="school-address" id="schoolAddress" contenteditable="true" spellcheck="false">ತಾ|| ಬದಾಮಿ, ಜಿ|| ಬಾಗಲಕೋಟೆ</div>
+              <div class="school-address" id="schoolAddress" contenteditable="true">ತಾ: ಬಾದಾಮಿ, ಜಿ: ಬಾಗಲಕೋಟೆ — 587201</div>
               <div class="school-ids">
-                <span>ಪಿನ್: <strong id="pinCode" contenteditable="true" spellcheck="false">587201 / 587101</strong></span>
-                <span>UDISE / ಶಾಲಾ ಕೋಡ್: <strong id="diseNo" contenteditable="true" spellcheck="false">29020104501</strong></span>
-                <span>ಇ-ಮೇಲ್: <strong id="emailId" contenteditable="true" spellcheck="false">ghpskarlakoppa@gmail.com</strong></span>
+                <span id="schoolDise" contenteditable="true">DISE: 29020104502</span>
+                <span id="schoolPhone" contenteditable="true">ದೂ: 9448000000</span>
+                <span id="schoolEmail" contenteditable="true">ಇ-ಮೇಲ್: ghpskarlakoppa@gmail.com</span>
               </div>
             </div>
           </header>
 
+          <!-- Ref No & Date -->
           <div class="ref-date-row" id="refDateRow">
-            <div class="ref-col"><span>ಸಂಖ್ಯೆ: </span><span class="meta-val" id="refNo" contenteditable="true" spellcheck="false">ಸಹಿಪ್ರಾಶಾ/ಕ/2026-27/</span></div>
-            <div class="date-col"><span>ದಿನಾಂಕ: </span><span class="meta-val" id="letterDate" contenteditable="true" spellcheck="false">21-12-2026</span></div>
+            <div>ಪತ್ರ ಸಂಖ್ಯೆ: <span class="meta-val" id="refNo" contenteditable="true">ಸಹಿಪ್ರಾಶಾ/ಕ/2026-27/01</span></div>
+            <div class="date-col">ದಿನಾಂಕ: <span class="meta-val" id="letterDate" contenteditable="true"></span></div>
           </div>
 
-          <!-- Strictly Left-Aligned "ಇವರಿಗೆ," Recipient Block -->
+          <!-- Recipient Block -->
           <div class="to-row" id="toRow">
             <span class="to-row-label">ಇವರಿಗೆ,</span>
-            <div class="to-body" id="letterTo" contenteditable="true" spellcheck="false"></div>
+            <div class="to-body" id="toBody" contenteditable="true">ಮಾನ್ಯ ಕ್ಷೇತ್ರ ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು,
+ಸಾರ್ವಜನಿಕ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಬಾದಾಮಿ.</div>
           </div>
 
+          <!-- Subject -->
           <div class="subject-row" id="subjectRow">
-            <span>ವಿಷಯ: </span>
-            <span class="meta-val" id="letterSubject" contenteditable="true" spellcheck="false">ಶಾಲಾ ಮಾಹಿತಿ / ಚಟುವಟಿಕೆ ವರದಿ ಸಲ್ಲಿಕೆ ಕುರಿತು.</span>
+            ವಿಷಯ: <span class="meta-val" id="subjectText" contenteditable="true">ಶಾಲಾ ಚಟುವಟಿಕೆಗಳ ಮಾಹಿತಿ ಹಾಗೂ ವರದಿ ಸಲ್ಲಿಕೆ ಕುರಿತು.</span>
           </div>
 
-          <!-- Natural document flow: #letterBody followed immediately by #photoGalleryWrap -->
-          <div class="letter-flow" id="letterFlow">
-            <div class="body-area" id="letterBody" contenteditable="true" spellcheck="false"></div>
+          <!-- Body + Photo Gallery in normal flow -->
+          <div class="letter-flow">
+            <div class="body-area" id="letterBody" contenteditable="true">ಮಾನ್ಯರೇ,
+
+ಮೇಲ್ಕಂಡ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ, ನಮ್ಮ ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪದಲ್ಲಿ ಜರುಗಿದ ಶೈಕ್ಷಣಿಕ ಹಾಗೂ ಸಹಪಠ್ಯ ಚಟುವಟಿಕೆಗಳ ಸಂಕ್ಷಿಪ್ತ ವರದಿ ಮತ್ತು ಛಾಯಾಚಿತ್ರಗಳನ್ನು ತಮ್ಮ ಅವಗಾಹನೆಗಾಗಿ ಈ ಪತ್ರದೊಂದಿಗೆ ಸಲ್ಲಿಸಲಾಗಿದೆ.
+
+ವಂದನೆಗಳೊಂದಿಗೆ.</div>
 
             <section class="photo-gallery-wrap" id="photoGalleryWrap">
-              <div class="photo-gallery-title" id="activitiesTitle" contenteditable="true" spellcheck="false">ಶಾಲಾ ಚಟುವಟಿಕೆಗಳ ಛಾಯಾಚಿತ್ರಗಳು</div>
+              <div class="photo-gallery-title" id="photoGalleryTitle" contenteditable="true">ಚಟುವಟಿಕೆ ಛಾಯಾಚಿತ್ರಗಳು</div>
               <div class="photo-grid" id="photoGrid"></div>
             </section>
           </div>
 
-          <!-- Compact, Freely Movable HM Signature & Details Section -->
-          <section class="sign-section" id="signSection">
-            <div class="sign-box" id="signBox">
-              <div class="sign-drag-handle" id="signDragHandle" title="ಎಳೆದು ಸ್ಥಳಾಂತರಿಸಿ">⋮⋮ ಸಹಿ ಸ್ಥಳಾಂತರಿಸಿ</div>
-              <div class="sign-img-wrap"><img id="signImg" class="sign-img" alt="ಮುಖ್ಯಗುರುಗಳ ಸಹಿ" style="display:none;" /></div>
-              <div class="sign-line" id="signLabel" contenteditable="true" spellcheck="false">ಮುಖ್ಯಗುರುಗಳು</div>
-              <div class="sign-name" id="signName" contenteditable="true" spellcheck="false"></div>
-              <div class="sign-sub" id="signSub" contenteditable="true" spellcheck="false">ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ</div>
+          <!-- Movable Head Master Signature Block -->
+          <section class="sign-section" id="signSection" aria-label="ಮುಖ್ಯಗುರುಗಳ ಸಹಿ">
+            <div class="sign-box">
+              <div class="sign-drag-handle" id="signDragHandle" title="ಎಳೆದು ಸ್ಥಾನ ಬದಲಿಸಿ">⠿ ಸಹಿ ಎಳೆಯಿರಿ</div>
+              <div class="sign-img-wrap">
+                <img id="signImg" class="sign-img" alt="ಸಹಿ" style="display:none;" />
+              </div>
+              <div class="sign-line" id="signRole" contenteditable="true">ಮುಖ್ಯಗುರುಗಳು</div>
+              <div class="sign-name" id="signName" contenteditable="true"></div>
+              <div class="sign-sub" id="signSchoolSub" contenteditable="true">ಸ.ಹಿ.ಪ್ರಾ. ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ</div>
             </div>
           </section>
 
-          <!-- Pinned Bottom Address Footer -->
-          <footer class="letter-footer" id="letterFooter" contenteditable="true" spellcheck="false">
-            ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ, ತಾ|| ಬದಾಮಿ, ಜಿ|| ಬಾಗಲಕೋಟೆ, ಪಿನ್-587201 / 587101 • ghpskarlakoppa@gmail.com
+          <!-- Pinned Footer -->
+          <footer class="letter-footer" id="letterFooter" contenteditable="true">
+            ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ತಾ: ಬಾದಾಮಿ, ಜಿ: ಬಾಗಲಕೋಟೆ | GHPS KARLAKOPPA
           </footer>
         </article>
       </div>
-    </div>
+    </main>
   </div>
 
   <!-- Print Preview Modal -->
-  <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-label="ಮುದ್ರಣ ವೀಕ್ಷಣೆ">
+  <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-label="ಮುದ್ರಣ ಪೂರ್ವವೀಕ್ಷಣೆ">
     <div class="preview-bar">
-      <span class="preview-title">ಮುದ್ರಣ ವೀಕ್ಷಣೆ (190mm A4 Portrait)</span>
+      <div class="preview-title">A4 ಮುದ್ರಣ ಪೂರ್ವವೀಕ್ಷಣೆ (210mm × 297mm)</div>
       <div class="preview-actions">
         <button type="button" class="btn btn-primary" id="btnPreviewPrint">🖨️ ಈಗ ಮುದ್ರಿಸಿ</button>
         <button type="button" class="btn" id="btnPreviewPdf">📄 PDF ಡೌನ್‌ಲೋಡ್</button>
-        <button type="button" class="btn btn-danger" id="btnClosePreview">✕ ಮುಚ್ಚಿ</button>
+        <button type="button" class="btn" id="btnClosePreview">✕ ಮುಚ್ಚಿ</button>
       </div>
     </div>
     <div class="preview-stage" id="previewStage">
@@ -1054,81 +1088,54 @@
     </div>
   </div>
 
-  <!-- WhatsApp Share Modal -->
+  <!-- WhatsApp PDF Share Modal -->
   <div class="modal-backdrop" id="waModal" role="dialog" aria-modal="true" aria-label="ವಾಟ್ಸಾಪ್ PDF ಹಂಚಿಕೆ">
     <div class="modal-card">
       <div class="modal-header">
-        <span>💬 ವಾಟ್ಸಾಪ್ PDF ಹಂಚಿಕೆ</span>
+        <span>💬 ವಾಟ್ಸಾಪ್ ಮೂಲಕ PDF ಕಳುಹಿಸಿ</span>
         <button type="button" class="btn" id="btnCloseWa">✕</button>
       </div>
-      <label for="waPhone">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (ಐಚ್ಛಿಕ)</label>
-      <input type="tel" id="waPhone" placeholder="919845000000" />
+      <label for="waPhone">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (ಐಚ್ಛಿಕ, 10 ಅಂಕಿ ಅಥವಾ 91...)</label>
+      <input type="tel" id="waPhone" placeholder="ಉದಾ: 9448000000" />
       <label for="waMessage">ಸಂದೇಶ</label>
       <textarea id="waMessage" rows="3"></textarea>
       <div class="modal-status" id="waStatus"></div>
       <div class="modal-actions">
-        <button type="button" class="btn" id="btnModalPdf">📄 PDF ಡೌನ್‌ಲೋಡ್</button>
-        <button type="button" class="btn btn-wa" id="btnShareWaPdf">📤 PDF ಹಂಚಿ / ವಾಟ್ಸಾಪ್</button>
-        <a class="btn" id="waDirectLink" href="https://wa.me/" target="_blank" rel="noopener">ವಾಟ್ಸಾಪ್ ತೆರೆಯಿರಿ</a>
+        <button type="button" class="btn" id="btnWaDownloadPdf">📄 PDF ಡೌನ್‌ಲೋಡ್</button>
+        <button type="button" class="btn btn-wa" id="btnWaOpenChat">💬 ವಾಟ್ಸಾಪ್ ತೆರೆಯಿರಿ</button>
       </div>
     </div>
   </div>
 
-  <iframe id="printFrameHost" title="ಮುದ್ರಣ ಫ್ರೇಮ್"></iframe>
+  <!-- Hidden Iframe for Sandboxed Print Fallback -->
+  <iframe id="printFrameHost" title="Print Frame"></iframe>
+
+  <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v27';
-      const FALLBACK_STORAGE_KEYS = [
-        'ghps_karlakoppa_letterpad_v26',
-        'ghps_karlakoppa_letterpad_v25',
-        'ghps_karlakoppa_letterpad_v24',
-        'ghps_karlakoppa_letterpad_v23',
-        'ghps_karlakoppa_letterpad_v22',
-        'ghps_karlakoppa_letterpad_v21',
-        'ghps_karlakoppa_letterpad_v20'
-      ];
-      const VALID_SLOTS = [2, 4, 6, 8];
-      const DEFAULT_SIGN_POS = { x: 62, y: 78 };
-      const A4_WIDTH_PX = 794;
-      const A4_HEIGHT_PX = 1123;
-      const THEME_COLORS = {
-        classic: '#1d4ed8',
-        emerald: '#047857',
-        royal: '#4338ca',
-        maroon: '#9f1239'
-      };
+      'use strict';
 
-      const PRESETS = {
-        normal: {
-          subject: 'ಶಾಲಾ ಮಾಹಿತಿ / ಚಟುವಟಿಕೆ ವರದಿ ಸಲ್ಲಿಕೆ ಕುರಿತು.',
-          body: 'ಮಾನ್ಯರೇ,\n\nಮೇಲ್ಕಂಡ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ನಮ್ಮ ಶಾಲೆಯ ಅಗತ್ಯ ಮಾಹಿತಿ ಹಾಗೂ ಚಟುವಟಿಕೆಗಳ ವಿವರವನ್ನು ಈ ಪತ್ರದೊಂದಿಗೆ ಲಗತ್ತಿಸಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.\n\nವಂದನೆಗಳೊಂದಿಗೆ,'
-        },
-        activity: {
-          subject: 'ಶಾಲಾ ಚಟುವಟಿಕೆಗಳ ಛಾಯಾಚಿತ್ರ ಸಹಿತ ವರದಿ.',
-          body: 'ಮಾನ್ಯರೇ,\n\nಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪದಲ್ಲಿ ಕೈಗೊಂಡ ಶೈಕ್ಷಣಿಕ ಹಾಗೂ ಸಹಪಠ್ಯ ಚಟುವಟಿಕೆಗಳ ಛಾಯಾಚಿತ್ರಗಳನ್ನು ಕೆಳಗೆ ನೀಡಲಾಗಿದೆ.\n\nತಮ್ಮ ಅವಗಾಹನೆಗೆ,'
-        },
-        blank: { subject: '', body: '' }
-      };
+      const STORAGE_KEY = 'ghps_letterpad_v27_state';
 
       const DEFAULTS = {
-        toolbarCollapsed: false,
-        preset: 'normal',
         theme: 'classic',
         font: "'Noto Sans Kannada', 'Anek Kannada', sans-serif",
         titleSize: 38,
         enTitleSize: 19,
         bodySize: 15,
         signSize: 56,
-        photoBottomSpace: 64,
         margin: 'normal',
         fitOnePage: false,
         autoFitPhotoOnePage: true,
-        photoSlots: 4,
-        photoFitMode: 'cover',
         showEmptySlots: false,
-        showEnglishSchoolName: true,
+        photoFitContain: false,
+        photoSlotCount: 4,
+        hmName: '',
+        emblemDataUrl: '',
+        signDataUrl: '',
+        signPos: { xPct: 62, yPct: 78 },
         toggles: {
           english: true,
           meta: true,
@@ -1140,1019 +1147,869 @@
           sign: true,
           footer: true
         },
-        schoolName: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ',
-        schoolNameEn: 'Govt. Higher Primary School, Karlakoppa',
-        schoolAddress: 'ತಾ|| ಬದಾಮಿ, ಜಿ|| ಬಾಗಲಕೋಟೆ',
-        pinCode: '587201 / 587101',
-        diseNo: '29020104501',
-        emailId: 'ghpskarlakoppa@gmail.com',
-        refNo: 'ಸಹಿಪ್ರಾಶಾ/ಕ/2026-27/',
-        letterDate: '21-12-2026',
-        letterTo: '',
-        letterSubject: PRESETS.normal.subject,
-        letterBody: PRESETS.normal.body,
-        activitiesTitle: 'ಶಾಲಾ ಚಟುವಟಿಕೆಗಳ ಛಾಯಾಚಿತ್ರಗಳು',
-        activities: [
-          { photo: '', caption: '', collapsed: false },
-          { photo: '', caption: '', collapsed: false },
-          { photo: '', caption: '', collapsed: false },
-          { photo: '', caption: '', collapsed: false }
-        ],
-        signLabel: 'ಮುಖ್ಯಗುರುಗಳು',
-        signName: '',
-        signSub: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ',
-        signPos: { ...DEFAULT_SIGN_POS },
-        letterFooter: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ, ತಾ|| ಬದಾಮಿ, ಜಿ|| ಬಾಗಲಕೋಟೆ, ಪಿನ್-587201 / 587101 • ghpskarlakoppa@gmail.com',
-        emblemData: '',
-        signData: ''
+        fields: {
+          schoolName: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ',
+          schoolNameEn: 'GHPS KARLAKOPPA',
+          schoolAddress: 'ತಾ: ಬಾದಾಮಿ, ಜಿ: ಬಾಗಲಕೋಟೆ — 587201',
+          schoolDise: 'DISE: 29020104502',
+          schoolPhone: 'ದೂ: 9448000000',
+          schoolEmail: 'ಇ-ಮೇಲ್: ghpskarlakoppa@gmail.com',
+          refNo: 'ಸಹಿಪ್ರಾಶಾ/ಕ/2026-27/01',
+          letterDate: getTodayKannadaOrIso(),
+          toBody: 'ಮಾನ್ಯ ಕ್ಷೇತ್ರ ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು,\nಸಾರ್ವಜನಿಕ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಬಾದಾಮಿ.',
+          subjectText: 'ಶಾಲಾ ಚಟುವಟಿಕೆಗಳ ಮಾಹಿತಿ ಹಾಗೂ ವರದಿ ಸಲ್ಲಿಕೆ ಕುರಿತು.',
+          letterBody: 'ಮಾನ್ಯರೇ,\n\nಮೇಲ್ಕಂಡ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ, ನಮ್ಮ ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪದಲ್ಲಿ ಜರುಗಿದ ಶೈಕ್ಷಣಿಕ ಹಾಗೂ ಸಹಪಠ್ಯ ಚಟುವಟಿಕೆಗಳ ಸಂಕ್ಷಿಪ್ತ ವರದಿ ಮತ್ತು ಛಾಯಾಚಿತ್ರಗಳನ್ನು ತಮ್ಮ ಅವಗಾಹನೆಗಾಗಿ ಈ ಪತ್ರದೊಂದಿಗೆ ಸಲ್ಲಿಸಲಾಗಿದೆ.\n\nವಂದನೆಗಳೊಂದಿಗೆ.',
+          photoGalleryTitle: 'ಚಟುವಟಿಕೆ ಛಾಯಾಚಿತ್ರಗಳು',
+          signRole: 'ಮುಖ್ಯಗುರುಗಳು',
+          signSchoolSub: 'ಸ.ಹಿ.ಪ್ರಾ. ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ',
+          letterFooter: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ತಾ: ಬಾದಾಮಿ, ಜಿ: ಬಾಗಲಕೋಟೆ | GHPS KARLAKOPPA'
+        },
+        photos: []
       };
 
-      function formatBracketName(raw) {
-        const clean = String(raw || '').replace(/^[\s(（]+|[\s)）]+$/g, '').trim();
-        return clean ? '(' + clean + ')' : '';
+      function getTodayKannadaOrIso() {
+        const d = new Date();
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+        return `${dd}/${mm}/${yyyy}`;
       }
 
-      function normalizeSlotCount(v) {
-        return VALID_SLOTS.includes(Number(v)) ? Number(v) : 4;
-      }
-
-      function normalizeSignPos(pos) {
-        if (!pos || typeof pos.x !== 'number' || typeof pos.y !== 'number') {
-          return { ...DEFAULT_SIGN_POS };
-        }
-        return {
-          x: Math.max(0, Math.min(88, Number(pos.x) || DEFAULT_SIGN_POS.x)),
-          y: Math.max(2, Math.min(92, Number(pos.y) || DEFAULT_SIGN_POS.y))
-        };
-      }
-
-      function normalizeActivities(list, count) {
-        const limit = normalizeSlotCount(count);
-        return Array.from({ length: limit }, (_, i) => {
-          const item = (Array.isArray(list) && list[i]) || {};
-          return {
-            photo: item.photo || '',
-            caption: item.caption || '',
-            collapsed: Boolean(item.collapsed)
-          };
-        });
-      }
-
-      function loadState() {
-        try {
-          let raw = null;
-          let matchedFallbackKey = null;
-          if (localStorage.getItem(STORAGE_KEY)) {
-            raw = localStorage.getItem(STORAGE_KEY);
-          } else {
-            for (const key of FALLBACK_STORAGE_KEYS) {
-              const candidate = localStorage.getItem(key);
-              if (candidate) {
-                raw = candidate;
-                matchedFallbackKey = key;
-                break;
-              }
-            }
-          }
-          const parsed = JSON.parse(raw || 'null');
-          if (!parsed) return JSON.parse(JSON.stringify(DEFAULTS));
-          const photoSlots = normalizeSlotCount(parsed.photoSlots);
-          const mergedToggles = { ...DEFAULTS.toggles, ...(parsed.toggles || {}) };
-          const showEn = typeof parsed.showEnglishSchoolName === 'boolean'
-            ? parsed.showEnglishSchoolName
-            : Boolean(mergedToggles.english);
-          mergedToggles.english = showEn;
-          const loaded = {
-            ...JSON.parse(JSON.stringify(DEFAULTS)),
-            ...parsed,
-            showEnglishSchoolName: showEn,
-            titleSize: Math.min(52, Math.max(22, Number(parsed.titleSize) || DEFAULTS.titleSize)),
-            enTitleSize: Math.min(32, Math.max(14, Number(parsed.enTitleSize) || DEFAULTS.enTitleSize)),
-            photoBottomSpace: Math.min(220, Math.max(0, Number(parsed.photoBottomSpace) ?? DEFAULTS.photoBottomSpace)),
-            signPos: normalizeSignPos(parsed.signPos),
-            photoSlots,
-            photoFitMode: parsed.photoFitMode === 'contain' ? 'contain' : 'cover',
-            activities: normalizeActivities(parsed.activities, photoSlots),
-            toggles: mergedToggles
-          };
-          if (matchedFallbackKey && !localStorage.getItem(STORAGE_KEY)) {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded)); } catch (_) {}
-          }
-          return loaded;
-        } catch (_) {
-          return JSON.parse(JSON.stringify(DEFAULTS));
-        }
+      function cloneDefaults() {
+        return JSON.parse(JSON.stringify(DEFAULTS));
       }
 
       let state = loadState();
-      let pendingSlot = null;
-      let toastTimer = null;
 
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefaults();
+          const parsed = JSON.parse(raw);
+          const base = cloneDefaults();
+          return {
+            ...base,
+            ...parsed,
+            signPos: { ...base.signPos, ...(parsed.signPos || {}) },
+            toggles: { ...base.toggles, ...(parsed.toggles || {}) },
+            fields: { ...base.fields, ...(parsed.fields || {}) },
+            photos: Array.isArray(parsed.photos) ? parsed.photos : []
+          };
+        } catch (err) {
+          console.warn('Failed to load saved state:', err);
+          return cloneDefaults();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Failed to save state:', err);
+        }
+      }
+
+      // DOM references
       const els = {
+        body: document.body,
+        sheet: document.getElementById('letterSheet'),
+        sheetScaleBox: document.getElementById('sheetScaleBox'),
+        sheetStage: document.getElementById('sheetStage'),
         toolbarWrap: document.getElementById('toolbarWrap'),
         btnToggleToolbar: document.getElementById('btnToggleToolbar'),
-        presetSelect: document.getElementById('presetSelect'),
-        fontSelect: document.getElementById('fontSelect'),
-        themeSelect: document.getElementById('themeSelect'),
-        toggleEnglishBtn: document.getElementById('toggleEnglishBtn'),
-        englishNameCheck: document.getElementById('englishNameCheck'),
-        marginSelect: document.getElementById('marginSelect'),
-        btnFitOnePage: document.getElementById('btnFitOnePage'),
-        btnAutoFitPhotoOnePage: document.getElementById('btnAutoFitPhotoOnePage'),
-        hmNameInput: document.getElementById('hmNameInput'),
-        photoSlotsSelect: document.getElementById('photoSlotsSelect'),
-        btnPhotoFitMode: document.getElementById('btnPhotoFitMode'),
-        btnShowEmptySlots: document.getElementById('btnShowEmptySlots'),
-        sheetStage: document.getElementById('sheetStage'),
-        sheetScaleBox: document.getElementById('sheetScaleBox'),
-        letterSheet: document.getElementById('letterSheet'),
+        toast: document.getElementById('toast'),
+
         badgeImg: document.getElementById('badgeImg'),
         badgeFallback: document.getElementById('badgeFallback'),
         headerEmblem: document.getElementById('headerEmblem'),
-        emblemInput: document.getElementById('emblemInput'),
+        signImg: document.getElementById('signImg'),
+        signSection: document.getElementById('signSection'),
+        signDragHandle: document.getElementById('signDragHandle'),
+        signName: document.getElementById('signName'),
+        hmNameInput: document.getElementById('hmNameInput'),
+
         schoolName: document.getElementById('schoolName'),
         schoolNameEn: document.getElementById('schoolNameEn'),
         schoolMeta: document.getElementById('schoolMeta'),
         schoolAddress: document.getElementById('schoolAddress'),
-        pinCode: document.getElementById('pinCode'),
-        diseNo: document.getElementById('diseNo'),
-        emailId: document.getElementById('emailId'),
+        schoolDise: document.getElementById('schoolDise'),
+        schoolPhone: document.getElementById('schoolPhone'),
+        schoolEmail: document.getElementById('schoolEmail'),
         refDateRow: document.getElementById('refDateRow'),
         refNo: document.getElementById('refNo'),
         letterDate: document.getElementById('letterDate'),
         toRow: document.getElementById('toRow'),
-        letterTo: document.getElementById('letterTo'),
+        toBody: document.getElementById('toBody'),
         subjectRow: document.getElementById('subjectRow'),
-        letterSubject: document.getElementById('letterSubject'),
-        letterFlow: document.getElementById('letterFlow'),
+        subjectText: document.getElementById('subjectText'),
         letterBody: document.getElementById('letterBody'),
         photoGalleryWrap: document.getElementById('photoGalleryWrap'),
-        activitiesTitle: document.getElementById('activitiesTitle'),
+        photoGalleryTitle: document.getElementById('photoGalleryTitle'),
         photoGrid: document.getElementById('photoGrid'),
-        photoInput: document.getElementById('photoInput'),
-        signSection: document.getElementById('signSection'),
-        signBox: document.getElementById('signBox'),
-        signDragHandle: document.getElementById('signDragHandle'),
-        signImg: document.getElementById('signImg'),
-        signLabel: document.getElementById('signLabel'),
-        signName: document.getElementById('signName'),
-        signSub: document.getElementById('signSub'),
-        signInput: document.getElementById('signInput'),
+        signRole: document.getElementById('signRole'),
+        signSchoolSub: document.getElementById('signSchoolSub'),
         letterFooter: document.getElementById('letterFooter'),
+
+        presetSelect: document.getElementById('presetSelect'),
+        fontSelect: document.getElementById('fontSelect'),
+        themeSelect: document.getElementById('themeSelect'),
+        marginSelect: document.getElementById('marginSelect'),
+        photoSlotCount: document.getElementById('photoSlotCount'),
+        englishNameCheck: document.getElementById('englishNameCheck'),
+        toggleEnglishBtn: document.getElementById('toggleEnglishBtn'),
+        btnFitOnePage: document.getElementById('btnFitOnePage'),
+        btnAutoFitPhotoOnePage: document.getElementById('btnAutoFitPhotoOnePage'),
+        btnToggleEmptySlots: document.getElementById('btnToggleEmptySlots'),
+        btnPhotoFitMode: document.getElementById('btnPhotoFitMode'),
+
+        emblemInput: document.getElementById('emblemInput'),
+        signInput: document.getElementById('signInput'),
+        photoInput: document.getElementById('photoInput'),
+
         previewModal: document.getElementById('previewModal'),
         previewStage: document.getElementById('previewStage'),
         previewScaleBox: document.getElementById('previewScaleBox'),
         previewSheetHost: document.getElementById('previewSheetHost'),
+
         waModal: document.getElementById('waModal'),
         waPhone: document.getElementById('waPhone'),
         waMessage: document.getElementById('waMessage'),
         waStatus: document.getElementById('waStatus'),
-        waDirectLink: document.getElementById('waDirectLink'),
-        printFrameHost: document.getElementById('printFrameHost'),
-        toast: document.getElementById('toast')
+        printFrameHost: document.getElementById('printFrameHost')
       };
 
+      let toastTimer = null;
       function showToast(msg) {
         els.toast.textContent = msg;
         els.toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2800);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2600);
       }
 
-      function saveState(notify) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          if (notify) showToast('ಸಂರಕ್ಷಿಸಲಾಗಿದೆ.');
-        } catch (_) {}
+      function applyThemeAndFonts() {
+        els.body.setAttribute('data-theme', state.theme);
+        document.documentElement.style.setProperty('--font-kn', state.font);
+        document.documentElement.style.setProperty('--title-size', `${state.titleSize}px`);
+        document.documentElement.style.setProperty('--en-title-size', `${state.enTitleSize}px`);
+        document.documentElement.style.setProperty('--body-size', `${state.bodySize}px`);
+        document.documentElement.style.setProperty('--sign-size', `${state.signSize}px`);
+
+        const marginMap = {
+          tight: { pad: '7mm', print: '7mm' },
+          normal: { pad: '10mm', print: '10mm' },
+          wide: { pad: '14mm', print: '14mm' }
+        };
+        const m = marginMap[state.margin] || marginMap.normal;
+        document.documentElement.style.setProperty('--sheet-pad-v', m.pad);
+        document.documentElement.style.setProperty('--sheet-pad-h', m.pad);
+        document.documentElement.style.setProperty('--print-margin', m.print);
+
+        els.themeSelect.value = state.theme;
+        els.fontSelect.value = state.font;
+        els.marginSelect.value = state.margin;
+        els.photoSlotCount.value = String(state.photoSlotCount);
       }
 
-      function setEnglishSchoolNameVisible(visible, notify) {
-        const next = Boolean(visible);
-        state.showEnglishSchoolName = next;
-        state.toggles.english = next;
-        saveState(false);
-        renderAll();
-        if (notify) {
-          showToast(next ? 'ಇಂಗ್ಲಿಷ್ ಶಾಲಾ ಹೆಸರು ಸೇರಿಸಲಾಗಿದೆ.' : 'ಇಂಗ್ಲಿಷ್ ಶಾಲಾ ಹೆಸರು ತೆಗೆದುಹಾಕಲಾಗಿದೆ.');
+      function applyFields() {
+        const f = state.fields;
+        els.schoolName.textContent = f.schoolName;
+        els.schoolNameEn.textContent = f.schoolNameEn;
+        els.schoolAddress.textContent = f.schoolAddress;
+        els.schoolDise.textContent = f.schoolDise;
+        els.schoolPhone.textContent = f.schoolPhone;
+        els.schoolEmail.textContent = f.schoolEmail;
+        els.refNo.textContent = f.refNo;
+        els.letterDate.textContent = f.letterDate;
+        els.toBody.textContent = f.toBody;
+        els.subjectText.textContent = f.subjectText;
+        els.letterBody.textContent = f.letterBody;
+        els.photoGalleryTitle.textContent = f.photoGalleryTitle;
+        els.signRole.textContent = f.signRole;
+        els.signSchoolSub.textContent = f.signSchoolSub;
+        els.letterFooter.textContent = f.letterFooter;
+
+        const cleanName = (state.hmName || '').trim();
+        els.hmNameInput.value = cleanName;
+        els.signName.textContent = cleanName ? `(${cleanName.replace(/^\(+|\)+$/g, '')})` : '';
+      }
+
+      function applyImages() {
+        if (state.emblemDataUrl) {
+          els.headerEmblem.src = state.emblemDataUrl;
+          els.headerEmblem.style.display = 'block';
+          els.badgeImg.src = state.emblemDataUrl;
+          els.badgeImg.style.display = 'block';
+          els.badgeFallback.style.display = 'none';
+        } else {
+          els.headerEmblem.removeAttribute('src');
+          els.headerEmblem.style.display = 'none';
+          els.badgeImg.removeAttribute('src');
+          els.badgeImg.style.display = 'none';
+          els.badgeFallback.style.display = '';
+        }
+
+        if (state.signDataUrl) {
+          els.signImg.src = state.signDataUrl;
+          els.signImg.style.display = 'block';
+        } else {
+          els.signImg.removeAttribute('src');
+          els.signImg.style.display = 'none';
         }
       }
 
-      function getUploadedPhotoCount() {
-        return normalizeActivities(state.activities, state.photoSlots).filter((a) => a.photo && !a.collapsed).length;
+      function applyToggles() {
+        const t = state.toggles;
+        els.schoolNameEn.classList.toggle('hidden', !t.english);
+        els.englishNameCheck.checked = !!t.english;
+        els.toggleEnglishBtn.classList.toggle('on', !!t.english);
+        els.toggleEnglishBtn.classList.toggle('off', !t.english);
+
+        els.schoolMeta.classList.toggle('hidden', !t.meta);
+        els.refDateRow.classList.toggle('hidden', !t.refDate);
+        els.toRow.classList.toggle('hidden', !t.to);
+        els.subjectRow.classList.toggle('hidden', !t.subject);
+        els.letterBody.classList.toggle('hidden', !t.body);
+        els.photoGalleryWrap.classList.toggle('hidden', !t.activities);
+        els.signSection.classList.toggle('hidden', !t.sign);
+        els.letterFooter.classList.toggle('hidden', !t.footer);
+
+        document.querySelectorAll('[data-toggle]').forEach((btn) => {
+          const key = btn.getAttribute('data-toggle');
+          const active = !!t[key];
+          btn.classList.toggle('on', active);
+          btn.classList.toggle('off', !active);
+        });
+
+        els.btnFitOnePage.classList.toggle('on', !!state.fitOnePage);
+        els.btnFitOnePage.classList.toggle('off', !state.fitOnePage);
+        els.sheet.classList.toggle('fit-one-page', !!state.fitOnePage);
+
+        els.btnAutoFitPhotoOnePage.classList.toggle('on', !!state.autoFitPhotoOnePage);
+        els.btnAutoFitPhotoOnePage.classList.toggle('off', !state.autoFitPhotoOnePage);
+        els.sheet.classList.toggle('photo-one-page', !!state.autoFitPhotoOnePage);
+
+        els.btnToggleEmptySlots.classList.toggle('on', !!state.showEmptySlots);
+        els.btnToggleEmptySlots.classList.toggle('off', !state.showEmptySlots);
+        els.photoGrid.classList.toggle('show-empty-slots', !!state.showEmptySlots);
+
+        els.btnPhotoFitMode.textContent = state.photoFitContain ? 'ಫೋಟೋ: Fit' : 'ಫೋಟೋ: Crop';
+        els.btnPhotoFitMode.classList.toggle('on', !!state.photoFitContain);
+        els.btnPhotoFitMode.classList.toggle('off', !state.photoFitContain);
       }
 
-      function shouldFitOnePage() {
-        return state.fitOnePage || (state.autoFitPhotoOnePage && state.toggles.activities && getUploadedPhotoCount() > 0);
+      function applySignPosition() {
+        const x = Math.max(0, Math.min(72, Number(state.signPos.xPct) || 62));
+        const y = Math.max(0, Math.min(90, Number(state.signPos.yPct) || 78));
+        els.signSection.style.setProperty('--sign-x', `${x}%`);
+        els.signSection.style.setProperty('--sign-y', `${y}%`);
       }
 
-      function applyPhotoPageMode(sheetEl) {
-        const c = getUploadedPhotoCount();
-        const fit = state.autoFitPhotoOnePage && state.toggles.activities && c > 0;
-        sheetEl.classList.toggle('photo-one-page', fit);
-        sheetEl.classList.toggle('photo-density-2', fit && c >= 1 && c <= 2);
-        sheetEl.classList.toggle('photo-density-4', fit && c >= 3 && c <= 4);
-        sheetEl.classList.toggle('photo-density-6', fit && c >= 5 && c <= 6);
-        sheetEl.classList.toggle('photo-density-8', fit && c >= 7);
-        sheetEl.classList.toggle('fit-one-page', !!state.fitOnePage);
-      }
+      function renderPhotos() {
+        const count = Number(state.photoSlotCount) || 4;
+        els.sheet.classList.remove('photo-density-2', 'photo-density-4', 'photo-density-6', 'photo-density-8');
+        els.sheet.classList.add(`photo-density-${count}`);
+        els.photoGrid.classList.toggle('cols-1', count === 1);
 
-      function applySignPosition(sectionEl) {
-        const pos = normalizeSignPos(state.signPos);
-        sectionEl.style.setProperty('--sign-x', pos.x.toFixed(2) + '%');
-        sectionEl.style.setProperty('--sign-y', pos.y.toFixed(2) + '%');
-        sectionEl.style.left = pos.x.toFixed(2) + '%';
-        sectionEl.style.top = pos.y.toFixed(2) + '%';
-      }
+        const frag = document.createDocumentFragment();
+        const hasAnyPhoto = state.photos.some((p) => p && p.src);
 
-      function updatePreviewScale() {
-        const avail = Math.max(220, (els.sheetStage.clientWidth || window.innerWidth) - 8);
-        const w = els.letterSheet.offsetWidth || 794;
-        const scale = Math.min(1, avail / w);
-        document.documentElement.style.setProperty('--preview-scale', scale.toFixed(4));
-        els.sheetScaleBox.style.width = Math.round(w * scale) + 'px';
-        els.sheetScaleBox.style.height = Math.round((els.letterSheet.scrollHeight || 1122) * scale) + 'px';
-      }
-
-      function updateModalPreviewScale() {
-        if (!els.previewModal.classList.contains('open')) return;
-        const hostSheet = els.previewSheetHost.querySelector('.sheet');
-        if (!hostSheet) return;
-        const availW = Math.max(220, (els.previewStage.clientWidth || window.innerWidth) - 24);
-        const sheetW = hostSheet.offsetWidth || 718;
-        const scale = Math.min(1, availW / sheetW);
-        els.previewSheetHost.style.transform = 'scale(' + scale.toFixed(4) + ')';
-        els.previewScaleBox.style.width = Math.round(sheetW * scale) + 'px';
-        els.previewScaleBox.style.height = Math.round((hostSheet.scrollHeight || 1047) * scale) + 'px';
-      }
-
-      function renderPhotoGrid() {
-        state.activities = normalizeActivities(state.activities, state.photoSlots);
-        els.photoGrid.innerHTML = '';
-        let visible = 0, uploaded = 0;
-
-        state.activities.forEach((item, idx) => {
+        for (let i = 0; i < count; i++) {
+          const item = state.photos[i] || { src: '', caption: '' };
+          const isEmpty = !item.src;
           const card = document.createElement('div');
-          card.className = 'photo-card' + (!item.photo ? ' is-empty' : '') + (item.collapsed ? ' is-collapsed' : '');
-          if (item.photo && !item.collapsed) { visible++; uploaded++; }
-          if (!item.photo && !item.collapsed && state.showEmptySlots) visible++;
+          card.className = 'photo-card' + (isEmpty ? ' is-empty' : '') + (!hasAnyPhoto && !state.showEmptySlots ? ' is-collapsed' : '');
 
           const media = document.createElement('div');
           media.className = 'photo-media';
-          if (item.photo) {
+
+          if (item.src) {
             const img = document.createElement('img');
-            img.className = 'photo-img' + (state.photoFitMode === 'contain' ? ' fit-contain' : '');
-            img.src = item.photo;
-            img.decoding = 'sync';
-            img.loading = 'eager';
+            img.className = 'photo-img' + (state.photoFitContain ? ' fit-contain' : '');
+            img.src = item.src;
+            img.alt = item.caption || `ಫೋಟೋ ${i + 1}`;
+            img.onerror = function () {
+              this.onerror = null;
+              this.src = `https://placehold.co/640x400/e2e8f0/334155?text=Photo+${i + 1}`;
+            };
             media.appendChild(img);
 
             const ctrls = document.createElement('div');
             ctrls.className = 'photo-controls';
 
-            const rep = document.createElement('button');
-            rep.type = 'button';
-            rep.className = 'photo-btn';
-            rep.textContent = 'ಬದಲಿಸಿ';
-            rep.onclick = () => { pendingSlot = idx; els.photoInput.multiple = false; els.photoInput.click(); };
+            const replaceBtn = document.createElement('button');
+            replaceBtn.type = 'button';
+            replaceBtn.className = 'photo-btn';
+            replaceBtn.textContent = 'ಬದಲಿಸಿ';
+            replaceBtn.addEventListener('click', () => triggerSlotUpload(i));
 
-            const rem = document.createElement('button');
-            rem.type = 'button';
-            rem.className = 'photo-btn remove';
-            rem.textContent = '✕ ತೆಗೆ';
-            rem.onclick = () => { state.activities[idx] = { photo: '', caption: '', collapsed: true }; saveState(false); renderAll(); };
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'photo-btn remove';
+            removeBtn.textContent = 'ಅಳಿಸಿ';
+            removeBtn.addEventListener('click', () => {
+              state.photos[i] = { src: '', caption: '' };
+              saveState();
+              renderPhotos();
+              updatePreviewScale();
+            });
 
-            ctrls.append(rep, rem);
+            ctrls.appendChild(replaceBtn);
+            ctrls.appendChild(removeBtn);
             media.appendChild(ctrls);
           } else {
-            const empty = document.createElement('div');
-            empty.className = 'photo-empty';
-            empty.textContent = 'ಫೋಟೋ ' + (idx + 1) + ' ಸೇರಿಸಿ';
-            empty.onclick = () => { pendingSlot = idx; els.photoInput.multiple = false; els.photoInput.click(); };
-            media.appendChild(empty);
+            const emptyBox = document.createElement('div');
+            emptyBox.className = 'photo-empty';
+            emptyBox.textContent = `+ ಫೋಟೋ ${i + 1} ಸೇರಿಸಿ`;
+            emptyBox.addEventListener('click', () => triggerSlotUpload(i));
+            media.appendChild(emptyBox);
           }
 
-          const cap = document.createElement('div');
-          cap.className = 'photo-caption';
-          cap.contentEditable = 'true';
-          cap.spellcheck = false;
-          cap.textContent = item.caption;
-          cap.oninput = () => { state.activities[idx].caption = cap.textContent; saveState(false); };
+          const caption = document.createElement('div');
+          caption.className = 'photo-caption';
+          caption.contentEditable = 'true';
+          caption.textContent = item.caption || '';
+          caption.addEventListener('input', () => {
+            if (!state.photos[i]) state.photos[i] = { src: '', caption: '' };
+            state.photos[i].caption = caption.textContent;
+            saveState();
+          });
 
-          card.append(media, cap);
-          els.photoGrid.appendChild(card);
-        });
+          card.appendChild(media);
+          card.appendChild(caption);
+          frag.appendChild(card);
+        }
 
-        els.photoGrid.classList.toggle('cols-1', uploaded === 1 && !state.showEmptySlots);
-        els.photoGalleryWrap.classList.toggle('hidden', !state.toggles.activities || visible === 0);
+        els.photoGrid.innerHTML = '';
+        els.photoGrid.appendChild(frag);
       }
 
-      function renderAll() {
-        const themeHex = THEME_COLORS[state.theme] || THEME_COLORS.classic;
-        const showEn = Boolean(state.showEnglishSchoolName && state.toggles.english);
-        state.showEnglishSchoolName = showEn;
-        state.toggles.english = showEn;
+      let pendingPhotoSlotIndex = null;
+      function triggerSlotUpload(index) {
+        pendingPhotoSlotIndex = index;
+        els.photoInput.value = '';
+        els.photoInput.click();
+      }
 
-        document.body.setAttribute('data-theme', state.theme);
-        document.documentElement.style.setProperty('--font-kn', state.font);
-        document.documentElement.style.setProperty('--title-size', state.titleSize + 'px');
-        document.documentElement.style.setProperty('--en-title-size', state.enTitleSize + 'px');
-        document.documentElement.style.setProperty('--body-size', state.bodySize + 'px');
-        document.documentElement.style.setProperty('--sign-size', state.signSize + 'px');
-        document.documentElement.style.setProperty('--photo-bottom-space', state.photoBottomSpace + 'px');
-
-        const m = state.margin === 'tight' ? ['7mm', '8mm'] : state.margin === 'wide' ? ['16mm', '16mm'] : ['10mm', '10mm'];
-        document.documentElement.style.setProperty('--sheet-pad-v', m[0]);
-        document.documentElement.style.setProperty('--sheet-pad-h', m[1]);
-
-        els.toolbarWrap.classList.toggle('collapsed', !!state.toolbarCollapsed);
-        els.btnToggleToolbar.setAttribute('aria-expanded', String(!state.toolbarCollapsed));
-        els.btnToggleToolbar.textContent = state.toolbarCollapsed ? '⚙️ ಟೂಲ್‌ಬಾರ್ ▼' : '⚙️ ಟೂಲ್‌ಬಾರ್ ▲';
-
-        els.presetSelect.value = state.preset;
-        els.fontSelect.value = state.font;
-        els.themeSelect.value = state.theme;
-        els.marginSelect.value = state.margin;
-        els.photoSlotsSelect.value = String(state.photoSlots);
-        els.englishNameCheck.checked = showEn;
-
-        els.btnFitOnePage.classList.toggle('on', !!state.fitOnePage);
-        els.btnFitOnePage.classList.toggle('off', !state.fitOnePage);
-        els.btnAutoFitPhotoOnePage.classList.toggle('on', !!state.autoFitPhotoOnePage);
-        els.btnAutoFitPhotoOnePage.classList.toggle('off', !state.autoFitPhotoOnePage);
-        els.btnShowEmptySlots.classList.toggle('on', !!state.showEmptySlots);
-        els.btnShowEmptySlots.classList.toggle('off', !state.showEmptySlots);
-        els.photoGrid.classList.toggle('show-empty-slots', !!state.showEmptySlots);
-        const isContain = state.photoFitMode === 'contain';
-        els.btnPhotoFitMode.textContent = isContain ? 'ಫೋಟೋ ಫಿಟ್: Contain' : 'ಫೋಟೋ ಫಿಟ್: Cover';
-        els.btnPhotoFitMode.classList.toggle('on', isContain);
-        els.btnPhotoFitMode.classList.toggle('off', !isContain);
-        els.schoolAddress.textContent = state.schoolAddress;
-        els.pinCode.textContent = state.pinCode;
-        els.diseNo.textContent = state.diseNo;
-        els.emailId.textContent = state.emailId;
-        els.refNo.textContent = state.refNo;
-        els.letterDate.textContent = state.letterDate;
-        els.letterTo.textContent = state.letterTo;
-        els.letterSubject.textContent = state.letterSubject;
-        els.letterBody.textContent = state.letterBody;
-        els.activitiesTitle.textContent = state.activitiesTitle;
-        els.signLabel.textContent = state.signLabel;
-        els.signSub.textContent = state.signSub;
-        els.letterFooter.textContent = state.letterFooter;
-
-        const rawHm = state.signName.replace(/^[\s(（]+|[\s)）]+$/g, '').trim();
-        if (document.activeElement !== els.hmNameInput) els.hmNameInput.value = rawHm;
-        if (document.activeElement !== els.signName) els.signName.textContent = formatBracketName(rawHm);
-        els.signName.style.color = themeHex;
-
-        els.schoolMeta.classList.toggle('hidden', !state.toggles.meta);
-        els.refDateRow.classList.toggle('hidden', !state.toggles.refDate);
-        els.toRow.classList.toggle('hidden', !state.toggles.to);
-        els.subjectRow.classList.toggle('hidden', !state.toggles.subject);
-        els.letterBody.classList.toggle('hidden', !state.toggles.body);
-        els.signSection.classList.toggle('hidden', !state.toggles.sign);
-        els.letterFooter.classList.toggle('hidden', !state.toggles.footer);
-
-        document.querySelectorAll('.btn-toggle[data-toggle]').forEach((b) => {
-          const on = !!state.toggles[b.dataset.toggle];
-          b.classList.toggle('on', on);
-          b.classList.toggle('off', !on);
-        });
-
-        els.headerEmblem.style.display = els.badgeImg.style.display = state.emblemData ? 'block' : 'none';
-        els.badgeFallback.style.display = state.emblemData ? 'none' : 'inline';
-        if (state.emblemData) { els.headerEmblem.src = els.badgeImg.src = state.emblemData; }
-
-        els.signImg.style.display = state.signData ? 'block' : 'none';
-        if (state.signData) els.signImg.src = state.signData;
-
-        applySignPosition(els.signSection);
-        renderPhotoGrid();
-        applyPhotoPageMode(els.letterSheet);
-        requestAnimationFrame(() => {
-          updatePreviewScale();
-          updateModalPreviewScale();
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
         });
       }
 
-      // Scale-aware Pointer Dragging for HM Signature Section (#signSection)
-      (function initSignDrag() {
+      function updatePreviewScale() {
+        const stageW = els.sheetStage.clientWidth || window.innerWidth || 1024;
+        const sheetPxW = 210 * 3.7795275591; // ~793.7px
+        const sheetPxH = 297 * 3.7795275591; // ~1122.5px
+        const scale = Math.min(1, Math.max(0.28, (stageW - 12) / sheetPxW));
+        document.documentElement.style.setProperty('--preview-scale', scale.toFixed(4));
+
+        const renderedH = Math.max(sheetPxH, els.sheet.scrollHeight) * scale;
+        els.sheetScaleBox.style.width = `${Math.round(sheetPxW * scale)}px`;
+        els.sheetScaleBox.style.height = `${Math.round(renderedH)}px`;
+      }
+
+      // Movable Head Master Signature (Pointer events for mouse + touch)
+      (function initSignatureDrag() {
         let dragging = false;
-        let activePointerId = null;
-        let startClientX = 0, startClientY = 0;
-        let origLeftPx = 0, origTopPx = 0;
+        let startX = 0;
+        let startY = 0;
+        let originXPct = 62;
+        let originYPct = 78;
 
-        els.signSection.addEventListener('pointerdown', (e) => {
-          if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
-          const target = e.target;
-          const isHandle = target === els.signDragHandle || els.signDragHandle.contains(target);
-          const isEditable = target && target.closest && target.closest('[contenteditable="true"]');
-          if (!isHandle && isEditable) return;
-
-          e.preventDefault();
-          const sheetRect = els.letterSheet.getBoundingClientRect();
-          const secRect = els.signSection.getBoundingClientRect();
-          const scale = sheetRect.width / (els.letterSheet.offsetWidth || 1) || 1;
-
-          origLeftPx = (secRect.left - sheetRect.left) / scale;
-          origTopPx = (secRect.top - sheetRect.top) / scale;
-          startClientX = e.clientX;
-          startClientY = e.clientY;
-          activePointerId = e.pointerId;
+        function onPointerDown(e) {
+          if (e.target && e.target.getAttribute('contenteditable') === 'true') return;
           dragging = true;
-
+          startX = e.clientX;
+          startY = e.clientY;
+          originXPct = Number(state.signPos.xPct) || 62;
+          originYPct = Number(state.signPos.yPct) || 78;
           els.signSection.classList.add('is-dragging');
           try { els.signSection.setPointerCapture(e.pointerId); } catch (_) {}
-        });
+          e.preventDefault();
+        }
 
-        els.signSection.addEventListener('pointermove', (e) => {
-          if (!dragging || e.pointerId !== activePointerId) return;
-          const sheetRect = els.letterSheet.getBoundingClientRect();
-          const scale = sheetRect.width / (els.letterSheet.offsetWidth || 1) || 1;
-          const sheetW = els.letterSheet.offsetWidth || 794;
-          const sheetH = els.letterSheet.scrollHeight || 1122;
-          const secW = els.signSection.offsetWidth || 256;
-          const secH = els.signSection.offsetHeight || 96;
+        function onPointerMove(e) {
+          if (!dragging) return;
+          const rect = els.sheet.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const dxPct = ((e.clientX - startX) / rect.width) * 100;
+          const dyPct = ((e.clientY - startY) / rect.height) * 100;
+          state.signPos.xPct = Math.max(0, Math.min(72, originXPct + dxPct));
+          state.signPos.yPct = Math.max(0, Math.min(90, originYPct + dyPct));
+          applySignPosition();
+        }
 
-          const dx = (e.clientX - startClientX) / scale;
-          const dy = (e.clientY - startClientY) / scale;
-
-          const nextLeft = Math.max(0, Math.min(sheetW - secW, origLeftPx + dx));
-          const nextTop = Math.max(8, Math.min(sheetH - secH - 12, origTopPx + dy));
-
-          const xPct = (nextLeft / sheetW) * 100;
-          const yPct = (nextTop / sheetH) * 100;
-
-          state.signPos = normalizeSignPos({ x: Number(xPct.toFixed(2)), y: Number(yPct.toFixed(2)) });
-          applySignPosition(els.signSection);
-        });
-
-        function stopDrag(e) {
+        function onPointerUp(e) {
           if (!dragging) return;
           dragging = false;
           els.signSection.classList.remove('is-dragging');
-          try { els.signSection.releasePointerCapture(activePointerId); } catch (_) {}
-          activePointerId = null;
-          saveState(false);
+          try { els.signSection.releasePointerCapture(e.pointerId); } catch (_) {}
+          saveState();
         }
 
-        els.signSection.addEventListener('pointerup', stopDrag);
-        els.signSection.addEventListener('pointercancel', stopDrag);
+        els.signDragHandle.addEventListener('pointerdown', onPointerDown);
+        els.signSection.addEventListener('pointerdown', (e) => {
+          if (e.target === els.signDragHandle || e.target === els.signSection) {
+            onPointerDown(e);
+          }
+        });
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
       })();
 
-      document.getElementById('btnResetSignPos').addEventListener('click', () => {
-        state.signPos = { ...DEFAULT_SIGN_POS };
-        state.photoBottomSpace = DEFAULTS.photoBottomSpace;
-        saveState(false);
-        renderAll();
-        showToast('ಸಹಿ ಸ್ಥಾನ ಮತ್ತು ಜಾಗ ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
-      });
+      // Contenteditable sync
+      function bindEditableFields() {
+        const map = [
+          [els.schoolName, 'schoolName'],
+          [els.schoolNameEn, 'schoolNameEn'],
+          [els.schoolAddress, 'schoolAddress'],
+          [els.schoolDise, 'schoolDise'],
+          [els.schoolPhone, 'schoolPhone'],
+          [els.schoolEmail, 'schoolEmail'],
+          [els.refNo, 'refNo'],
+          [els.letterDate, 'letterDate'],
+          [els.toBody, 'toBody'],
+          [els.subjectText, 'subjectText'],
+          [els.letterBody, 'letterBody'],
+          [els.photoGalleryTitle, 'photoGalleryTitle'],
+          [els.signRole, 'signRole'],
+          [els.signSchoolSub, 'signSchoolSub'],
+          [els.letterFooter, 'letterFooter']
+        ];
 
-      function compressImage(file, maxDim, cb) {
-        const r = new FileReader();
-        r.onload = () => {
-          const rawUrl = String(r.result || '');
-          const img = new Image();
-          img.onload = () => {
-            const longest = Math.max(img.width || 1, img.height || 1);
-            if (longest <= maxDim) {
-              cb(rawUrl);
-              return;
-            }
-            const k = maxDim / longest;
-            const c = document.createElement('canvas');
-            c.width = Math.max(1, Math.round(img.width * k));
-            c.height = Math.max(1, Math.round(img.height * k));
-            const ctx = c.getContext('2d');
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = 'high';
-            ctx.drawImage(img, 0, 0, c.width, c.height);
-            const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-            cb(mime === 'image/png' ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.96));
-          };
-          img.src = rawUrl;
-        };
-        r.readAsDataURL(file);
-      }
-
-      [
-        [els.schoolName, 'schoolName'],
-        [els.schoolNameEn, 'schoolNameEn'],
-        [els.schoolAddress, 'schoolAddress'],
-        [els.pinCode, 'pinCode'],
-        [els.diseNo, 'diseNo'],
-        [els.emailId, 'emailId'],
-        [els.refNo, 'refNo'],
-        [els.letterDate, 'letterDate'],
-        [els.letterTo, 'letterTo'],
-        [els.letterSubject, 'letterSubject'],
-        [els.letterBody, 'letterBody'],
-        [els.activitiesTitle, 'activitiesTitle'],
-        [els.signLabel, 'signLabel'],
-        [els.signSub, 'signSub'],
-        [els.letterFooter, 'letterFooter']
-      ].forEach(([el, key]) => {
-        el.addEventListener('input', () => {
-          state[key] = el.textContent;
-          saveState(false);
-          requestAnimationFrame(updatePreviewScale);
-        });
-      });
-
-      els.hmNameInput.addEventListener('input', () => {
-        const clean = els.hmNameInput.value.replace(/^[\s(（]+|[\s)）]+$/g, '').trim();
-        state.signName = clean;
-        els.signName.textContent = formatBracketName(clean);
-        saveState(false);
-      });
-
-      els.signName.addEventListener('input', () => {
-        const clean = els.signName.textContent.replace(/^[\s(（]+|[\s)）]+$/g, '').trim();
-        state.signName = clean;
-        els.hmNameInput.value = clean;
-        saveState(false);
-      });
-
-      els.signName.addEventListener('blur', () => {
-        els.signName.textContent = formatBracketName(state.signName);
-      });
-
-      // Toolbar Controls
-      els.btnToggleToolbar.onclick = () => { state.toolbarCollapsed = !state.toolbarCollapsed; saveState(false); renderAll(); };
-      els.presetSelect.onchange = () => {
-        state.preset = els.presetSelect.value;
-        const p = PRESETS[state.preset] || PRESETS.normal;
-        state.letterSubject = p.subject;
-        state.letterBody = p.body;
-        saveState(false);
-        renderAll();
-      };
-      els.fontSelect.onchange = () => { state.font = els.fontSelect.value; saveState(false); renderAll(); };
-      els.themeSelect.onchange = () => { state.theme = els.themeSelect.value; saveState(false); renderAll(); };
-      els.toggleEnglishBtn.onclick = () => setEnglishSchoolNameVisible(!state.showEnglishSchoolName, true);
-      els.englishNameCheck.onchange = () => setEnglishSchoolNameVisible(els.englishNameCheck.checked, true);
-
-      document.querySelectorAll('.btn-toggle[data-toggle]').forEach((b) => {
-        if (b.dataset.toggle === 'english') return;
-        b.onclick = () => { state.toggles[b.dataset.toggle] = !state.toggles[b.dataset.toggle]; saveState(false); renderAll(); };
-      });
-      document.getElementById('titleMinus').onclick = () => { state.titleSize = Math.max(22, state.titleSize - 2); saveState(false); renderAll(); };
-      document.getElementById('titlePlus').onclick = () => { state.titleSize = Math.min(52, state.titleSize + 2); saveState(false); renderAll(); };
-      document.getElementById('enTitleMinus').onclick = () => { state.enTitleSize = Math.max(14, state.enTitleSize - 1); saveState(false); renderAll(); };
-      document.getElementById('enTitlePlus').onclick = () => { state.enTitleSize = Math.min(32, state.enTitleSize + 2); saveState(false); renderAll(); };
-      document.getElementById('bodyMinus').onclick = () => { state.bodySize = Math.max(12, state.bodySize - 1); saveState(false); renderAll(); };
-      document.getElementById('bodyPlus').onclick = () => { state.bodySize = Math.min(22, state.bodySize + 1); saveState(false); renderAll(); };
-      els.marginSelect.onchange = () => { state.margin = els.marginSelect.value; saveState(false); renderAll(); };
-      els.btnFitOnePage.onclick = () => { state.fitOnePage = !state.fitOnePage; saveState(false); renderAll(); };
-      els.btnAutoFitPhotoOnePage.onclick = () => { state.autoFitPhotoOnePage = !state.autoFitPhotoOnePage; saveState(false); renderAll(); };
-
-      document.getElementById('btnUploadEmblem').onclick = () => els.emblemInput.click();
-      els.emblemInput.onchange = (e) => { const f = e.target.files && e.target.files[0]; if (f) compressImage(f, 320, (u) => { state.emblemData = u; saveState(false); renderAll(); }); e.target.value = ''; };
-      document.getElementById('btnClearEmblem').onclick = () => { state.emblemData = ''; saveState(false); renderAll(); };
-
-      document.getElementById('btnUploadSign').onclick = () => els.signInput.click();
-      els.signInput.onchange = (e) => { const f = e.target.files && e.target.files[0]; if (f) compressImage(f, 420, (u) => { state.signData = u; state.toggles.sign = true; saveState(false); renderAll(); }); e.target.value = ''; };
-      document.getElementById('signMinus').onclick = () => { state.signSize = Math.max(28, state.signSize - 6); saveState(false); renderAll(); };
-      document.getElementById('signPlus').onclick = () => { state.signSize = Math.min(96, state.signSize + 6); saveState(false); renderAll(); };
-      document.getElementById('photoBottomMinus').onclick = () => { state.photoBottomSpace = Math.max(0, state.photoBottomSpace - 16); saveState(false); renderAll(); };
-      document.getElementById('photoBottomPlus').onclick = () => { state.photoBottomSpace = Math.min(220, state.photoBottomSpace + 16); saveState(false); renderAll(); };
-      document.getElementById('btnClearSign').onclick = () => { state.signData = ''; saveState(false); renderAll(); };
-
-      els.photoSlotsSelect.onchange = () => {
-        state.photoSlots = normalizeSlotCount(els.photoSlotsSelect.value);
-        state.activities = normalizeActivities(state.activities, state.photoSlots);
-        saveState(false);
-        renderAll();
-      };
-      document.getElementById('btnUploadPhoto').onclick = () => { pendingSlot = null; els.photoInput.multiple = true; els.photoInput.click(); };
-      els.btnPhotoFitMode.onclick = () => {
-        state.photoFitMode = state.photoFitMode === 'contain' ? 'cover' : 'contain';
-        saveState(false);
-        renderAll();
-        showToast(state.photoFitMode === 'contain' ? 'ಫೋಟೋ ಪೂರ್ಣ ಪ್ರಮಾಣದಲ್ಲಿ (Contain) ಹೊಂದಿಸಲಾಗಿದೆ.' : 'ಫೋಟೋ ಜಾಗ ತುಂಬುವಂತೆ (Cover) ಹೊಂದಿಸಲಾಗಿದೆ.');
-      };
-      els.btnShowEmptySlots.onclick = () => { state.showEmptySlots = !state.showEmptySlots; if (state.showEmptySlots) state.toggles.activities = true; saveState(false); renderAll(); };
-      document.getElementById('btnClearAllPhotos').onclick = () => { state.activities = normalizeActivities([], state.photoSlots).map((a) => ({ ...a, collapsed: true })); state.showEmptySlots = false; saveState(false); renderAll(); };
-      els.photoInput.onchange = (e) => {
-        const files = Array.from(e.target.files || []).slice(0, state.photoSlots);
-        if (!files.length) return;
-        const slots = pendingSlot !== null ? [pendingSlot] : files.map((_, i) => i);
-        let done = 0;
-        files.slice(0, slots.length).forEach((file, i) => {
-          compressImage(file, 2200, (u) => {
-            state.activities[slots[i]].photo = u;
-            state.activities[slots[i]].collapsed = false;
-            if (++done === slots.length) { state.toggles.activities = true; saveState(false); renderAll(); }
+        map.forEach(([el, key]) => {
+          el.addEventListener('input', () => {
+            state.fields[key] = el.textContent;
+            saveState();
+            updatePreviewScale();
           });
         });
-        pendingSlot = null;
-        e.target.value = '';
-      };
 
-      document.getElementById('btnSaveNow').onclick = () => saveState(true);
-      document.getElementById('btnReset').onclick = () => {
-        localStorage.removeItem(STORAGE_KEY);
-        FALLBACK_STORAGE_KEYS.forEach((k) => localStorage.removeItem(k));
-        state = JSON.parse(JSON.stringify(DEFAULTS));
-        renderAll();
-        showToast('ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
-      };
-
-      function resolveNonOverlappingSignPosition(sheetEl, secEl) {
-        if (!sheetEl || !secEl) return;
-        const sheetW = sheetEl.offsetWidth || A4_WIDTH_PX;
-        const sheetH = sheetEl.offsetHeight || A4_HEIGHT_PX;
-        const secW = secEl.offsetWidth || 256;
-        const secH = secEl.offsetHeight || 96;
-        const footerEl = sheetEl.querySelector('.letter-footer');
-        const footerH = footerEl && !footerEl.classList.contains('hidden') ? (footerEl.offsetHeight || 38) : 14;
-        const maxBottom = sheetH - footerH - 12;
-
-        const pos = normalizeSignPos(state.signPos);
-        let leftPx = (pos.x / 100) * sheetW;
-        let topPx = (pos.y / 100) * sheetH;
-
-        leftPx = Math.max(12, Math.min(sheetW - secW - 12, leftPx));
-        topPx = Math.max(8, Math.min(maxBottom - secH, topPx));
-
-        const galleryEl = sheetEl.querySelector('.photo-gallery-wrap');
-        if (galleryEl && !galleryEl.classList.contains('hidden')) {
-          const galRect = galleryEl.getBoundingClientRect();
-          const sheetRect = sheetEl.getBoundingClientRect();
-          const scale = sheetRect.width > 0 ? sheetRect.width / sheetW : 1;
-          const galTop = (galRect.top - sheetRect.top) / scale;
-          const galBottom = (galRect.bottom - sheetRect.top) / scale;
-          const bottomSpace = Number(state.photoBottomSpace) || 0;
-          const clearanceBottom = galBottom + Math.max(16, Math.min(bottomSpace, 72));
-
-          const signRight = leftPx + secW;
-          const signLeft = leftPx;
-          const galLeft = (galRect.left - sheetRect.left) / scale;
-          const galRight = (galRect.right - sheetRect.left) / scale;
-          const horizOverlap = signRight > galLeft && signLeft < galRight;
-
-          const signBottom = topPx + secH;
-          const vertOverlap = signBottom > galTop && topPx < clearanceBottom;
-
-          if (horizOverlap && vertOverlap) {
-            const candidateTop = Math.min(maxBottom - secH, clearanceBottom);
-            if (candidateTop >= topPx) {
-              topPx = candidateTop;
-            } else if (galTop - secH - 10 >= 8) {
-              topPx = galTop - secH - 10;
-            } else {
-              topPx = Math.max(8, maxBottom - secH);
-            }
-          }
-        }
-
-        const xPct = Number(((leftPx / sheetW) * 100).toFixed(2));
-        const yPct = Number(((topPx / sheetH) * 100).toFixed(2));
-        secEl.style.left = xPct + '%';
-        secEl.style.top = yPct + '%';
-      }
-
-      function fitSheetToSinglePage(sheetEl) {
-        if (!sheetEl) return 1;
-        sheetEl.style.transform = 'none';
-        sheetEl.style.transformOrigin = 'top left';
-        const targetH = A4_HEIGHT_PX;
-        const contentH = sheetEl.scrollHeight;
-        let scale = 1;
-        if (contentH > targetH) {
-          scale = Math.max(0.55, targetH / contentH);
-          sheetEl.style.transform = 'scale(' + scale.toFixed(4) + ')';
-        }
-        return scale;
-      }
-
-      function buildCleanSheetClone() {
-        const c = els.letterSheet.cloneNode(true);
-        c.style.transform = 'none';
-        c.style.width = A4_WIDTH_PX + 'px';
-        c.style.height = A4_HEIGHT_PX + 'px';
-        c.style.minHeight = A4_HEIGHT_PX + 'px';
-        c.style.maxHeight = A4_HEIGHT_PX + 'px';
-        c.style.overflow = 'hidden';
-        c.querySelectorAll('[contenteditable]').forEach((n) => n.removeAttribute('contenteditable'));
-        c.querySelectorAll('.sign-drag-handle, .photo-controls, .photo-empty, button, input, select').forEach((n) => n.remove());
-        c.querySelectorAll('.to-row, .subject-row').forEach((row) => {
-          row.style.border = 'none';
-          row.style.borderBottom = 'none';
+        els.signName.addEventListener('input', () => {
+          const raw = els.signName.textContent.trim().replace(/^\(+|\)+$/g, '');
+          state.hmName = raw;
+          els.hmNameInput.value = raw;
+          saveState();
         });
-        const enClone = c.querySelector('.school-name-en');
-        if (enClone) {
-          const showEn = Boolean(state.showEnglishSchoolName && state.toggles.english);
-          enClone.classList.toggle('hidden', !showEn);
-          if (!showEn) enClone.remove();
-        }
-        const themeHex = THEME_COLORS[state.theme] || THEME_COLORS.classic;
-        const signNameClone = c.querySelector('.sign-name');
-        if (signNameClone) {
-          signNameClone.style.color = themeHex;
-          signNameClone.style.fontWeight = '800';
-        }
-        const secClone = c.querySelector('.sign-section');
-        if (secClone) applySignPosition(secClone);
-        return c;
+
+        els.hmNameInput.addEventListener('input', () => {
+          const raw = els.hmNameInput.value.trim().replace(/^\(+|\)+$/g, '');
+          state.hmName = raw;
+          els.signName.textContent = raw ? `(${raw})` : '';
+          saveState();
+        });
       }
 
-      function escapeHtml(str) {
-        return String(str || '').replace(/[&<>"']/g, (ch) => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[ch]));
+      // Print auto-fit scaling (beforeprint / afterprint)
+      function applyPrintFitScale() {
+        const targetH = els.sheet.clientHeight || 1122;
+        const contentH = els.sheet.scrollHeight || targetH;
+        const scale = contentH > targetH ? Math.max(0.65, targetH / contentH) : 1;
+        els.sheet.style.setProperty('--print-fit-scale', scale.toFixed(4));
+      }
+
+      function clearPrintFitScale() {
+        els.sheet.style.removeProperty('--print-fit-scale');
+      }
+
+      window.addEventListener('beforeprint', applyPrintFitScale);
+      window.addEventListener('afterprint', clearPrintFitScale);
+
+      function triggerPrint() {
+        applyPrintFitScale();
+        try {
+          window.print();
+        } catch (err) {
+          openStandalonePrintTab();
+        }
       }
 
       function buildStandalonePrintHtml() {
-        const c = buildCleanSheetClone();
-        applyPhotoPageMode(c);
-        const css = document.getElementById('appStyles').textContent;
-        const themeHex = THEME_COLORS[state.theme] || THEME_COLORS.classic;
-        const marginV = state.margin === 'tight' ? '7mm' : state.margin === 'wide' ? '16mm' : '10mm';
-        const marginH = state.margin === 'tight' ? '8mm' : state.margin === 'wide' ? '16mm' : '10mm';
-
-        const autoScaleSnippet = [
-          'var s=document.querySelector(".sheet");',
-          'var sec=document.querySelector(".sign-section");',
-          'var gal=document.querySelector(".photo-gallery-wrap");',
-          'var foot=document.querySelector(".letter-footer");',
-          'if(s&&sec){',
-          '  var sW=s.offsetWidth||' + A4_WIDTH_PX + ',sH=' + A4_HEIGHT_PX + ';',
-          '  var fH=(foot&&!foot.classList.contains("hidden"))?(foot.offsetHeight||38):14;',
-          '  var maxB=sH-fH-12;',
-          '  var topPx=parseFloat(sec.style.top)||78;',
-          '  if(sec.style.top.indexOf("%")!==-1)topPx=(parseFloat(sec.style.top)/100)*sH;',
-          '  var leftPx=parseFloat(sec.style.left)||62;',
-          '  if(sec.style.left.indexOf("%")!==-1)leftPx=(parseFloat(sec.style.left)/100)*sW;',
-          '  var secW=sec.offsetWidth||256,secH=sec.offsetHeight||96;',
-          '  if(gal&&!gal.classList.contains("hidden")){',
-          '    var gR=gal.getBoundingClientRect(),sR=s.getBoundingClientRect();',
-          '    var gTop=gR.top-sR.top,gBot=gR.bottom-sR.top;',
-          '    var clearB=gBot+Math.max(16,Math.min(' + (Number(state.photoBottomSpace) || 0) + ',72));',
-          '    if((leftPx+secW)>gR.left-sR.left&&leftPx<(gR.right-sR.left)&&(topPx+secH)>gTop&&topPx<clearB){',
-          '      topPx=Math.min(maxB-secH,clearB);',
-          '    }',
-          '  }',
-          '  topPx=Math.max(8,Math.min(maxB-secH,topPx));',
-          '  sec.style.left=((leftPx/sW)*100).toFixed(2)+"%";',
-          '  sec.style.top=((topPx/sH)*100).toFixed(2)+"%";',
-          '  if(s.scrollHeight>sH){var k=(sH/s.scrollHeight).toFixed(4);s.style.transform="scale("+k+")";s.style.transformOrigin="top left";}',
-          '}'
-        ].join('');
-
-        return [
-          '<!DOCTYPE html><html lang="kn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">',
-          '<title>' + escapeHtml(state.schoolName) + '</title>',
-          '<link rel="preconnect" href="https://fonts.googleapis.com" />',
-          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
-          '<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700;800&family=Baloo+Tamma+2:wght@400;500;600;700;800&family=Inter:wght@600;700;800;900&family=Noto+Sans+Kannada:wght@400;500;600;700;800;900&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet" />',
-          '<style>',
-          css,
-          ':root{--font-kn:' + state.font + ';--accent:' + themeHex + ';--en-title-size:' + state.enTitleSize + 'px;--title-size:' + state.titleSize + 'px;--body-size:' + state.bodySize + 'px;--sign-size:' + state.signSize + 'px;--photo-bottom-space:' + state.photoBottomSpace + 'px;--sheet-pad-v:' + marginV + ';--sheet-pad-h:' + marginH + ';}',
-          '@page{size:A4 portrait;margin:0;}',
-          '.quick-print-bar,.toolbar-wrap,.preview-modal,.modal-backdrop,.ambient-bg,.toast,#printFrameHost{display:none!important;}',
-          '.to-row,.subject-row{border:none!important;border-bottom:none!important;}.to-body:empty::before{content:""!important;}',
-          'body{background:#fff!important;margin:0;padding:0;width:210mm;height:297mm;overflow:hidden;}',
-          '</style></head><body data-theme="' + escapeHtml(state.theme) + '">',
-          c.outerHTML,
-          '<script>window.addEventListener("load",function(){' + autoScaleSnippet + 'setTimeout(function(){try{window.focus();window.print();}catch(e){}},320);});<\/script>',
-          '</body></html>'
-        ].join('');
-      }
-
-      function printViaHiddenIframe(html) {
-        return new Promise((resolve) => {
-          const frame = els.printFrameHost;
-          if (!frame) return resolve(false);
-          try {
-            const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-            if (!doc) return resolve(false);
-            doc.open();
-            doc.write(html);
-            doc.close();
-            setTimeout(() => {
-              try {
-                const win = frame.contentWindow;
-                if (win) {
-                  win.focus();
-                  win.print();
-                  resolve(true);
-                  return;
-                }
-              } catch (_) {}
-              resolve(false);
-            }, 380);
-          } catch (_) {
-            resolve(false);
-          }
-        });
+        const styles = document.getElementById('appStyles').innerHTML;
+        const sheetClone = els.sheet.cloneNode(true);
+        sheetClone.style.transform = 'none';
+        const theme = els.body.getAttribute('data-theme') || 'classic';
+        return `<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ಮುದ್ರಣ — ${state.fields.schoolName}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700;800&family=Baloo+Tamma+2:wght@400;500;600;700;800&family=Inter:wght@600;700;800;900&family=Noto+Sans+Kannada:wght@400;500;600;700;800;900&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet" />
+<style>${styles}
+.ambient-bg, .quick-print-bar, .toolbar-wrap, .preview-modal, .modal-backdrop, .toast, .sign-drag-handle, .photo-controls, .photo-empty { display: none !important; }
+body { background: #fff; margin: 0; padding: 0; }
+.app-shell, .sheet-stage, .sheet-scale-box { width: 210mm; margin: 0 auto; padding: 0; box-shadow: none; }
+.sheet { width: 210mm; height: 297mm; min-height: 297mm; max-height: 297mm; border: none; overflow: hidden; }
+</style>
+</head>
+<body data-theme="${theme}">
+<div class="app-shell"><div class="sheet-stage"><div class="sheet-scale-box">${sheetClone.outerHTML}</div></div></div>
+<script>
+window.addEventListener('load', function () {
+  var sheet = document.querySelector('.sheet');
+  if (sheet) {
+    var targetH = sheet.clientHeight || 1122;
+    var contentH = sheet.scrollHeight || targetH;
+    var scale = contentH > targetH ? Math.max(0.65, targetH / contentH) : 1;
+    sheet.style.setProperty('--print-fit-scale', scale.toFixed(4));
+  }
+  setTimeout(function () { window.print(); }, 350);
+});
+<\/script>
+</body>
+</html>`;
       }
 
       function openStandalonePrintTab() {
         const html = buildStandalonePrintHtml();
-        let win = null;
-        try {
-          win = window.open('', '_blank');
-        } catch (_) {
-          win = null;
-        }
+        const win = window.open('', '_blank');
         if (win && win.document) {
           win.document.open();
           win.document.write(html);
           win.document.close();
-          showToast('ಹೊಸ ಮುದ್ರಣ ಟ್ಯಾಬ್ ತೆರೆಯಲಾಗಿದೆ.');
-          return true;
-        }
-        try {
-          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const opened = window.open(url, '_blank');
-          setTimeout(() => URL.revokeObjectURL(url), 12000);
-          if (opened) {
-            showToast('ಹೊಸ ಮುದ್ರಣ ಟ್ಯಾಬ್ ತೆರೆಯಲಾಗಿದೆ.');
-            return true;
-          }
-        } catch (_) {}
-        return false;
-      }
-
-      async function triggerReliablePrint() {
-        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-        const inIframe = window.self !== window.top;
-
-        if (!inIframe) {
-          const prevTransform = els.letterSheet.style.transform;
-          const prevHeight = els.letterSheet.style.height;
-          const prevOverflow = els.letterSheet.style.overflow;
-          const secEl = els.signSection;
-          const prevLeft = secEl.style.left;
-          const prevTop = secEl.style.top;
-
-          els.letterSheet.style.height = A4_HEIGHT_PX + 'px';
-          els.letterSheet.style.overflow = 'hidden';
-          resolveNonOverlappingSignPosition(els.letterSheet, secEl);
-          fitSheetToSinglePage(els.letterSheet);
-
-          try {
-            window.print();
-          } finally {
-            els.letterSheet.style.transform = prevTransform;
-            els.letterSheet.style.height = prevHeight;
-            els.letterSheet.style.overflow = prevOverflow;
-            secEl.style.left = prevLeft;
-            secEl.style.top = prevTop;
-          }
-          return;
-        }
-
-        const html = buildStandalonePrintHtml();
-        const framed = await printViaHiddenIframe(html);
-        if (framed) {
-          showToast('ಮುದ್ರಣ ಸಂವಾದ ತೆರೆಯಲಾಗಿದೆ.');
-          return;
-        }
-
-        if (!openStandalonePrintTab()) {
-          showToast('ಪಾಪ್-ಅಪ್ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ — PDF ಡೌನ್‌ಲೋಡ್ ಬಳಸಿ.');
-          downloadPdf();
+        } else {
+          // Fallback to hidden iframe print
+          const doc = els.printFrameHost.contentDocument || els.printFrameHost.contentWindow.document;
+          doc.open();
+          doc.write(html);
+          doc.close();
+          setTimeout(() => {
+            try { els.printFrameHost.contentWindow.print(); } catch (_) {}
+          }, 350);
         }
       }
 
-      document.getElementById('btnOpenPreview').onclick = () => {
-        const c = buildCleanSheetClone();
-        applyPhotoPageMode(c);
+      // Preview Modal
+      function openPreviewModal() {
         els.previewSheetHost.innerHTML = '';
-        els.previewSheetHost.appendChild(c);
+        const clone = els.sheet.cloneNode(true);
+        clone.id = 'previewLetterSheet';
+        clone.style.transform = 'none';
+        els.previewSheetHost.appendChild(clone);
         els.previewModal.classList.add('open');
-        requestAnimationFrame(() => {
-          const sec = c.querySelector('.sign-section');
-          if (sec) resolveNonOverlappingSignPosition(c, sec);
-          fitSheetToSinglePage(c);
-          updateModalPreviewScale();
-        });
-      };
-      document.getElementById('btnClosePreview').onclick = () => els.previewModal.classList.remove('open');
-      document.getElementById('btnPreviewPrint').onclick = () => {
+        layoutPreviewModal();
+      }
+
+      function layoutPreviewModal() {
+        if (!els.previewModal.classList.contains('open')) return;
+        const stageW = els.previewStage.clientWidth || window.innerWidth || 800;
+        const sheetPxW = 210 * 3.7795275591;
+        const sheetPxH = 297 * 3.7795275591;
+        const scale = Math.min(1, Math.max(0.28, (stageW - 24) / sheetPxW));
+        els.previewSheetHost.style.transform = `scale(${scale.toFixed(4)})`;
+        els.previewScaleBox.style.width = `${Math.round(sheetPxW * scale)}px`;
+        els.previewScaleBox.style.height = `${Math.round(sheetPxH * scale)}px`;
+      }
+
+      function closePreviewModal() {
         els.previewModal.classList.remove('open');
-        triggerReliablePrint();
-      };
-      document.getElementById('btnPrintNow').onclick = triggerReliablePrint;
-      document.getElementById('btnStandalonePrint').onclick = openStandalonePrintTab;
-      document.getElementById('btnStandalonePrintRow').onclick = openStandalonePrintTab;
+      }
 
-      async function generatePdfBlob() {
-        const host = document.createElement('div');
-        host.style.cssText = 'position:fixed;left:-10000px;top:0;width:' + A4_WIDTH_PX + 'px;height:' + A4_HEIGHT_PX + 'px;overflow:hidden;background:#fff;';
-        host.className = 'exporting-pdf';
-
-        const wrapper = document.createElement('div');
-        wrapper.style.cssText = 'position:relative;width:' + A4_WIDTH_PX + 'px;height:' + A4_HEIGHT_PX + 'px;overflow:hidden;background:#fff;';
-
-        const c = buildCleanSheetClone();
-        applyPhotoPageMode(c);
-        wrapper.appendChild(c);
-        host.appendChild(wrapper);
-        document.body.appendChild(host);
+      // PDF Export via html2canvas + jsPDF
+      async function exportPdf() {
+        if (typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF ಲೈಬ್ರರಿ ಲೋಡ್ ಆಗಿಲ್ಲ; ಮುದ್ರಣ ಬಳಸಿ.');
+          triggerPrint();
+          return;
+        }
+        showToast('PDF ಸಿದ್ಧವಾಗುತ್ತಿದೆ...');
+        const prevTransform = els.sheet.style.transform;
+        els.sheet.style.transform = 'none';
+        els.sheet.classList.add('exporting-pdf');
 
         try {
-          await new Promise((r) => requestAnimationFrame(r));
-          const secClone = c.querySelector('.sign-section');
-          if (secClone) {
-            resolveNonOverlappingSignPosition(c, secClone);
-          }
-          const sheetScale = fitSheetToSinglePage(c);
-          if (sheetScale < 1 && secClone) {
-            resolveNonOverlappingSignPosition(c, secClone);
-          }
-          const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 2));
-          const canvas = await window.html2canvas(wrapper, {
-            scale: dpr,
-            width: A4_WIDTH_PX,
-            height: A4_HEIGHT_PX,
-            windowWidth: A4_WIDTH_PX,
-            windowHeight: A4_HEIGHT_PX,
+          const canvas = await html2canvas(els.sheet, {
+            scale: 2,
             useCORS: true,
             backgroundColor: '#ffffff',
-            scrollX: 0,
-            scrollY: 0
+            logging: false
           });
-
+          const imgData = canvas.toDataURL('image/jpeg', 0.94);
           const { jsPDF } = window.jspdf;
           const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-          pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 210, 297, undefined, 'FAST');
-          return pdf.output('blob');
+          pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+          const safeRef = (state.fields.refNo || 'letterpad').replace(/[\\/:*?"<>|]+/g, '_');
+          pdf.save(`${safeRef}.pdf`);
+          showToast('PDF ಡೌನ್‌ಲೋಡ್ ಪೂರ್ಣಗೊಂಡಿದೆ.');
+        } catch (err) {
+          console.error('PDF export failed:', err);
+          showToast('PDF ರಫ್ತು ವಿಫಲವಾಗಿದೆ.');
         } finally {
-          document.body.removeChild(host);
+          els.sheet.classList.remove('exporting-pdf');
+          els.sheet.style.transform = prevTransform;
+          updatePreviewScale();
         }
       }
 
-      async function downloadPdf() {
-        showToast('PDF ಸಿದ್ಧವಾಗುತ್ತಿದೆ...');
-        try {
-          const blob = await generatePdfBlob();
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'GHPS_Karlakoppa_Letterpad_v27.pdf';
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 4000);
-          showToast('PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ.');
-        } catch (_) {
-          showToast('PDF ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಹೊಸ ಟ್ಯಾಬ್ ಮುದ್ರಣ ಬಳಸಿ.');
-          openStandalonePrintTab();
-        }
-      }
-      document.getElementById('btnQuickPdf').onclick = downloadPdf;
-      document.getElementById('btnPreviewPdf').onclick = downloadPdf;
-      document.getElementById('btnModalPdf').onclick = downloadPdf;
-
-      function updateWaLink() {
-        const phone = (els.waPhone.value || '').replace(/\D/g, '');
-        const text = encodeURIComponent(els.waMessage.value || '');
-        els.waDirectLink.href = phone ? 'https://wa.me/' + phone + '?text=' + text : 'https://wa.me/?text=' + text;
-      }
-
-      document.getElementById('btnOpenWa').onclick = () => {
-        els.waMessage.value = state.schoolName + ' — ' + state.letterSubject;
-        els.waStatus.textContent = '';
-        updateWaLink();
+      // WhatsApp Modal
+      function openWaModal() {
+        const defaultMsg = `${state.fields.schoolName} — ${state.fields.subjectText} (ದಿನಾಂಕ: ${state.fields.letterDate})`;
+        els.waMessage.value = defaultMsg;
+        els.waStatus.textContent = 'ಮೊದಲು PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ನಂತರ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಲಗತ್ತಿಸಿ.';
         els.waModal.classList.add('open');
-      };
-      document.getElementById('btnCloseWa').onclick = () => els.waModal.classList.remove('open');
-      els.waPhone.oninput = updateWaLink;
-      els.waMessage.oninput = updateWaLink;
+      }
 
-      document.getElementById('btnShareWaPdf').onclick = async () => {
-        els.waStatus.textContent = 'PDF ಸಿದ್ಧವಾಗುತ್ತಿದೆ...';
-        try {
-          const blob = await generatePdfBlob();
-          const file = new File([blob], 'GHPS_Karlakoppa_Letterpad_v27.pdf', { type: 'application/pdf' });
-          if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-            await navigator.share({ title: state.schoolName, text: els.waMessage.value, files: [file] });
-            els.waStatus.textContent = 'ಹಂಚಲಾಗಿದೆ.';
-          } else {
-            downloadPdf();
-            updateWaLink();
-            window.open(els.waDirectLink.href, '_blank', 'noopener');
-            els.waStatus.textContent = 'PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ — ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಲಗತ್ತಿಸಿ.';
+      function closeWaModal() {
+        els.waModal.classList.remove('open');
+      }
+
+      // Wire Controls
+      function bindToolbarEvents() {
+        els.btnToggleToolbar.addEventListener('click', () => {
+          const collapsed = els.toolbarWrap.classList.toggle('collapsed');
+          els.btnToggleToolbar.setAttribute('aria-expanded', String(!collapsed));
+          els.btnToggleToolbar.textContent = collapsed ? '⚙️ ಟೂಲ್‌ಬಾರ್ ▼' : '⚙️ ಟೂಲ್‌ಬಾರ್ ▲';
+        });
+
+        document.getElementById('btnPrintNow').addEventListener('click', triggerPrint);
+        document.getElementById('btnPreviewPrint').addEventListener('click', () => {
+          closePreviewModal();
+          setTimeout(triggerPrint, 120);
+        });
+        document.getElementById('btnOpenPreview').addEventListener('click', openPreviewModal);
+        document.getElementById('btnClosePreview').addEventListener('click', closePreviewModal);
+        document.getElementById('btnStandalonePrint').addEventListener('click', openStandalonePrintTab);
+        document.getElementById('btnStandalonePrintRow').addEventListener('click', openStandalonePrintTab);
+        document.getElementById('btnQuickPdf').addEventListener('click', exportPdf);
+        document.getElementById('btnPreviewPdf').addEventListener('click', exportPdf);
+
+        document.getElementById('btnOpenWa').addEventListener('click', openWaModal);
+        document.getElementById('btnCloseWa').addEventListener('click', closeWaModal);
+        document.getElementById('btnWaDownloadPdf').addEventListener('click', async () => {
+          els.waStatus.textContent = 'PDF ರಚಿಸಲಾಗುತ್ತಿದೆ...';
+          await exportPdf();
+          els.waStatus.textContent = 'PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ. ಈಗ ವಾಟ್ಸಾಪ್ ತೆರೆಯಿರಿ.';
+        });
+        document.getElementById('btnWaOpenChat').addEventListener('click', () => {
+          const phone = (els.waPhone.value || '').replace(/\D/g, '');
+          const text = encodeURIComponent(els.waMessage.value || '');
+          const url = phone
+            ? `https://wa.me/${phone.length === 10 ? '91' + phone : phone}?text=${text}`
+            : `https://wa.me/?text=${text}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        els.presetSelect.addEventListener('change', () => {
+          const v = els.presetSelect.value;
+          if (v === 'normal') {
+            state.toggles.activities = false;
+            state.fields.subjectText = 'ಶಾಲಾ ಮಾಹಿತಿ ಪತ್ರ ಕುರಿತು.';
+            state.fields.letterBody = 'ಮಾನ್ಯರೇ,\n\nಮೇಲ್ಕಂಡ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ಅಗತ್ಯ ಮಾಹಿತಿಯನ್ನು ತಮ್ಮ ಅವಗಾಹನೆಗಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.\n\nವಂದನೆಗಳೊಂದಿಗೆ.';
+          } else if (v === 'activity') {
+            state.toggles.activities = true;
+            state.fields.subjectText = 'ಶಾಲಾ ಚಟುವಟಿಕೆಗಳ ಮಾಹಿತಿ ಹಾಗೂ ವರದಿ ಸಲ್ಲಿಕೆ ಕುರಿತು.';
+            state.fields.letterBody = 'ಮಾನ್ಯರೇ,\n\nಮೇಲ್ಕಂಡ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ, ನಮ್ಮ ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪದಲ್ಲಿ ಜರುಗಿದ ಶೈಕ್ಷಣಿಕ ಹಾಗೂ ಸಹಪಠ್ಯ ಚಟುವಟಿಕೆಗಳ ಸಂಕ್ಷಿಪ್ತ ವರದಿ ಮತ್ತು ಛಾಯಾಚಿತ್ರಗಳನ್ನು ತಮ್ಮ ಅವಗಾಹನೆಗಾಗಿ ಈ ಪತ್ರದೊಂದಿಗೆ ಸಲ್ಲಿಸಲಾಗಿದೆ.\n\nವಂದನೆಗಳೊಂದಿಗೆ.';
+          } else if (v === 'blank') {
+            state.fields.toBody = '';
+            state.fields.subjectText = '';
+            state.fields.letterBody = '';
           }
-        } catch (_) {
-          els.waStatus.textContent = 'ಹಂಚಿಕೆ ರದ್ದಾಗಿದೆ.';
-        }
-      };
+          saveState();
+          applyFields();
+          applyToggles();
+          updatePreviewScale();
+        });
 
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && els.previewModal.classList.contains('open')) {
-          els.previewModal.classList.remove('open');
-        }
-      });
+        els.fontSelect.addEventListener('change', () => {
+          state.font = els.fontSelect.value;
+          saveState();
+          applyThemeAndFonts();
+          updatePreviewScale();
+        });
+
+        els.themeSelect.addEventListener('change', () => {
+          state.theme = els.themeSelect.value;
+          saveState();
+          applyThemeAndFonts();
+        });
+
+        els.marginSelect.addEventListener('change', () => {
+          state.margin = els.marginSelect.value;
+          saveState();
+          applyThemeAndFonts();
+          updatePreviewScale();
+        });
+
+        document.querySelectorAll('[data-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-toggle');
+            state.toggles[key] = !state.toggles[key];
+            saveState();
+            applyToggles();
+            updatePreviewScale();
+          });
+        });
+
+        els.englishNameCheck.addEventListener('change', () => {
+          state.toggles.english = els.englishNameCheck.checked;
+          saveState();
+          applyToggles();
+          updatePreviewScale();
+        });
+
+        document.getElementById('titleMinus').addEventListener('click', () => {
+          state.titleSize = Math.max(22, state.titleSize - 2);
+          saveState(); applyThemeAndFonts(); updatePreviewScale();
+        });
+        document.getElementById('titlePlus').addEventListener('click', () => {
+          state.titleSize = Math.min(52, state.titleSize + 2);
+          saveState(); applyThemeAndFonts(); updatePreviewScale();
+        });
+        document.getElementById('enTitleMinus').addEventListener('click', () => {
+          state.enTitleSize = Math.max(14, state.enTitleSize - 1);
+          saveState(); applyThemeAndFonts(); updatePreviewScale();
+        });
+        document.getElementById('enTitlePlus').addEventListener('click', () => {
+          state.enTitleSize = Math.min(32, state.enTitleSize + 1);
+          saveState(); applyThemeAndFonts(); updatePreviewScale();
+        });
+        document.getElementById('bodyMinus').addEventListener('click', () => {
+          state.bodySize = Math.max(11, state.bodySize - 1);
+          saveState(); applyThemeAndFonts(); updatePreviewScale();
+        });
+        document.getElementById('bodyPlus').addEventListener('click', () => {
+          state.bodySize = Math.min(24, state.bodySize + 1);
+          saveState(); applyThemeAndFonts(); updatePreviewScale();
+        });
+        document.getElementById('signMinus').addEventListener('click', () => {
+          state.signSize = Math.max(28, state.signSize - 6);
+          saveState(); applyThemeAndFonts();
+        });
+        document.getElementById('signPlus').addEventListener('click', () => {
+          state.signSize = Math.min(104, state.signSize + 6);
+          saveState(); applyThemeAndFonts();
+        });
+
+        els.btnFitOnePage.addEventListener('click', () => {
+          state.fitOnePage = !state.fitOnePage;
+          saveState(); applyToggles(); updatePreviewScale();
+        });
+        els.btnAutoFitPhotoOnePage.addEventListener('click', () => {
+          state.autoFitPhotoOnePage = !state.autoFitPhotoOnePage;
+          saveState(); applyToggles(); updatePreviewScale();
+        });
+        els.btnToggleEmptySlots.addEventListener('click', () => {
+          state.showEmptySlots = !state.showEmptySlots;
+          saveState(); applyToggles(); renderPhotos(); updatePreviewScale();
+        });
+        els.btnPhotoFitMode.addEventListener('click', () => {
+          state.photoFitContain = !state.photoFitContain;
+          saveState(); applyToggles(); renderPhotos();
+        });
+
+        els.photoSlotCount.addEventListener('change', () => {
+          state.photoSlotCount = Number(els.photoSlotCount.value) || 4;
+          saveState(); renderPhotos(); updatePreviewScale();
+        });
+
+        document.getElementById('btnUploadEmblem').addEventListener('click', () => els.emblemInput.click());
+        document.getElementById('btnClearEmblem').addEventListener('click', () => {
+          state.emblemDataUrl = '';
+          saveState(); applyImages();
+        });
+        els.emblemInput.addEventListener('change', async () => {
+          const file = els.emblemInput.files && els.emblemInput.files[0];
+          if (!file) return;
+          state.emblemDataUrl = await readFileAsDataUrl(file);
+          saveState(); applyImages(); showToast('ಲಾಂಛನ ಅಪ್‌ಲೋಡ್ ಆಗಿದೆ.');
+        });
+
+        document.getElementById('btnUploadSign').addEventListener('click', () => els.signInput.click());
+        document.getElementById('btnClearSign').addEventListener('click', () => {
+          state.signDataUrl = '';
+          saveState(); applyImages();
+        });
+        els.signInput.addEventListener('change', async () => {
+          const file = els.signInput.files && els.signInput.files[0];
+          if (!file) return;
+          state.signDataUrl = await readFileAsDataUrl(file);
+          saveState(); applyImages(); showToast('ಸಹಿ ಅಪ್‌ಲೋಡ್ ಆಗಿದೆ.');
+        });
+
+        document.getElementById('btnResetSignPos').addEventListener('click', () => {
+          state.signPos = { xPct: 62, yPct: 78 };
+          saveState(); applySignPosition(); showToast('ಸಹಿ ಸ್ಥಾನ ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
+        });
+
+        document.getElementById('btnAddPhotos').addEventListener('click', () => {
+          pendingPhotoSlotIndex = null;
+          els.photoInput.value = '';
+          els.photoInput.click();
+        });
+
+        els.photoInput.addEventListener('change', async () => {
+          const files = Array.from(els.photoInput.files || []);
+          if (!files.length) return;
+          state.toggles.activities = true;
+          const maxSlots = Number(state.photoSlotCount) || 4;
+
+          if (pendingPhotoSlotIndex !== null) {
+            const src = await readFileAsDataUrl(files[0]);
+            state.photos[pendingPhotoSlotIndex] = {
+              src,
+              caption: (state.photos[pendingPhotoSlotIndex] && state.photos[pendingPhotoSlotIndex].caption) || ''
+            };
+          } else {
+            for (const file of files) {
+              const src = await readFileAsDataUrl(file);
+              let targetIdx = state.photos.findIndex((p) => !p || !p.src);
+              if (targetIdx === -1) {
+                if (state.photos.length < maxSlots) {
+                  targetIdx = state.photos.length;
+                } else {
+                  targetIdx = 0;
+                }
+              }
+              state.photos[targetIdx] = {
+                src,
+                caption: (state.photos[targetIdx] && state.photos[targetIdx].caption) || ''
+              };
+            }
+          }
+          pendingPhotoSlotIndex = null;
+          saveState();
+          applyToggles();
+          renderPhotos();
+          updatePreviewScale();
+          showToast('ಛಾಯಾಚಿತ್ರ ಸೇರಿಸಲಾಗಿದೆ.');
+        });
+
+        document.getElementById('btnResetAll').addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_KEY);
+          state = cloneDefaults();
+          applyThemeAndFonts();
+          applyFields();
+          applyImages();
+          applyToggles();
+          applySignPosition();
+          renderPhotos();
+          updatePreviewScale();
+          showToast('ಎಲ್ಲಾ ಮಾಹಿತಿ ಮೂಲ ಸ್ಥಿತಿಗೆ ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
+        });
+      }
+
+      // Initialize
+      applyThemeAndFonts();
+      applyFields();
+      applyImages();
+      applyToggles();
+      applySignPosition();
+      renderPhotos();
+      bindEditableFields();
+      bindToolbarEvents();
+      updatePreviewScale();
 
       window.addEventListener('resize', () => {
         updatePreviewScale();
-        updateModalPreviewScale();
+        layoutPreviewModal();
       });
-
-      renderAll();
     })();
   </script>
 </body>
