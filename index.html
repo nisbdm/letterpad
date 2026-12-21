@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್ (v20)</title>
+  <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್ (v24)</title>
 
   <!-- Google Fonts for Kannada & English Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,13 +23,14 @@
       --en-title-size: 19px;
       --body-size: 15px;
       --sign-size: 56px;
+      --photo-bottom-space: 64px;
       --sheet-pad-v: 10mm;
       --sheet-pad-h: 10mm;
       --preview-scale: 1;
       --print-margin: 10mm;
       --photo-aspect: 16 / 10;
       --photo-gap: 8px;
-      --body-min-h: 118mm;
+      --body-min-h: 40mm;
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
       --ink: #0f172a;
@@ -311,10 +312,17 @@
       border: 1px solid #e2e8f0;
     }
 
+    /* Smart 1-page auto-fit compaction for 2/4/6/8 photo slots */
     .sheet.fit-one-page { max-height: 297mm; overflow: hidden; }
-    .sheet.photo-one-page { --body-min-h: 42mm; --photo-gap: 5px; }
-    .sheet.photo-density-6 { --photo-aspect: 16 / 8.5; --photo-gap: 5px; --body-min-h: 28mm; }
-    .sheet.photo-density-8 { --photo-aspect: 16 / 7.5; --photo-gap: 4px; --body-min-h: 20mm; }
+    .sheet.photo-one-page {
+      --body-min-h: 18mm;
+      --photo-gap: 6px;
+      --sheet-pad-v: 7mm;
+    }
+    .sheet.photo-density-2 { --photo-aspect: 16 / 9.2; --photo-gap: 7px; --body-min-h: 24mm; }
+    .sheet.photo-density-4 { --photo-aspect: 16 / 8.4; --photo-gap: 6px; --body-min-h: 18mm; }
+    .sheet.photo-density-6 { --photo-aspect: 16 / 7.2; --photo-gap: 5px; --body-min-h: 14mm; }
+    .sheet.photo-density-8 { --photo-aspect: 16 / 6.2; --photo-gap: 4px; --body-min-h: 10mm; }
 
     /* Letterhead Header */
     .letter-header {
@@ -459,12 +467,21 @@
     }
     .subject-row.hidden { display: none; }
 
+    /* Normal document-flow wrapper for Letter Body + Photo Gallery directly beneath it */
+    .letter-flow {
+      display: flex;
+      flex-direction: column;
+      flex: 1 0 auto;
+      gap: 10px;
+      padding-bottom: 16px;
+    }
+
     /* Body Area */
     .body-area {
-      flex: 1 0 auto;
+      flex: 0 0 auto;
       min-height: var(--body-min-h);
       font-size: var(--body-size);
-      line-height: 1.72;
+      line-height: 1.68;
       color: #0f172a;
       white-space: pre-wrap;
       word-break: break-word;
@@ -473,32 +490,63 @@
     .body-area.hidden { display: none; }
     .body-area:empty::before { content: "ಇಲ್ಲಿ ಪತ್ರದ ವಿವರವನ್ನು ಬರೆಯಿರಿ..."; color: #94a3b8; }
 
-    /* Activity Photo Grid */
-    .activities-section {
-      margin-top: 10px;
+    /* Activity Photo Gallery — strictly in normal document flow right after #letterBody */
+    .photo-gallery-wrap {
+      position: static;
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 100%;
+      margin-top: 6px;
+      margin-bottom: var(--photo-bottom-space, 64px);
       padding-top: 8px;
       border-top: 1px dashed #cbd5e1;
+      clear: both;
     }
-    .activities-section.hidden { display: none !important; }
-    .activities-title { font-size: 13.5px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
-    .activities-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--photo-gap); }
-    .activities-grid.cols-1 { grid-template-columns: minmax(0, 1fr); }
-    .activity-card {
+    .photo-gallery-wrap.hidden { display: none !important; }
+    .photo-gallery-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--photo-gap);
+      width: 100%;
+      align-items: stretch;
+    }
+    .photo-grid.cols-1 { grid-template-columns: minmax(0, 1fr); }
+    .photo-card {
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 5px;
+      padding: 4px;
       background: #f8fafc;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
+      min-width: 0;
+      overflow: hidden;
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .activity-card.is-empty, .activity-card.is-collapsed { display: none !important; }
-    .activities-grid.show-empty-slots .activity-card.is-empty:not(.is-collapsed) { display: flex !important; }
-    .activity-media { position: relative; width: 100%; aspect-ratio: var(--photo-aspect); overflow: hidden; border-radius: 6px; background: #e2e8f0; }
-    .activity-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .activity-empty {
+    .photo-card.is-empty, .photo-card.is-collapsed { display: none !important; }
+    .photo-grid.show-empty-slots .photo-card.is-empty:not(.is-collapsed) { display: flex !important; }
+    .photo-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: var(--photo-aspect);
+      max-height: 170px;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #e2e8f0;
+    }
+    .sheet.photo-density-6 .photo-media { max-height: 126px; }
+    .sheet.photo-density-8 .photo-media { max-height: 104px; }
+    .photo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-empty {
       width: 100%;
       height: 100%;
       border: 1.5px dashed #94a3b8;
@@ -513,7 +561,7 @@
       cursor: pointer;
     }
     .photo-controls { position: absolute; top: 5px; right: 5px; display: flex; gap: 4px; }
-    .activity-btn {
+    .photo-btn {
       font-family: var(--font-kn);
       font-size: 11px;
       font-weight: 800;
@@ -524,19 +572,19 @@
       background: rgba(15, 23, 42, 0.85);
       color: #ffffff;
     }
-    .activity-btn.remove { background: #dc2626; }
-    .activity-caption { font-size: 12px; font-weight: 700; color: #1e293b; padding: 2px 4px; min-height: 16px; }
-    .activity-caption:empty::before { content: "ಫೋಟೋ ಶೀರ್ಷಿಕೆ ಬರೆಯಿರಿ..."; color: #94a3b8; font-weight: 500; }
+    .photo-btn.remove { background: #dc2626; }
+    .photo-caption { font-size: 11.5px; font-weight: 700; color: #1e293b; padding: 1px 4px; min-height: 15px; overflow-wrap: break-word; }
+    .photo-caption:empty::before { content: "ಫೋಟೋ ಶೀರ್ಷಿಕೆ ಬರೆಯಿರಿ..."; color: #94a3b8; font-weight: 500; }
 
-    /* Freely Movable HM Signature & Details Section (absolute inside .sheet) */
+    /* Compact, Freely Movable HM Signature & Details Section (absolute inside .sheet) */
     .sign-section {
       position: absolute;
       left: var(--sign-x, 62%);
       top: var(--sign-y, 78%);
       z-index: 15;
-      width: 252px;
+      width: 256px;
       text-align: center;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border-radius: 8px;
       padding: 4px 6px;
       user-select: none;
@@ -573,7 +621,8 @@
     .sign-drag-handle:active { cursor: grabbing; }
 
     .sign-img-wrap {
-      height: var(--sign-size);
+      width: 100%;
+      min-height: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -581,7 +630,7 @@
     }
     .sign-img {
       max-height: var(--sign-size);
-      max-width: 195px;
+      max-width: 210px;
       object-fit: contain;
       mix-blend-mode: multiply;
       pointer-events: none;
@@ -674,9 +723,9 @@
 
     .exporting-pdf .sign-drag-handle,
     .exporting-pdf .photo-controls,
-    .exporting-pdf .activity-empty,
-    .exporting-pdf .activity-card.is-empty,
-    .exporting-pdf .activity-card.is-collapsed { display: none !important; }
+    .exporting-pdf .photo-empty,
+    .exporting-pdf .photo-card.is-empty,
+    .exporting-pdf .photo-card.is-collapsed { display: none !important; }
 
     /* Hidden Print Iframe Host (for sandboxed/iframe print fallback) */
     #printFrameHost {
@@ -700,15 +749,16 @@
       .toast,
       .sign-drag-handle,
       .photo-controls,
-      .activity-empty,
-      .activity-card.is-empty,
-      .activity-card.is-collapsed,
+      .photo-empty,
+      .photo-card.is-empty,
+      .photo-card.is-collapsed,
       #printFrameHost,
       button,
       input,
       select { display: none !important; visibility: hidden !important; }
 
       .school-name-en.hidden { display: none !important; }
+      .photo-gallery-wrap.hidden { display: none !important; }
       .sign-name:empty::before { content: "" !important; }
       .sign-name { color: var(--accent) !important; font-weight: 800 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
@@ -735,6 +785,12 @@
         position: relative !important;
         print-color-adjust: exact !important;
         -webkit-print-color-adjust: exact !important;
+      }
+
+      .photo-gallery-wrap {
+        position: static !important;
+        margin-top: 6px !important;
+        margin-bottom: var(--photo-bottom-space, 64px) !important;
       }
 
       .sign-section {
@@ -866,6 +922,9 @@
             <option value="6">6</option>
             <option value="8">8</option>
           </select>
+          <span class="ctrl-label">ಫೋಟೋ ಕೆಳಗೆ ಜಾಗ:</span>
+          <button type="button" class="btn" id="photoBottomMinus">ಫೋಟೋ ಕೆಳಗೆ -</button>
+          <button type="button" class="btn" id="photoBottomPlus">ಫೋಟೋ ಕೆಳಗೆ +</button>
           <button type="button" class="btn" id="btnUploadPhoto">+ ಫೋಟೋ</button>
           <button type="button" class="btn btn-toggle off" id="btnShowEmptySlots">ಖಾಲಿ ಸ್ಲಾಟ್</button>
           <button type="button" class="btn btn-danger" id="btnClearAllPhotos">ಎಲ್ಲಾ ಫೋಟೋ ತೆಗೆ</button>
@@ -912,14 +971,17 @@
             <span class="meta-val" id="letterSubject" contenteditable="true" spellcheck="false">ಶಾಲಾ ಮಾಹಿತಿ / ಚಟುವಟಿಕೆ ವರದಿ ಸಲ್ಲಿಕೆ ಕುರಿತು.</span>
           </div>
 
-          <div class="body-area" id="letterBody" contenteditable="true" spellcheck="false"></div>
+          <!-- Natural document flow: #letterBody followed immediately by #photoGalleryWrap -->
+          <div class="letter-flow" id="letterFlow">
+            <div class="body-area" id="letterBody" contenteditable="true" spellcheck="false"></div>
 
-          <section class="activities-section" id="activitiesSection">
-            <div class="activities-title" id="activitiesTitle" contenteditable="true" spellcheck="false">ಶಾಲಾ ಚಟುವಟಿಕೆಗಳ ಛಾಯಾಚಿತ್ರಗಳು</div>
-            <div class="activities-grid" id="activitiesGrid"></div>
-          </section>
+            <section class="photo-gallery-wrap" id="photoGalleryWrap">
+              <div class="photo-gallery-title" id="activitiesTitle" contenteditable="true" spellcheck="false">ಶಾಲಾ ಚಟುವಟಿಕೆಗಳ ಛಾಯಾಚಿತ್ರಗಳು</div>
+              <div class="photo-grid" id="photoGrid"></div>
+            </section>
+          </div>
 
-          <!-- Freely Movable HM Signature & Details Section -->
+          <!-- Compact, Freely Movable HM Signature & Details Section -->
           <section class="sign-section" id="signSection">
             <div class="sign-box" id="signBox">
               <div class="sign-drag-handle" id="signDragHandle" title="ಎಳೆದು ಸ್ಥಳಾಂತರಿಸಿ">⋮⋮ ಸಹಿ ಸ್ಥಳಾಂತರಿಸಿ</div>
@@ -981,7 +1043,8 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v20';
+      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v24';
+      const FALLBACK_STORAGE_KEY = 'ghps_karlakoppa_letterpad_v23';
       const VALID_SLOTS = [2, 4, 6, 8];
       const DEFAULT_SIGN_POS = { x: 62, y: 78 };
       const THEME_COLORS = {
@@ -1012,6 +1075,7 @@
         enTitleSize: 19,
         bodySize: 15,
         signSize: 56,
+        photoBottomSpace: 64,
         margin: 'normal',
         fitOnePage: false,
         autoFitPhotoOnePage: true,
@@ -1089,7 +1153,8 @@
 
       function loadState() {
         try {
-          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(FALLBACK_STORAGE_KEY);
+          const parsed = JSON.parse(raw || 'null');
           if (!parsed) return JSON.parse(JSON.stringify(DEFAULTS));
           const photoSlots = normalizeSlotCount(parsed.photoSlots);
           const mergedToggles = { ...DEFAULTS.toggles, ...(parsed.toggles || {}) };
@@ -1097,17 +1162,22 @@
             ? parsed.showEnglishSchoolName
             : Boolean(mergedToggles.english);
           mergedToggles.english = showEn;
-          return {
+          const loaded = {
             ...JSON.parse(JSON.stringify(DEFAULTS)),
             ...parsed,
             showEnglishSchoolName: showEn,
             titleSize: Math.min(52, Math.max(22, Number(parsed.titleSize) || DEFAULTS.titleSize)),
             enTitleSize: Math.min(32, Math.max(14, Number(parsed.enTitleSize) || DEFAULTS.enTitleSize)),
+            photoBottomSpace: Math.min(220, Math.max(0, Number(parsed.photoBottomSpace) ?? DEFAULTS.photoBottomSpace)),
             signPos: normalizeSignPos(parsed.signPos),
             photoSlots,
             activities: normalizeActivities(parsed.activities, photoSlots),
             toggles: mergedToggles
           };
+          if (!localStorage.getItem(STORAGE_KEY)) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded)); } catch (_) {}
+          }
+          return loaded;
         } catch (_) {
           return JSON.parse(JSON.stringify(DEFAULTS));
         }
@@ -1152,10 +1222,11 @@
         letterTo: document.getElementById('letterTo'),
         subjectRow: document.getElementById('subjectRow'),
         letterSubject: document.getElementById('letterSubject'),
+        letterFlow: document.getElementById('letterFlow'),
         letterBody: document.getElementById('letterBody'),
-        activitiesSection: document.getElementById('activitiesSection'),
+        photoGalleryWrap: document.getElementById('photoGalleryWrap'),
         activitiesTitle: document.getElementById('activitiesTitle'),
-        activitiesGrid: document.getElementById('activitiesGrid'),
+        photoGrid: document.getElementById('photoGrid'),
         photoInput: document.getElementById('photoInput'),
         signSection: document.getElementById('signSection'),
         signBox: document.getElementById('signBox'),
@@ -1216,6 +1287,8 @@
         const c = getUploadedPhotoCount();
         const fit = state.autoFitPhotoOnePage && state.toggles.activities && c > 0;
         sheetEl.classList.toggle('photo-one-page', fit);
+        sheetEl.classList.toggle('photo-density-2', fit && c >= 1 && c <= 2);
+        sheetEl.classList.toggle('photo-density-4', fit && c >= 3 && c <= 4);
         sheetEl.classList.toggle('photo-density-6', fit && c >= 5 && c <= 6);
         sheetEl.classList.toggle('photo-density-8', fit && c >= 7);
         sheetEl.classList.toggle('fit-one-page', !!state.fitOnePage);
@@ -1250,22 +1323,22 @@
         els.previewScaleBox.style.height = Math.round((hostSheet.scrollHeight || 1047) * scale) + 'px';
       }
 
-      function renderActivitiesGrid() {
+      function renderPhotoGrid() {
         state.activities = normalizeActivities(state.activities, state.photoSlots);
-        els.activitiesGrid.innerHTML = '';
+        els.photoGrid.innerHTML = '';
         let visible = 0, uploaded = 0;
 
         state.activities.forEach((item, idx) => {
           const card = document.createElement('div');
-          card.className = 'activity-card' + (!item.photo ? ' is-empty' : '') + (item.collapsed ? ' is-collapsed' : '');
+          card.className = 'photo-card' + (!item.photo ? ' is-empty' : '') + (item.collapsed ? ' is-collapsed' : '');
           if (item.photo && !item.collapsed) { visible++; uploaded++; }
           if (!item.photo && !item.collapsed && state.showEmptySlots) visible++;
 
           const media = document.createElement('div');
-          media.className = 'activity-media';
+          media.className = 'photo-media';
           if (item.photo) {
             const img = document.createElement('img');
-            img.className = 'activity-img';
+            img.className = 'photo-img';
             img.src = item.photo;
             media.appendChild(img);
 
@@ -1274,13 +1347,13 @@
 
             const rep = document.createElement('button');
             rep.type = 'button';
-            rep.className = 'activity-btn';
+            rep.className = 'photo-btn';
             rep.textContent = 'ಬದಲಿಸಿ';
             rep.onclick = () => { pendingSlot = idx; els.photoInput.multiple = false; els.photoInput.click(); };
 
             const rem = document.createElement('button');
             rem.type = 'button';
-            rem.className = 'activity-btn remove';
+            rem.className = 'photo-btn remove';
             rem.textContent = '✕ ತೆಗೆ';
             rem.onclick = () => { state.activities[idx] = { photo: '', caption: '', collapsed: true }; saveState(false); renderAll(); };
 
@@ -1288,25 +1361,25 @@
             media.appendChild(ctrls);
           } else {
             const empty = document.createElement('div');
-            empty.className = 'activity-empty';
+            empty.className = 'photo-empty';
             empty.textContent = 'ಫೋಟೋ ' + (idx + 1) + ' ಸೇರಿಸಿ';
             empty.onclick = () => { pendingSlot = idx; els.photoInput.multiple = false; els.photoInput.click(); };
             media.appendChild(empty);
           }
 
           const cap = document.createElement('div');
-          cap.className = 'activity-caption';
+          cap.className = 'photo-caption';
           cap.contentEditable = 'true';
           cap.spellcheck = false;
           cap.textContent = item.caption;
           cap.oninput = () => { state.activities[idx].caption = cap.textContent; saveState(false); };
 
           card.append(media, cap);
-          els.activitiesGrid.appendChild(card);
+          els.photoGrid.appendChild(card);
         });
 
-        els.activitiesGrid.classList.toggle('cols-1', uploaded === 1 && !state.showEmptySlots);
-        els.activitiesSection.classList.toggle('hidden', !state.toggles.activities || visible === 0);
+        els.photoGrid.classList.toggle('cols-1', uploaded === 1 && !state.showEmptySlots);
+        els.photoGalleryWrap.classList.toggle('hidden', !state.toggles.activities || visible === 0);
       }
 
       function renderAll() {
@@ -1321,6 +1394,7 @@
         document.documentElement.style.setProperty('--en-title-size', state.enTitleSize + 'px');
         document.documentElement.style.setProperty('--body-size', state.bodySize + 'px');
         document.documentElement.style.setProperty('--sign-size', state.signSize + 'px');
+        document.documentElement.style.setProperty('--photo-bottom-space', state.photoBottomSpace + 'px');
 
         const m = state.margin === 'tight' ? ['7mm', '8mm'] : state.margin === 'wide' ? ['16mm', '16mm'] : ['10mm', '10mm'];
         document.documentElement.style.setProperty('--sheet-pad-v', m[0]);
@@ -1343,7 +1417,7 @@
         els.btnAutoFitPhotoOnePage.classList.toggle('off', !state.autoFitPhotoOnePage);
         els.btnShowEmptySlots.classList.toggle('on', !!state.showEmptySlots);
         els.btnShowEmptySlots.classList.toggle('off', !state.showEmptySlots);
-        els.activitiesGrid.classList.toggle('show-empty-slots', !!state.showEmptySlots);
+        els.photoGrid.classList.toggle('show-empty-slots', !!state.showEmptySlots);
 
         els.schoolName.textContent = state.schoolName;
         els.schoolNameEn.textContent = state.schoolNameEn;
@@ -1389,7 +1463,7 @@
         if (state.signData) els.signImg.src = state.signData;
 
         applySignPosition(els.signSection);
-        renderActivitiesGrid();
+        renderPhotoGrid();
         applyPhotoPageMode(els.letterSheet);
         requestAnimationFrame(() => {
           updatePreviewScale();
@@ -1433,8 +1507,8 @@
           const scale = sheetRect.width / (els.letterSheet.offsetWidth || 1) || 1;
           const sheetW = els.letterSheet.offsetWidth || 794;
           const sheetH = els.letterSheet.scrollHeight || 1122;
-          const secW = els.signSection.offsetWidth || 252;
-          const secH = els.signSection.offsetHeight || 110;
+          const secW = els.signSection.offsetWidth || 256;
+          const secH = els.signSection.offsetHeight || 96;
 
           const dx = (e.clientX - startClientX) / scale;
           const dy = (e.clientY - startClientY) / scale;
@@ -1464,9 +1538,10 @@
 
       document.getElementById('btnResetSignPos').addEventListener('click', () => {
         state.signPos = { ...DEFAULT_SIGN_POS };
+        state.photoBottomSpace = DEFAULTS.photoBottomSpace;
         saveState(false);
         renderAll();
-        showToast('ಸಹಿ ಸ್ಥಾನ ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
+        showToast('ಸಹಿ ಸ್ಥಾನ ಮತ್ತು ಜಾಗ ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
       });
 
       function compressImage(file, maxDim, cb) {
@@ -1565,6 +1640,8 @@
       els.signInput.onchange = (e) => { const f = e.target.files && e.target.files[0]; if (f) compressImage(f, 420, (u) => { state.signData = u; state.toggles.sign = true; saveState(false); renderAll(); }); e.target.value = ''; };
       document.getElementById('signMinus').onclick = () => { state.signSize = Math.max(28, state.signSize - 6); saveState(false); renderAll(); };
       document.getElementById('signPlus').onclick = () => { state.signSize = Math.min(96, state.signSize + 6); saveState(false); renderAll(); };
+      document.getElementById('photoBottomMinus').onclick = () => { state.photoBottomSpace = Math.max(0, state.photoBottomSpace - 16); saveState(false); renderAll(); };
+      document.getElementById('photoBottomPlus').onclick = () => { state.photoBottomSpace = Math.min(220, state.photoBottomSpace + 16); saveState(false); renderAll(); };
       document.getElementById('btnClearSign').onclick = () => { state.signData = ''; saveState(false); renderAll(); };
 
       els.photoSlotsSelect.onchange = () => {
@@ -1595,6 +1672,7 @@
       document.getElementById('btnSaveNow').onclick = () => saveState(true);
       document.getElementById('btnReset').onclick = () => {
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(FALLBACK_STORAGE_KEY);
         state = JSON.parse(JSON.stringify(DEFAULTS));
         renderAll();
         showToast('ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
@@ -1604,7 +1682,7 @@
         const c = els.letterSheet.cloneNode(true);
         c.style.transform = 'none';
         c.querySelectorAll('[contenteditable]').forEach((n) => n.removeAttribute('contenteditable'));
-        c.querySelectorAll('.sign-drag-handle, .photo-controls, .activity-empty, button, input, select').forEach((n) => n.remove());
+        c.querySelectorAll('.sign-drag-handle, .photo-controls, .photo-empty, button, input, select').forEach((n) => n.remove());
         const enClone = c.querySelector('.school-name-en');
         if (enClone) {
           const showEn = Boolean(state.showEnglishSchoolName && state.toggles.english);
@@ -1653,7 +1731,7 @@
           '<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700;800&family=Baloo+Tamma+2:wght@400;500;600;700;800&family=Inter:wght@600;700;800;900&family=Noto+Sans+Kannada:wght@400;500;600;700;800;900&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet" />',
           '<style>',
           css,
-          ':root{--font-kn:' + state.font + ';--accent:' + themeHex + ';--en-title-size:' + state.enTitleSize + 'px;--title-size:' + state.titleSize + 'px;--body-size:' + state.bodySize + 'px;--sign-size:' + state.signSize + 'px;--sheet-pad-v:' + marginV + ';--sheet-pad-h:' + marginH + ';}',
+          ':root{--font-kn:' + state.font + ';--accent:' + themeHex + ';--en-title-size:' + state.enTitleSize + 'px;--title-size:' + state.titleSize + 'px;--body-size:' + state.bodySize + 'px;--sign-size:' + state.signSize + 'px;--photo-bottom-space:' + state.photoBottomSpace + 'px;--sheet-pad-v:' + marginV + ';--sheet-pad-h:' + marginH + ';}',
           '@page{size:A4 portrait;margin:10mm;}',
           '.quick-print-bar,.toolbar-wrap,.preview-modal,.modal-backdrop,.ambient-bg,.toast,#printFrameHost{display:none!important;}',
           'body{background:#fff!important;margin:0;padding:0;}',
@@ -1813,7 +1891,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'GHPS_Karlakoppa_Letterpad_v20.pdf';
+          a.download = 'GHPS_Karlakoppa_Letterpad_v24.pdf';
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
           showToast('PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ.');
@@ -1846,7 +1924,7 @@
         els.waStatus.textContent = 'PDF ಸಿದ್ಧವಾಗುತ್ತಿದೆ...';
         try {
           const blob = await generatePdfBlob();
-          const file = new File([blob], 'GHPS_Karlakoppa_Letterpad_v20.pdf', { type: 'application/pdf' });
+          const file = new File([blob], 'GHPS_Karlakoppa_Letterpad_v24.pdf', { type: 'application/pdf' });
           if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
             await navigator.share({ title: state.schoolName, text: els.waMessage.value, files: [file] });
             els.waStatus.textContent = 'ಹಂಚಲಾಗಿದೆ.';
