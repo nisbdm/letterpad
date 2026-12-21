@@ -1,10 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="kn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್ (v24)</title>
+  <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್ (v25)</title>
 
   <!-- Google Fonts for Kannada & English Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -732,14 +731,7 @@
       position: fixed;
       width: 0;
       height: 0;
-      border: 0;
-      opacity: 0;
-      pointer-events: none;
-      left: -9999px;
-      top: 0;
-    }
-
-    @page { size: A4 portrait; margin: 10mm; }
+    @page { size: A4 portrait; margin: 0; }
     @media print {
       .quick-print-bar,
       .toolbar-wrap,
@@ -766,23 +758,30 @@
         background: #fff !important;
         margin: 0 !important;
         padding: 0 !important;
-        width: 190mm !important;
-        overflow: visible !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        max-height: 297mm !important;
+        overflow: hidden !important;
         transform: none !important;
         box-shadow: none !important;
         display: block !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
       }
 
       .sheet {
-        width: 190mm !important;
-        min-height: 277mm !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        max-height: 297mm !important;
         margin: 0 !important;
         padding: var(--sheet-pad-v) var(--sheet-pad-h) !important;
         border: none !important;
-        transform: none !important;
+        transform-origin: top left !important;
         display: flex !important;
         flex-direction: column !important;
         position: relative !important;
+        overflow: hidden !important;
         print-color-adjust: exact !important;
         -webkit-print-color-adjust: exact !important;
       }
@@ -1043,10 +1042,18 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v24';
-      const FALLBACK_STORAGE_KEY = 'ghps_karlakoppa_letterpad_v23';
+      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v25';
+      const FALLBACK_STORAGE_KEYS = [
+        'ghps_karlakoppa_letterpad_v24',
+        'ghps_karlakoppa_letterpad_v23',
+        'ghps_karlakoppa_letterpad_v22',
+        'ghps_karlakoppa_letterpad_v21',
+        'ghps_karlakoppa_letterpad_v20'
+      ];
       const VALID_SLOTS = [2, 4, 6, 8];
       const DEFAULT_SIGN_POS = { x: 62, y: 78 };
+      const A4_WIDTH_PX = 794;
+      const A4_HEIGHT_PX = 1123;
       const THEME_COLORS = {
         classic: '#1d4ed8',
         emerald: '#047857',
@@ -1153,7 +1160,20 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(FALLBACK_STORAGE_KEY);
+          let raw = null;
+          let matchedFallbackKey = null;
+          if (localStorage.getItem(STORAGE_KEY)) {
+            raw = localStorage.getItem(STORAGE_KEY);
+          } else {
+            for (const key of FALLBACK_STORAGE_KEYS) {
+              const candidate = localStorage.getItem(key);
+              if (candidate) {
+                raw = candidate;
+                matchedFallbackKey = key;
+                break;
+              }
+            }
+          }
           const parsed = JSON.parse(raw || 'null');
           if (!parsed) return JSON.parse(JSON.stringify(DEFAULTS));
           const photoSlots = normalizeSlotCount(parsed.photoSlots);
@@ -1174,7 +1194,7 @@
             activities: normalizeActivities(parsed.activities, photoSlots),
             toggles: mergedToggles
           };
-          if (!localStorage.getItem(STORAGE_KEY)) {
+          if (matchedFallbackKey && !localStorage.getItem(STORAGE_KEY)) {
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded)); } catch (_) {}
           }
           return loaded;
@@ -1672,15 +1692,88 @@
       document.getElementById('btnSaveNow').onclick = () => saveState(true);
       document.getElementById('btnReset').onclick = () => {
         localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(FALLBACK_STORAGE_KEY);
+        FALLBACK_STORAGE_KEYS.forEach((k) => localStorage.removeItem(k));
         state = JSON.parse(JSON.stringify(DEFAULTS));
         renderAll();
         showToast('ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
       };
 
+      function resolveNonOverlappingSignPosition(sheetEl, secEl) {
+        if (!sheetEl || !secEl) return;
+        const sheetW = sheetEl.offsetWidth || A4_WIDTH_PX;
+        const sheetH = sheetEl.offsetHeight || A4_HEIGHT_PX;
+        const secW = secEl.offsetWidth || 256;
+        const secH = secEl.offsetHeight || 96;
+        const footerEl = sheetEl.querySelector('.letter-footer');
+        const footerH = footerEl && !footerEl.classList.contains('hidden') ? (footerEl.offsetHeight || 38) : 14;
+        const maxBottom = sheetH - footerH - 12;
+
+        const pos = normalizeSignPos(state.signPos);
+        let leftPx = (pos.x / 100) * sheetW;
+        let topPx = (pos.y / 100) * sheetH;
+
+        leftPx = Math.max(12, Math.min(sheetW - secW - 12, leftPx));
+        topPx = Math.max(8, Math.min(maxBottom - secH, topPx));
+
+        const galleryEl = sheetEl.querySelector('.photo-gallery-wrap');
+        if (galleryEl && !galleryEl.classList.contains('hidden')) {
+          const galRect = galleryEl.getBoundingClientRect();
+          const sheetRect = sheetEl.getBoundingClientRect();
+          const scale = sheetRect.width > 0 ? sheetRect.width / sheetW : 1;
+          const galTop = (galRect.top - sheetRect.top) / scale;
+          const galBottom = (galRect.bottom - sheetRect.top) / scale;
+          const bottomSpace = Number(state.photoBottomSpace) || 0;
+          const clearanceBottom = galBottom + Math.max(16, Math.min(bottomSpace, 72));
+
+          const signRight = leftPx + secW;
+          const signLeft = leftPx;
+          const galLeft = (galRect.left - sheetRect.left) / scale;
+          const galRight = (galRect.right - sheetRect.left) / scale;
+          const horizOverlap = signRight > galLeft && signLeft < galRight;
+
+          const signBottom = topPx + secH;
+          const vertOverlap = signBottom > galTop && topPx < clearanceBottom;
+
+          if (horizOverlap && vertOverlap) {
+            const candidateTop = Math.min(maxBottom - secH, clearanceBottom);
+            if (candidateTop >= topPx) {
+              topPx = candidateTop;
+            } else if (galTop - secH - 10 >= 8) {
+              topPx = galTop - secH - 10;
+            } else {
+              topPx = Math.max(8, maxBottom - secH);
+            }
+          }
+        }
+
+        const xPct = Number(((leftPx / sheetW) * 100).toFixed(2));
+        const yPct = Number(((topPx / sheetH) * 100).toFixed(2));
+        secEl.style.left = xPct + '%';
+        secEl.style.top = yPct + '%';
+      }
+
+      function fitSheetToSinglePage(sheetEl) {
+        if (!sheetEl) return 1;
+        sheetEl.style.transform = 'none';
+        sheetEl.style.transformOrigin = 'top left';
+        const targetH = A4_HEIGHT_PX;
+        const contentH = sheetEl.scrollHeight;
+        let scale = 1;
+        if (contentH > targetH) {
+          scale = Math.max(0.55, targetH / contentH);
+          sheetEl.style.transform = 'scale(' + scale.toFixed(4) + ')';
+        }
+        return scale;
+      }
+
       function buildCleanSheetClone() {
         const c = els.letterSheet.cloneNode(true);
         c.style.transform = 'none';
+        c.style.width = A4_WIDTH_PX + 'px';
+        c.style.height = A4_HEIGHT_PX + 'px';
+        c.style.minHeight = A4_HEIGHT_PX + 'px';
+        c.style.maxHeight = A4_HEIGHT_PX + 'px';
+        c.style.overflow = 'hidden';
         c.querySelectorAll('[contenteditable]').forEach((n) => n.removeAttribute('contenteditable'));
         c.querySelectorAll('.sign-drag-handle, .photo-controls, .photo-empty, button, input, select').forEach((n) => n.remove());
         const enClone = c.querySelector('.school-name-en');
@@ -1708,20 +1801,40 @@
 
       function buildStandalonePrintHtml() {
         const c = buildCleanSheetClone();
-        c.style.width = '190mm';
-        c.style.minHeight = '0';
         applyPhotoPageMode(c);
         const css = document.getElementById('appStyles').textContent;
         const themeHex = THEME_COLORS[state.theme] || THEME_COLORS.classic;
         const marginV = state.margin === 'tight' ? '7mm' : state.margin === 'wide' ? '16mm' : '10mm';
         const marginH = state.margin === 'tight' ? '8mm' : state.margin === 'wide' ? '16mm' : '10mm';
 
-        const autoScaleSnippet = shouldFitOnePage()
-          ? [
-              'var s=document.querySelector(".sheet");',
-              'if(s){var maxH=277*3.7795;var h=s.scrollHeight;if(h>maxH){var k=(maxH/h).toFixed(4);s.style.transform="scale("+k+")";s.style.transformOrigin="top left";}}'
-            ].join('')
-          : '';
+        const autoScaleSnippet = [
+          'var s=document.querySelector(".sheet");',
+          'var sec=document.querySelector(".sign-section");',
+          'var gal=document.querySelector(".photo-gallery-wrap");',
+          'var foot=document.querySelector(".letter-footer");',
+          'if(s&&sec){',
+          '  var sW=s.offsetWidth||' + A4_WIDTH_PX + ',sH=' + A4_HEIGHT_PX + ';',
+          '  var fH=(foot&&!foot.classList.contains("hidden"))?(foot.offsetHeight||38):14;',
+          '  var maxB=sH-fH-12;',
+          '  var topPx=parseFloat(sec.style.top)||78;',
+          '  if(sec.style.top.indexOf("%")!==-1)topPx=(parseFloat(sec.style.top)/100)*sH;',
+          '  var leftPx=parseFloat(sec.style.left)||62;',
+          '  if(sec.style.left.indexOf("%")!==-1)leftPx=(parseFloat(sec.style.left)/100)*sW;',
+          '  var secW=sec.offsetWidth||256,secH=sec.offsetHeight||96;',
+          '  if(gal&&!gal.classList.contains("hidden")){',
+          '    var gR=gal.getBoundingClientRect(),sR=s.getBoundingClientRect();',
+          '    var gTop=gR.top-sR.top,gBot=gR.bottom-sR.top;',
+          '    var clearB=gBot+Math.max(16,Math.min(' + (Number(state.photoBottomSpace) || 0) + ',72));',
+          '    if((leftPx+secW)>gR.left-sR.left&&leftPx<(gR.right-sR.left)&&(topPx+secH)>gTop&&topPx<clearB){',
+          '      topPx=Math.min(maxB-secH,clearB);',
+          '    }',
+          '  }',
+          '  topPx=Math.max(8,Math.min(maxB-secH,topPx));',
+          '  sec.style.left=((leftPx/sW)*100).toFixed(2)+"%";',
+          '  sec.style.top=((topPx/sH)*100).toFixed(2)+"%";',
+          '  if(s.scrollHeight>sH){var k=(sH/s.scrollHeight).toFixed(4);s.style.transform="scale("+k+")";s.style.transformOrigin="top left";}',
+          '}'
+        ].join('');
 
         return [
           '<!DOCTYPE html><html lang="kn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">',
@@ -1732,9 +1845,9 @@
           '<style>',
           css,
           ':root{--font-kn:' + state.font + ';--accent:' + themeHex + ';--en-title-size:' + state.enTitleSize + 'px;--title-size:' + state.titleSize + 'px;--body-size:' + state.bodySize + 'px;--sign-size:' + state.signSize + 'px;--photo-bottom-space:' + state.photoBottomSpace + 'px;--sheet-pad-v:' + marginV + ';--sheet-pad-h:' + marginH + ';}',
-          '@page{size:A4 portrait;margin:10mm;}',
+          '@page{size:A4 portrait;margin:0;}',
           '.quick-print-bar,.toolbar-wrap,.preview-modal,.modal-backdrop,.ambient-bg,.toast,#printFrameHost{display:none!important;}',
-          'body{background:#fff!important;margin:0;padding:0;}',
+          'body{background:#fff!important;margin:0;padding:0;width:210mm;height:297mm;overflow:hidden;}',
           '</style></head><body data-theme="' + escapeHtml(state.theme) + '">',
           c.outerHTML,
           '<script>window.addEventListener("load",function(){' + autoScaleSnippet + 'setTimeout(function(){try{window.focus();window.print();}catch(e){}},320);});<\/script>',
@@ -1804,21 +1917,27 @@
 
         if (!inIframe) {
           const prevTransform = els.letterSheet.style.transform;
-          if (shouldFitOnePage()) {
-            const pxPerMm = 3.7795;
-            const maxPx = 277 * pxPerMm;
-            const curPx = els.letterSheet.scrollHeight;
-            if (curPx > maxPx) {
-              els.letterSheet.style.transform = 'scale(' + (maxPx / curPx).toFixed(4) + ')';
-            }
-          }
+          const prevHeight = els.letterSheet.style.height;
+          const prevOverflow = els.letterSheet.style.overflow;
+          const secEl = els.signSection;
+          const prevLeft = secEl.style.left;
+          const prevTop = secEl.style.top;
+
+          els.letterSheet.style.height = A4_HEIGHT_PX + 'px';
+          els.letterSheet.style.overflow = 'hidden';
+          resolveNonOverlappingSignPosition(els.letterSheet, secEl);
+          fitSheetToSinglePage(els.letterSheet);
+
           try {
             window.print();
+          } finally {
             els.letterSheet.style.transform = prevTransform;
-            return;
-          } catch (_) {
-            els.letterSheet.style.transform = prevTransform;
+            els.letterSheet.style.height = prevHeight;
+            els.letterSheet.style.overflow = prevOverflow;
+            secEl.style.left = prevLeft;
+            secEl.style.top = prevTop;
           }
+          return;
         }
 
         const html = buildStandalonePrintHtml();
@@ -1840,7 +1959,12 @@
         els.previewSheetHost.innerHTML = '';
         els.previewSheetHost.appendChild(c);
         els.previewModal.classList.add('open');
-        requestAnimationFrame(updateModalPreviewScale);
+        requestAnimationFrame(() => {
+          const sec = c.querySelector('.sign-section');
+          if (sec) resolveNonOverlappingSignPosition(c, sec);
+          fitSheetToSinglePage(c);
+          updateModalPreviewScale();
+        });
       };
       document.getElementById('btnClosePreview').onclick = () => els.previewModal.classList.remove('open');
       document.getElementById('btnPreviewPrint').onclick = () => {
@@ -1853,31 +1977,44 @@
 
       async function generatePdfBlob() {
         const host = document.createElement('div');
-        host.style.cssText = 'position:fixed;left:-10000px;top:0;width:210mm;background:#fff;';
+        host.style.cssText = 'position:fixed;left:-10000px;top:0;width:' + A4_WIDTH_PX + 'px;height:' + A4_HEIGHT_PX + 'px;overflow:hidden;background:#fff;';
         host.className = 'exporting-pdf';
+
+        const wrapper = document.createElement('div');
+        wrapper.style.cssText = 'position:relative;width:' + A4_WIDTH_PX + 'px;height:' + A4_HEIGHT_PX + 'px;overflow:hidden;background:#fff;';
+
         const c = buildCleanSheetClone();
-        c.style.width = '210mm';
-        c.style.minHeight = shouldFitOnePage() ? '0' : '297mm';
         applyPhotoPageMode(c);
-        host.appendChild(c);
+        wrapper.appendChild(c);
+        host.appendChild(wrapper);
         document.body.appendChild(host);
+
         try {
-          const canvas = await window.html2canvas(c, { scale: 2, useCORS: true, backgroundColor: '#fff' });
+          await new Promise((r) => requestAnimationFrame(r));
+          const secClone = c.querySelector('.sign-section');
+          if (secClone) {
+            resolveNonOverlappingSignPosition(c, secClone);
+          }
+          const sheetScale = fitSheetToSinglePage(c);
+          if (sheetScale < 1 && secClone) {
+            resolveNonOverlappingSignPosition(c, secClone);
+          }
+
+          const canvas = await window.html2canvas(wrapper, {
+            scale: 2,
+            width: A4_WIDTH_PX,
+            height: A4_HEIGHT_PX,
+            windowWidth: A4_WIDTH_PX,
+            windowHeight: A4_HEIGHT_PX,
+            useCORS: true,
+            backgroundColor: '#ffffff',
+            scrollX: 0,
+            scrollY: 0
+          });
+
           const { jsPDF } = window.jspdf;
           const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-          const imgH = (canvas.height * 210) / canvas.width;
-          if (shouldFitOnePage() && imgH > 297) {
-            const ratio = 297 / imgH;
-            pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (210 - 210 * ratio) / 2, 0, 210 * ratio, 297);
-          } else {
-            let left = imgH, pos = 0;
-            pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, pos, 210, imgH);
-            while ((left -= 297) > 1) {
-              pos = left - imgH;
-              pdf.addPage();
-              pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, pos, 210, imgH);
-            }
-          }
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 210, 297);
           return pdf.output('blob');
         } finally {
           document.body.removeChild(host);
@@ -1891,7 +2028,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'GHPS_Karlakoppa_Letterpad_v24.pdf';
+          a.download = 'GHPS_Karlakoppa_Letterpad_v25.pdf';
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
           showToast('PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ.');
@@ -1924,7 +2061,7 @@
         els.waStatus.textContent = 'PDF ಸಿದ್ಧವಾಗುತ್ತಿದೆ...';
         try {
           const blob = await generatePdfBlob();
-          const file = new File([blob], 'GHPS_Karlakoppa_Letterpad_v24.pdf', { type: 'application/pdf' });
+          const file = new File([blob], 'GHPS_Karlakoppa_Letterpad_v25.pdf', { type: 'application/pdf' });
           if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
             await navigator.share({ title: state.schoolName, text: els.waMessage.value, files: [file] });
             els.waStatus.textContent = 'ಹಂಚಲಾಗಿದೆ.';
@@ -1955,4 +2092,3 @@
   </script>
 </body>
 </html>
-```
