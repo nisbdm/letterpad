@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="kn">
 <head>
@@ -28,6 +29,7 @@
       --preview-scale: 1;
       --print-fit-scale: 1;
       --photo-aspect: 16 / 10;
+      --photo-max-h: 170px;
       --photo-gap: 8px;
       --body-min-h: 40mm;
       --sign-x: 62%;
@@ -161,7 +163,7 @@
       padding: 10px;
       margin-bottom: 14px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      max-height: 1800px;
+      max-height: 2000px;
       opacity: 1;
       overflow: hidden;
       transition: max-height 0.26s ease, opacity 0.2s ease, padding 0.22s ease, margin 0.22s ease;
@@ -308,14 +310,14 @@
 
     .sheet.fit-one-page { max-height: 297mm; overflow: hidden; }
     .sheet.photo-one-page {
-      --body-min-h: 18mm;
+      --body-min-h: 16mm;
       --photo-gap: 6px;
       --sheet-pad-v: 7mm;
     }
-    .sheet.photo-density-2 { --photo-aspect: 16 / 9.2; --photo-gap: 7px; --body-min-h: 24mm; }
-    .sheet.photo-density-4 { --photo-aspect: 16 / 8.4; --photo-gap: 6px; --body-min-h: 18mm; }
-    .sheet.photo-density-6 { --photo-aspect: 16 / 7.2; --photo-gap: 5px; --body-min-h: 14mm; }
-    .sheet.photo-density-8 { --photo-aspect: 16 / 6.2; --photo-gap: 4px; --body-min-h: 10mm; }
+    .sheet.photo-density-2 { --photo-aspect: 16 / 9.2; --photo-gap: 7px; --body-min-h: 22mm; --photo-max-h: 158px; }
+    .sheet.photo-density-4 { --photo-aspect: 16 / 8.4; --photo-gap: 6px; --body-min-h: 16mm; --photo-max-h: 142px; }
+    .sheet.photo-density-6 { --photo-aspect: 16 / 7.2; --photo-gap: 5px; --body-min-h: 12mm; --photo-max-h: 118px; }
+    .sheet.photo-density-8 { --photo-aspect: 16 / 6.2; --photo-gap: 4px; --body-min-h: 10mm; --photo-max-h: 96px; }
 
     .letter-header {
       text-align: center;
@@ -444,14 +446,14 @@
       flex-direction: column;
       flex: 1 0 auto;
       gap: 10px;
-      padding-bottom: 16px;
+      padding-bottom: 12px;
     }
 
     .body-area {
       flex: 0 0 auto;
       min-height: var(--body-min-h);
       font-size: var(--body-size);
-      line-height: 1.68;
+      line-height: 1.65;
       color: #0f172a;
       white-space: pre-wrap;
       word-break: break-word;
@@ -508,13 +510,11 @@
       position: relative;
       width: 100%;
       aspect-ratio: var(--photo-aspect);
-      max-height: 170px;
+      max-height: var(--photo-max-h, 170px);
       overflow: hidden;
       border-radius: 6px;
       background: #e2e8f0;
     }
-    .sheet.photo-density-6 .photo-media { max-height: 126px; }
-    .sheet.photo-density-8 .photo-media { max-height: 104px; }
     .photo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .photo-img.fit-contain { object-fit: contain; background: #ffffff; }
     .photo-empty {
@@ -681,7 +681,6 @@
 
     @page { size: A4 portrait; margin: 0; }
 
-    /* Synchronous direct-print mode class applied on body during print */
     body.printing-sheet .ambient-bg,
     body.printing-sheet .quick-print-bar,
     body.printing-sheet .toolbar-wrap,
@@ -913,6 +912,19 @@
           <button type="button" class="btn" id="btnAddPhoto">📷 ಫೋಟೋ ಸೇರಿಸಿ</button>
           <button type="button" class="btn btn-toggle off" id="btnToggleEmptySlots">ಖಾಲಿ ಸ್ಲಾಟ್‌ಗಳು</button>
           <button type="button" class="btn btn-toggle off" id="btnTogglePhotoFit">ಪೂರ್ಣ ಫೋಟೋ (Fit)</button>
+          <span class="ctrl-label">ಫೋಟೋ ಕೆಳಗೆ ಜಾಗ:</span>
+          <select class="ctrl" id="photoSpaceSelect" title="ಫೋಟೋಗಳ ಕೆಳಗೆ ಖಾಲಿ ಜಾಗ">
+            <option value="24">24px</option>
+            <option value="48">48px</option>
+            <option value="64" selected>64px</option>
+            <option value="96">96px</option>
+            <option value="128">128px</option>
+            <option value="160">160px</option>
+          </select>
+          <button type="button" class="btn" id="btnPhotoSpaceMinus" title="ಫೋಟೋ ಕೆಳಗಿನ ಜಾಗ ಕಡಿಮೆ ಮಾಡಿ">ಜಾಗ-</button>
+          <button type="button" class="btn" id="btnPhotoSpacePlus" title="ಫೋಟೋ ಕೆಳಗಿನ ಜಾಗ ಹೆಚ್ಚಿಸಿ">ಜಾಗ+</button>
+          <button type="button" class="btn btn-toggle on" id="btnAutoFitPhotoSpace" title="ಫೋಟೋಗಳನ್ನು 1 ಪುಟಕ್ಕೆ ಹೊಂದಿಸಿ ಕೆಳಗೆ ಜಾಗ ಕಾಯ್ದಿರಿಸಿ">ಆಟೋ-ಫಿಟ್ + ಜಾಗ</button>
+          <button type="button" class="btn" id="btnAutofitPhotoNow" title="ಈಗಲೇ ಫೋಟೋ ಹೊಂದಿಸಿ ಜಾಗ ರಚಿಸಿ">📐 ಈಗ ಹೊಂದಿಸಿ</button>
           <input type="file" id="photoInput" accept="image/*" multiple hidden />
           <button type="button" class="btn btn-danger" id="btnResetAll">ಮರುಹೊಂದಿಸಿ</button>
         </div>
@@ -1046,6 +1058,8 @@
         enTitleSize: 18,
         bodySize: 15,
         signSize: 56,
+        photoBottomSpace: 64,
+        autoFitPhotoSpace: true,
         margin: 'normal',
         fitOnePage: false,
         autoFitPhotoOnePage: true,
@@ -1110,6 +1124,11 @@
         btnAutoFitPhotoOnePage: document.getElementById('btnAutoFitPhotoOnePage'),
         btnToggleEmptySlots: document.getElementById('btnToggleEmptySlots'),
         btnTogglePhotoFit: document.getElementById('btnTogglePhotoFit'),
+        photoSpaceSelect: document.getElementById('photoSpaceSelect'),
+        btnPhotoSpaceMinus: document.getElementById('btnPhotoSpaceMinus'),
+        btnPhotoSpacePlus: document.getElementById('btnPhotoSpacePlus'),
+        btnAutoFitPhotoSpace: document.getElementById('btnAutoFitPhotoSpace'),
+        btnAutofitPhotoNow: document.getElementById('btnAutofitPhotoNow'),
         hmNameInput: document.getElementById('hmNameInput'),
         badgeImg: document.getElementById('badgeImg'),
         badgeFallback: document.getElementById('badgeFallback'),
@@ -1222,6 +1241,11 @@
         document.documentElement.style.setProperty('--en-title-size', `${state.enTitleSize}px`);
         document.documentElement.style.setProperty('--body-size', `${state.bodySize}px`);
         document.documentElement.style.setProperty('--sign-size', `${state.signSize}px`);
+
+        const photoSpace = Math.max(0, Math.min(260, Number(state.photoBottomSpace) || 64));
+        state.photoBottomSpace = photoSpace;
+        document.documentElement.style.setProperty('--photo-bottom-space', `${photoSpace}px`);
+
         document.documentElement.style.setProperty('--sign-x', state.signX || '62%');
         document.documentElement.style.setProperty('--sign-y', state.signY || '78%');
 
@@ -1239,6 +1263,12 @@
         els.themeSelect.value = state.theme || 'classic';
         els.marginSelect.value = state.margin || 'normal';
         els.photoSlotCount.value = String(state.photoSlotCount || 4);
+
+        const spaceOption = Array.from(els.photoSpaceSelect.options).find((o) => Number(o.value) === photoSpace);
+        if (spaceOption) {
+          els.photoSpaceSelect.value = String(photoSpace);
+        }
+
         els.directPrintModeCheck.checked = !!state.directPrintMode;
 
         const t = state.toggles;
@@ -1267,12 +1297,83 @@
         els.btnAutoFitPhotoOnePage.classList.toggle('on', !!state.autoFitPhotoOnePage);
         els.btnAutoFitPhotoOnePage.classList.toggle('off', !state.autoFitPhotoOnePage);
 
+        els.btnAutoFitPhotoSpace.classList.toggle('on', !!state.autoFitPhotoSpace);
+        els.btnAutoFitPhotoSpace.classList.toggle('off', !state.autoFitPhotoSpace);
+
         els.btnToggleEmptySlots.classList.toggle('on', !!state.showEmptySlots);
         els.btnToggleEmptySlots.classList.toggle('off', !state.showEmptySlots);
         els.photoGrid.classList.toggle('show-empty-slots', !!state.showEmptySlots);
 
         els.btnTogglePhotoFit.classList.toggle('on', !!state.photoFitContain);
         els.btnTogglePhotoFit.classList.toggle('off', !state.photoFitContain);
+      }
+
+      /**
+       * Auto-fits photo gallery height and reserves --photo-bottom-space below photos
+       * on a single A4 page, clamping/moving the signature block into that reserved gap
+       * if it would overlap the photos or footer.
+       */
+      function autoFitPhotosAndReserveSpace(shouldToast) {
+        const count = Math.min(MAX_PHOTOS, Math.max(2, Number(state.photoSlotCount) || 4));
+        const hasAnyPhoto = state.photos.slice(0, count).some((p) => !!p.src);
+        const galleryVisible = state.toggles.activities && (hasAnyPhoto || state.showEmptySlots);
+
+        const baseMaxHMap = { 2: 158, 4: 142, 6: 118, 8: 96 };
+        const baseAspectMap = { 2: '16 / 9.2', 4: '16 / 8.4', 6: '16 / 7.2', 8: '16 / 6.2' };
+
+        let maxH = baseMaxHMap[count] || 142;
+        let aspect = baseAspectMap[count] || '16 / 8.4';
+        const reservedSpace = galleryVisible ? Math.max(24, Number(state.photoBottomSpace) || 64) : 0;
+
+        els.sheet.style.setProperty('--photo-max-h', `${maxH}px`);
+        els.sheet.style.setProperty('--photo-aspect', aspect);
+
+        if (galleryVisible && (state.autoFitPhotoSpace || shouldToast)) {
+          const sheetRect = els.sheet.getBoundingClientRect();
+          const scale = sheetRect.width / Math.max(1, els.sheet.offsetWidth);
+          const targetH = els.sheet.clientHeight || 1122;
+          const footerRect = els.sheet.querySelector('.letter-footer')?.getBoundingClientRect();
+          const footerTop = footerRect ? (footerRect.top - sheetRect.top) / scale : targetH - 42;
+          const galleryRect = els.photoGalleryWrap.getBoundingClientRect();
+          const galleryBottom = (galleryRect.bottom - sheetRect.top) / scale;
+
+          const desiredBottom = footerTop - reservedSpace;
+          const overflow = galleryBottom - desiredBottom;
+
+          if (overflow > 0) {
+            const rows = Math.ceil(Math.min(count, Math.max(1, state.photos.slice(0, count).filter((p) => p.src || state.showEmptySlots).length)) / 2);
+            const perRowReduction = Math.ceil(overflow / Math.max(1, rows)) + 6;
+            maxH = Math.max(58, maxH - perRowReduction);
+            aspect = count >= 6 ? '16 / 5.4' : '16 / 6.6';
+            els.sheet.style.setProperty('--photo-max-h', `${maxH}px`);
+            els.sheet.style.setProperty('--photo-aspect', aspect);
+          }
+
+          // Clamp / position signature block cleanly inside the reserved space below photos
+          if (state.toggles.sign) {
+            const updatedGalleryRect = els.photoGalleryWrap.getBoundingClientRect();
+            const gBottom = (updatedGalleryRect.bottom - sheetRect.top) / scale;
+            const signH = els.signSection.offsetHeight || 120;
+            const currentTopPct = parseFloat(state.signY) || 78;
+            const currentTopPx = (currentTopPct / 100) * els.sheet.offsetHeight;
+            const minSafeTop = Math.min(
+              Math.max(40, gBottom - reservedSpace + 8),
+              Math.max(40, footerTop - signH - 8)
+            );
+            const overlapsGallery = currentTopPx < gBottom - 12 && currentTopPx + signH > gBottom - reservedSpace;
+            if (shouldToast || overlapsGallery) {
+              const clampedTop = Math.max(minSafeTop, Math.min(footerTop - signH - 6, gBottom - reservedSpace + 8));
+              const nextPct = Math.max(10, Math.min(86, (clampedTop / Math.max(1, els.sheet.offsetHeight)) * 100));
+              state.signY = `${nextPct.toFixed(2)}%`;
+              document.documentElement.style.setProperty('--sign-y', state.signY);
+              saveState();
+            }
+          }
+        }
+
+        if (shouldToast) {
+          showToast(`ಫೋಟೋಗಳು ಹೊಂದಿಸಲಾಗಿದೆ • ಕೆಳಗೆ ${reservedSpace}px ಜಾಗ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.`);
+        }
       }
 
       function renderPhotos() {
@@ -1331,6 +1432,7 @@
               state.photos[i].caption = '';
               saveState();
               renderPhotos();
+              autoFitPhotosAndReserveSpace(false);
               updateSheetScale();
             });
 
@@ -1363,6 +1465,8 @@
           card.appendChild(caption);
           els.photoGrid.appendChild(card);
         }
+
+        autoFitPhotosAndReserveSpace(false);
       }
 
       function updateSheetScale() {
@@ -1377,6 +1481,7 @@
       }
 
       function applyPrintFitScale() {
+        autoFitPhotosAndReserveSpace(false);
         const targetH = els.sheet.clientHeight || 1122;
         const contentH = els.sheet.scrollHeight || targetH;
         const scale = contentH > targetH ? Math.max(0.68, targetH / contentH) : 1;
@@ -1389,6 +1494,7 @@
 
       function buildStandalonePrintHtml(autoPrint) {
         readFieldsFromDom();
+        autoFitPhotosAndReserveSpace(false);
         const clonedSheet = els.sheet.cloneNode(true);
         clonedSheet.style.transform = 'none';
         clonedSheet.querySelectorAll('[contenteditable]').forEach((n) => n.removeAttribute('contenteditable'));
@@ -1407,7 +1513,7 @@
 body{background:#fff;margin:0;padding:0;}
 .app-shell,.sheet-stage,.sheet-scale-box{width:210mm;margin:0;padding:0;box-shadow:none;}
 .sheet{width:210mm;height:297mm;min-height:297mm;max-height:297mm;border:none;transform:scale(var(--print-fit-scale,1));transform-origin:top left;overflow:hidden;}
-</style></head><body data-theme="${theme}" style="--font-kn:${state.font};--title-size:${state.titleSize}px;--en-title-size:${state.enTitleSize}px;--body-size:${state.bodySize}px;--sign-size:${state.signSize}px;--sign-x:${state.signX};--sign-y:${state.signY};">
+</style></head><body data-theme="${theme}" style="--font-kn:${state.font};--title-size:${state.titleSize}px;--en-title-size:${state.enTitleSize}px;--body-size:${state.bodySize}px;--sign-size:${state.signSize}px;--photo-bottom-space:${state.photoBottomSpace}px;--sign-x:${state.signX};--sign-y:${state.signY};">
 <div class="app-shell"><div class="sheet-stage"><div class="sheet-scale-box">${clonedSheet.outerHTML}</div></div></div>
 ${autoPrintScript}</body></html>`;
       }
@@ -1502,6 +1608,7 @@ ${autoPrintScript}</body></html>`;
 
       function openPreviewModal() {
         readFieldsFromDom();
+        autoFitPhotosAndReserveSpace(false);
         els.previewSheetHost.innerHTML = '';
         const clone = els.sheet.cloneNode(true);
         clone.style.transform = 'none';
@@ -1527,6 +1634,7 @@ ${autoPrintScript}</body></html>`;
 
       async function generateAndDownloadPdf() {
         readFieldsFromDom();
+        autoFitPhotosAndReserveSpace(false);
         showToast('PDF ಸಿದ್ಧವಾಗುತ್ತಿದೆ...');
         const exportHost = document.createElement('div');
         exportHost.className = 'exporting-pdf';
@@ -1688,38 +1796,29 @@ ${autoPrintScript}</body></html>`;
 
         els.fontSelect.addEventListener('change', () => {
           state.font = els.fontSelect.value;
-          saveState();
-          applyStylesAndToggles();
-          updateSheetScale();
+          saveState(); applyStylesAndToggles(); updateSheetScale();
         });
 
         els.themeSelect.addEventListener('change', () => {
           state.theme = els.themeSelect.value;
-          saveState();
-          applyStylesAndToggles();
+          saveState(); applyStylesAndToggles();
         });
 
         els.marginSelect.addEventListener('change', () => {
           state.margin = els.marginSelect.value;
-          saveState();
-          applyStylesAndToggles();
-          updateSheetScale();
+          saveState(); applyStylesAndToggles(); autoFitPhotosAndReserveSpace(false); updateSheetScale();
         });
 
         els.englishNameCheck.addEventListener('change', () => {
           state.toggles.english = !!els.englishNameCheck.checked;
-          saveState();
-          applyStylesAndToggles();
+          saveState(); applyStylesAndToggles();
         });
 
         document.querySelectorAll('[data-toggle]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const key = btn.getAttribute('data-toggle');
             state.toggles[key] = !state.toggles[key];
-            saveState();
-            applyStylesAndToggles();
-            renderPhotos();
-            updateSheetScale();
+            saveState(); applyStylesAndToggles(); renderPhotos(); updateSheetScale();
           });
         });
 
@@ -1795,16 +1894,13 @@ ${autoPrintScript}</body></html>`;
         document.getElementById('btnResetSignPos').addEventListener('click', () => {
           state.signX = '62%';
           state.signY = '78%';
-          saveState();
-          applyStylesAndToggles();
+          saveState(); applyStylesAndToggles();
           showToast('ಸಹಿ ಸ್ಥಳ ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
         });
 
         els.photoSlotCount.addEventListener('change', () => {
           state.photoSlotCount = Number(els.photoSlotCount.value) || 4;
-          saveState();
-          renderPhotos();
-          updateSheetScale();
+          saveState(); renderPhotos(); updateSheetScale();
         });
 
         document.getElementById('btnAddPhoto').addEventListener('click', () => {
@@ -1824,9 +1920,7 @@ ${autoPrintScript}</body></html>`;
             const currentSlot = slot++;
             readImageFile(file, (data) => {
               state.photos[currentSlot].src = data;
-              saveState();
-              renderPhotos();
-              updateSheetScale();
+              saveState(); renderPhotos(); updateSheetScale();
             });
           });
         });
@@ -1839,6 +1933,32 @@ ${autoPrintScript}</body></html>`;
         els.btnTogglePhotoFit.addEventListener('click', () => {
           state.photoFitContain = !state.photoFitContain;
           saveState(); applyStylesAndToggles(); renderPhotos();
+        });
+
+        function setPhotoBottomSpace(nextSpace) {
+          state.photoBottomSpace = Math.max(0, Math.min(260, Number(nextSpace) || 0));
+          saveState();
+          applyStylesAndToggles();
+          autoFitPhotosAndReserveSpace(false);
+          updateSheetScale();
+          showToast(`ಫೋಟೋ ಕೆಳಗಿನ ಜಾಗ: ${state.photoBottomSpace}px`);
+        }
+
+        els.photoSpaceSelect.addEventListener('change', () => setPhotoBottomSpace(els.photoSpaceSelect.value));
+        els.btnPhotoSpaceMinus.addEventListener('click', () => setPhotoBottomSpace((Number(state.photoBottomSpace) || 64) - 16));
+        els.btnPhotoSpacePlus.addEventListener('click', () => setPhotoBottomSpace((Number(state.photoBottomSpace) || 64) + 16));
+
+        els.btnAutoFitPhotoSpace.addEventListener('click', () => {
+          state.autoFitPhotoSpace = !state.autoFitPhotoSpace;
+          saveState();
+          applyStylesAndToggles();
+          autoFitPhotosAndReserveSpace(true);
+          updateSheetScale();
+        });
+
+        els.btnAutofitPhotoNow.addEventListener('click', () => {
+          autoFitPhotosAndReserveSpace(true);
+          updateSheetScale();
         });
 
         document.getElementById('btnResetAll').addEventListener('click', () => {
@@ -1890,3 +2010,4 @@ ${autoPrintScript}</body></html>`;
   </script>
 </body>
 </html>
+```
