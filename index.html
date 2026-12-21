@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್ (v25)</title>
+  <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್ (v27)</title>
 
   <!-- Google Fonts for Kannada & English Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -545,6 +545,14 @@
     .sheet.photo-density-6 .photo-media { max-height: 126px; }
     .sheet.photo-density-8 .photo-media { max-height: 104px; }
     .photo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-img.fit-contain {
+      object-fit: contain;
+      background: #ffffff;
+    }
+    .photo-img {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
     .photo-empty {
       width: 100%;
       height: 100%;
@@ -726,13 +734,35 @@
     .exporting-pdf .photo-card.is-empty,
     .exporting-pdf .photo-card.is-collapsed { display: none !important; }
 
+    .exporting-pdf .to-row,
+    .exporting-pdf .subject-row,
+    .preview-sheet-host .to-row,
+    .preview-sheet-host .subject-row {
+      border: none !important;
+      border-bottom: none !important;
+    }
+
+    .exporting-pdf .to-body:empty::before,
+    .preview-sheet-host .to-body:empty::before {
+      content: "" !important;
+    }
+
     /* Hidden Print Iframe Host (for sandboxed/iframe print fallback) */
     #printFrameHost {
       position: fixed;
       width: 0;
       height: 0;
+      border: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
     @page { size: A4 portrait; margin: 0; }
     @media print {
+      body > *:not(.app-shell) { display: none !important; visibility: hidden !important; }
+      .app-shell > *:not(.sheet-stage) { display: none !important; visibility: hidden !important; }
+      .sheet-stage > *:not(.sheet-scale-box) { display: none !important; visibility: hidden !important; }
+      .sheet-scale-box > *:not(.sheet) { display: none !important; visibility: hidden !important; }
+
       .quick-print-bar,
       .toolbar-wrap,
       .preview-modal,
@@ -751,6 +781,12 @@
 
       .school-name-en.hidden { display: none !important; }
       .photo-gallery-wrap.hidden { display: none !important; }
+      .to-row,
+      .subject-row {
+        border: none !important;
+        border-bottom: none !important;
+      }
+      .to-body:empty::before { content: "" !important; }
       .sign-name:empty::before { content: "" !important; }
       .sign-name { color: var(--accent) !important; font-weight: 800 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
@@ -925,6 +961,7 @@
           <button type="button" class="btn" id="photoBottomMinus">ಫೋಟೋ ಕೆಳಗೆ -</button>
           <button type="button" class="btn" id="photoBottomPlus">ಫೋಟೋ ಕೆಳಗೆ +</button>
           <button type="button" class="btn" id="btnUploadPhoto">+ ಫೋಟೋ</button>
+          <button type="button" class="btn btn-toggle off" id="btnPhotoFitMode">ಫೋಟೋ ಫಿಟ್: Cover</button>
           <button type="button" class="btn btn-toggle off" id="btnShowEmptySlots">ಖಾಲಿ ಸ್ಲಾಟ್</button>
           <button type="button" class="btn btn-danger" id="btnClearAllPhotos">ಎಲ್ಲಾ ಫೋಟೋ ತೆಗೆ</button>
           <button type="button" class="btn" id="btnSaveNow">💾 ಉಳಿಸಿ</button>
@@ -1042,8 +1079,10 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v25';
+      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v27';
       const FALLBACK_STORAGE_KEYS = [
+        'ghps_karlakoppa_letterpad_v26',
+        'ghps_karlakoppa_letterpad_v25',
         'ghps_karlakoppa_letterpad_v24',
         'ghps_karlakoppa_letterpad_v23',
         'ghps_karlakoppa_letterpad_v22',
@@ -1087,6 +1126,7 @@
         fitOnePage: false,
         autoFitPhotoOnePage: true,
         photoSlots: 4,
+        photoFitMode: 'cover',
         showEmptySlots: false,
         showEnglishSchoolName: true,
         toggles: {
@@ -1191,6 +1231,7 @@
             photoBottomSpace: Math.min(220, Math.max(0, Number(parsed.photoBottomSpace) ?? DEFAULTS.photoBottomSpace)),
             signPos: normalizeSignPos(parsed.signPos),
             photoSlots,
+            photoFitMode: parsed.photoFitMode === 'contain' ? 'contain' : 'cover',
             activities: normalizeActivities(parsed.activities, photoSlots),
             toggles: mergedToggles
           };
@@ -1220,6 +1261,7 @@
         btnAutoFitPhotoOnePage: document.getElementById('btnAutoFitPhotoOnePage'),
         hmNameInput: document.getElementById('hmNameInput'),
         photoSlotsSelect: document.getElementById('photoSlotsSelect'),
+        btnPhotoFitMode: document.getElementById('btnPhotoFitMode'),
         btnShowEmptySlots: document.getElementById('btnShowEmptySlots'),
         sheetStage: document.getElementById('sheetStage'),
         sheetScaleBox: document.getElementById('sheetScaleBox'),
@@ -1358,8 +1400,10 @@
           media.className = 'photo-media';
           if (item.photo) {
             const img = document.createElement('img');
-            img.className = 'photo-img';
+            img.className = 'photo-img' + (state.photoFitMode === 'contain' ? ' fit-contain' : '');
             img.src = item.photo;
+            img.decoding = 'sync';
+            img.loading = 'eager';
             media.appendChild(img);
 
             const ctrls = document.createElement('div');
@@ -1438,10 +1482,10 @@
         els.btnShowEmptySlots.classList.toggle('on', !!state.showEmptySlots);
         els.btnShowEmptySlots.classList.toggle('off', !state.showEmptySlots);
         els.photoGrid.classList.toggle('show-empty-slots', !!state.showEmptySlots);
-
-        els.schoolName.textContent = state.schoolName;
-        els.schoolNameEn.textContent = state.schoolNameEn;
-        els.schoolNameEn.classList.toggle('hidden', !showEn);
+        const isContain = state.photoFitMode === 'contain';
+        els.btnPhotoFitMode.textContent = isContain ? 'ಫೋಟೋ ಫಿಟ್: Contain' : 'ಫೋಟೋ ಫಿಟ್: Cover';
+        els.btnPhotoFitMode.classList.toggle('on', isContain);
+        els.btnPhotoFitMode.classList.toggle('off', !isContain);
         els.schoolAddress.textContent = state.schoolAddress;
         els.pinCode.textContent = state.pinCode;
         els.diseNo.textContent = state.diseNo;
@@ -1567,16 +1611,26 @@
       function compressImage(file, maxDim, cb) {
         const r = new FileReader();
         r.onload = () => {
+          const rawUrl = String(r.result || '');
           const img = new Image();
           img.onload = () => {
-            const k = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const longest = Math.max(img.width || 1, img.height || 1);
+            if (longest <= maxDim) {
+              cb(rawUrl);
+              return;
+            }
+            const k = maxDim / longest;
             const c = document.createElement('canvas');
             c.width = Math.max(1, Math.round(img.width * k));
             c.height = Math.max(1, Math.round(img.height * k));
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            cb(c.toDataURL('image/jpeg', 0.86));
+            const ctx = c.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+            cb(mime === 'image/png' ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.96));
           };
-          img.src = r.result;
+          img.src = rawUrl;
         };
         r.readAsDataURL(file);
       }
@@ -1671,6 +1725,12 @@
         renderAll();
       };
       document.getElementById('btnUploadPhoto').onclick = () => { pendingSlot = null; els.photoInput.multiple = true; els.photoInput.click(); };
+      els.btnPhotoFitMode.onclick = () => {
+        state.photoFitMode = state.photoFitMode === 'contain' ? 'cover' : 'contain';
+        saveState(false);
+        renderAll();
+        showToast(state.photoFitMode === 'contain' ? 'ಫೋಟೋ ಪೂರ್ಣ ಪ್ರಮಾಣದಲ್ಲಿ (Contain) ಹೊಂದಿಸಲಾಗಿದೆ.' : 'ಫೋಟೋ ಜಾಗ ತುಂಬುವಂತೆ (Cover) ಹೊಂದಿಸಲಾಗಿದೆ.');
+      };
       els.btnShowEmptySlots.onclick = () => { state.showEmptySlots = !state.showEmptySlots; if (state.showEmptySlots) state.toggles.activities = true; saveState(false); renderAll(); };
       document.getElementById('btnClearAllPhotos').onclick = () => { state.activities = normalizeActivities([], state.photoSlots).map((a) => ({ ...a, collapsed: true })); state.showEmptySlots = false; saveState(false); renderAll(); };
       els.photoInput.onchange = (e) => {
@@ -1679,7 +1739,7 @@
         const slots = pendingSlot !== null ? [pendingSlot] : files.map((_, i) => i);
         let done = 0;
         files.slice(0, slots.length).forEach((file, i) => {
-          compressImage(file, 900, (u) => {
+          compressImage(file, 2200, (u) => {
             state.activities[slots[i]].photo = u;
             state.activities[slots[i]].collapsed = false;
             if (++done === slots.length) { state.toggles.activities = true; saveState(false); renderAll(); }
@@ -1776,6 +1836,10 @@
         c.style.overflow = 'hidden';
         c.querySelectorAll('[contenteditable]').forEach((n) => n.removeAttribute('contenteditable'));
         c.querySelectorAll('.sign-drag-handle, .photo-controls, .photo-empty, button, input, select').forEach((n) => n.remove());
+        c.querySelectorAll('.to-row, .subject-row').forEach((row) => {
+          row.style.border = 'none';
+          row.style.borderBottom = 'none';
+        });
         const enClone = c.querySelector('.school-name-en');
         if (enClone) {
           const showEn = Boolean(state.showEnglishSchoolName && state.toggles.english);
@@ -1847,6 +1911,7 @@
           ':root{--font-kn:' + state.font + ';--accent:' + themeHex + ';--en-title-size:' + state.enTitleSize + 'px;--title-size:' + state.titleSize + 'px;--body-size:' + state.bodySize + 'px;--sign-size:' + state.signSize + 'px;--photo-bottom-space:' + state.photoBottomSpace + 'px;--sheet-pad-v:' + marginV + ';--sheet-pad-h:' + marginH + ';}',
           '@page{size:A4 portrait;margin:0;}',
           '.quick-print-bar,.toolbar-wrap,.preview-modal,.modal-backdrop,.ambient-bg,.toast,#printFrameHost{display:none!important;}',
+          '.to-row,.subject-row{border:none!important;border-bottom:none!important;}.to-body:empty::before{content:""!important;}',
           'body{background:#fff!important;margin:0;padding:0;width:210mm;height:297mm;overflow:hidden;}',
           '</style></head><body data-theme="' + escapeHtml(state.theme) + '">',
           c.outerHTML,
@@ -1999,9 +2064,9 @@
           if (sheetScale < 1 && secClone) {
             resolveNonOverlappingSignPosition(c, secClone);
           }
-
+          const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 2));
           const canvas = await window.html2canvas(wrapper, {
-            scale: 2,
+            scale: dpr,
             width: A4_WIDTH_PX,
             height: A4_HEIGHT_PX,
             windowWidth: A4_WIDTH_PX,
@@ -2014,7 +2079,7 @@
 
           const { jsPDF } = window.jspdf;
           const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-          pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 210, 297);
+          pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 210, 297, undefined, 'FAST');
           return pdf.output('blob');
         } finally {
           document.body.removeChild(host);
@@ -2028,7 +2093,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'GHPS_Karlakoppa_Letterpad_v25.pdf';
+          a.download = 'GHPS_Karlakoppa_Letterpad_v27.pdf';
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
           showToast('PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ.');
@@ -2061,7 +2126,7 @@
         els.waStatus.textContent = 'PDF ಸಿದ್ಧವಾಗುತ್ತಿದೆ...';
         try {
           const blob = await generatePdfBlob();
-          const file = new File([blob], 'GHPS_Karlakoppa_Letterpad_v25.pdf', { type: 'application/pdf' });
+          const file = new File([blob], 'GHPS_Karlakoppa_Letterpad_v27.pdf', { type: 'application/pdf' });
           if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
             await navigator.share({ title: state.schoolName, text: els.waMessage.value, files: [file] });
             els.waStatus.textContent = 'ಹಂಚಲಾಗಿದೆ.';
