@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್ (v15)</title>
+  <title>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ — ಲೆಟರ್‌ಪ್ಯಾಡ್ (v19)</title>
 
-  <!-- Google Fonts for Kannada Typography -->
+  <!-- Google Fonts for Kannada & English Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700;800&family=Baloo+Tamma+2:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800;900&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700;800&family=Baloo+Tamma+2:wght@400;500;600;700;800&family=Inter:wght@600;700;800;900&family=Noto+Sans+Kannada:wght@400;500;600;700;800;900&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet" />
 
   <!-- Client-side PDF generation libraries -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -18,7 +18,9 @@
   <style id="appStyles">
     :root {
       --font-kn: 'Noto Sans Kannada', 'Anek Kannada', sans-serif;
+      --font-en: 'Inter', 'Noto Sans Kannada', sans-serif;
       --title-size: 38px;
+      --en-title-size: 19px;
       --body-size: 15px;
       --sign-size: 56px;
       --sheet-pad-v: 10mm;
@@ -27,7 +29,7 @@
       --print-margin: 10mm;
       --photo-aspect: 16 / 10;
       --photo-gap: 8px;
-      --body-min-h: 104mm;
+      --body-min-h: 118mm;
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
       --ink: #0f172a;
@@ -282,13 +284,14 @@
       transform: scale(var(--preview-scale));
       transform-origin: top left;
       position: relative;
+      overflow: visible;
       border: 1px solid #e2e8f0;
     }
 
     .sheet.fit-one-page { max-height: 297mm; overflow: hidden; }
-    .sheet.photo-one-page { --body-min-h: 34mm; --photo-gap: 5px; }
-    .sheet.photo-density-6 { --photo-aspect: 16 / 8.5; --photo-gap: 5px; --body-min-h: 22mm; }
-    .sheet.photo-density-8 { --photo-aspect: 16 / 7.5; --photo-gap: 4px; --body-min-h: 16mm; }
+    .sheet.photo-one-page { --body-min-h: 42mm; --photo-gap: 5px; }
+    .sheet.photo-density-6 { --photo-aspect: 16 / 8.5; --photo-gap: 5px; --body-min-h: 28mm; }
+    .sheet.photo-density-8 { --photo-aspect: 16 / 7.5; --photo-gap: 4px; --body-min-h: 20mm; }
 
     /* Letterhead Header */
     .letter-header {
@@ -319,19 +322,23 @@
       font-size: var(--title-size);
       font-weight: 900;
       color: var(--accent);
-      line-height: 1.18;
+      line-height: 1.16;
       margin: 2px 0 1px;
       overflow-wrap: break-word;
       max-width: 100%;
     }
 
+    /* English school name */
     .school-name-en {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #1e293b;
-      letter-spacing: 0.2px;
-      margin-bottom: 4px;
+      font-family: var(--font-en);
+      font-size: clamp(14px, var(--en-title-size), 32px);
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+      margin: 1px 0 5px;
       overflow-wrap: break-word;
+      max-width: 100%;
     }
 
     .school-meta {
@@ -497,41 +504,32 @@
     .activity-caption { font-size: 12px; font-weight: 700; color: #1e293b; padding: 2px 4px; min-height: 16px; }
     .activity-caption:empty::before { content: "ಫೋಟೋ ಶೀರ್ಷಿಕೆ ಬರೆಯಿರಿ..."; color: #94a3b8; font-weight: 500; }
 
-    /* Draggable HM Signature & Details Block */
+    /* Freely Movable HM Signature & Details Section (absolute inside .sheet) */
     .sign-section {
-      position: relative;
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 14px;
-      padding-top: 6px;
-      min-height: 118px;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-    .sign-section.hidden { display: none !important; }
-
-    .sign-section.is-positioned {
-      display: block;
-      margin-top: 0;
-      padding-top: 0;
-    }
-
-    .sign-box {
-      width: 250px;
+      position: absolute;
+      left: var(--sign-x, 62%);
+      top: var(--sign-y, 78%);
+      z-index: 15;
+      width: 252px;
       text-align: center;
-      position: relative;
       background: rgba(255, 255, 255, 0.92);
       border-radius: 8px;
       padding: 4px 6px;
       user-select: none;
+      cursor: grab;
+      touch-action: none;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
+    .sign-section:active,
+    .sign-section.is-dragging {
+      cursor: grabbing;
+      outline: 1.5px dashed var(--accent);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+    }
+    .sign-section.hidden { display: none !important; }
 
-    .sign-section.is-positioned .sign-box {
-      position: absolute;
-      left: var(--sign-x, 62%);
-      top: var(--sign-y, 0%);
-      z-index: 5;
-    }
+    .sign-box { width: 100%; text-align: center; }
 
     .sign-drag-handle {
       display: inline-flex;
@@ -562,6 +560,7 @@
       max-width: 195px;
       object-fit: contain;
       mix-blend-mode: multiply;
+      pointer-events: none;
     }
 
     /* NO horizontal line above ಮುಖ್ಯಗುರುಗಳು */
@@ -571,6 +570,7 @@
       font-size: 13.5px;
       font-weight: 800;
       color: var(--ink);
+      cursor: text;
     }
 
     /* Single-bracketed HM name dynamically colored with active theme accent */
@@ -581,6 +581,7 @@
       min-height: 20px;
       padding: 1px 2px;
       margin-top: 1px;
+      cursor: text;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -591,7 +592,12 @@
       font-weight: 700;
     }
 
-    .sign-sub { font-size: 12px; color: #475569; font-weight: 600; }
+    .sign-sub {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+      cursor: text;
+    }
 
     /* Pinned Bottom Address Footer */
     .letter-footer {
@@ -648,6 +654,18 @@
     .exporting-pdf .activity-card.is-empty,
     .exporting-pdf .activity-card.is-collapsed { display: none !important; }
 
+    /* Hidden Print Iframe Host (for sandboxed/iframe print fallback) */
+    #printFrameHost {
+      position: fixed;
+      width: 0;
+      height: 0;
+      border: 0;
+      opacity: 0;
+      pointer-events: none;
+      left: -9999px;
+      top: 0;
+    }
+
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
       .quick-print-bar,
@@ -661,6 +679,7 @@
       .activity-empty,
       .activity-card.is-empty,
       .activity-card.is-collapsed,
+      #printFrameHost,
       button,
       input,
       select { display: none !important; visibility: hidden !important; }
@@ -688,8 +707,16 @@
         transform: none !important;
         display: flex !important;
         flex-direction: column !important;
+        position: relative !important;
         print-color-adjust: exact !important;
         -webkit-print-color-adjust: exact !important;
+      }
+
+      .sign-section {
+        position: absolute !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: none !important;
       }
     }
 
@@ -768,9 +795,12 @@
         <!-- Row 2 -->
         <div class="toolbar-row">
           <span class="row-tag">ಸಾಲು 2</span>
-          <span class="ctrl-label">ಶೀರ್ಷಿಕೆ (22–52px):</span>
+          <span class="ctrl-label">ಕನ್ನಡ ಶೀರ್ಷಿಕೆ (22–52px):</span>
           <button type="button" class="btn" id="titleMinus">A-</button>
           <button type="button" class="btn" id="titlePlus">A+</button>
+          <span class="ctrl-label">English Title (14–32px):</span>
+          <button type="button" class="btn" id="enTitleMinus">EN-</button>
+          <button type="button" class="btn" id="enTitlePlus">EN+</button>
           <span class="ctrl-label">ಒಳಾಂಶ:</span>
           <button type="button" class="btn" id="bodyMinus">-</button>
           <button type="button" class="btn" id="bodyPlus">+</button>
@@ -859,7 +889,7 @@
             <div class="activities-grid" id="activitiesGrid"></div>
           </section>
 
-          <!-- Draggable HM Signature & Details Block -->
+          <!-- Freely Movable HM Signature & Details Section -->
           <section class="sign-section" id="signSection">
             <div class="sign-box" id="signBox">
               <div class="sign-drag-handle" id="signDragHandle" title="ಎಳೆದು ಸ್ಥಳಾಂತರಿಸಿ">⋮⋮ ಸಹಿ ಸ್ಥಳಾಂತರಿಸಿ</div>
@@ -916,12 +946,14 @@
     </div>
   </div>
 
+  <iframe id="printFrameHost" title="ಮುದ್ರಣ ಫ್ರೇಮ್"></iframe>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v15';
+      const STORAGE_KEY = 'ghps_karlakoppa_letterpad_v19';
       const VALID_SLOTS = [2, 4, 6, 8];
+      const DEFAULT_SIGN_POS = { x: 62, y: 78 };
       const THEME_COLORS = {
         classic: '#1d4ed8',
         emerald: '#047857',
@@ -947,6 +979,7 @@
         theme: 'classic',
         font: "'Noto Sans Kannada', 'Anek Kannada', sans-serif",
         titleSize: 38,
+        enTitleSize: 19,
         bodySize: 15,
         signSize: 56,
         margin: 'normal',
@@ -985,7 +1018,7 @@
         signLabel: 'ಮುಖ್ಯಗುರುಗಳು',
         signName: '',
         signSub: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ',
-        signPos: null,
+        signPos: { ...DEFAULT_SIGN_POS },
         letterFooter: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ, ತಾ|| ಬದಾಮಿ, ಜಿ|| ಬಾಗಲಕೋಟೆ, ಪಿನ್-587201 / 587101 • ghpskarlakoppa@gmail.com',
         emblemData: '',
         signData: ''
@@ -998,6 +1031,16 @@
 
       function normalizeSlotCount(v) {
         return VALID_SLOTS.includes(Number(v)) ? Number(v) : 4;
+      }
+
+      function normalizeSignPos(pos) {
+        if (!pos || typeof pos.x !== 'number' || typeof pos.y !== 'number') {
+          return { ...DEFAULT_SIGN_POS };
+        }
+        return {
+          x: Math.max(0, Math.min(88, Number(pos.x) || DEFAULT_SIGN_POS.x)),
+          y: Math.max(2, Math.min(92, Number(pos.y) || DEFAULT_SIGN_POS.y))
+        };
       }
 
       function normalizeActivities(list, count) {
@@ -1021,6 +1064,8 @@
             ...JSON.parse(JSON.stringify(DEFAULTS)),
             ...parsed,
             titleSize: Math.min(52, Math.max(22, Number(parsed.titleSize) || DEFAULTS.titleSize)),
+            enTitleSize: Math.min(32, Math.max(14, Number(parsed.enTitleSize) || DEFAULTS.enTitleSize)),
+            signPos: normalizeSignPos(parsed.signPos),
             photoSlots,
             activities: normalizeActivities(parsed.activities, photoSlots),
             toggles: { ...DEFAULTS.toggles, ...(parsed.toggles || {}) }
@@ -1090,6 +1135,7 @@
         waMessage: document.getElementById('waMessage'),
         waStatus: document.getElementById('waStatus'),
         waDirectLink: document.getElementById('waDirectLink'),
+        printFrameHost: document.getElementById('printFrameHost'),
         toast: document.getElementById('toast')
       };
 
@@ -1097,7 +1143,7 @@
         els.toast.textContent = msg;
         els.toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2600);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2800);
       }
 
       function saveState(notify) {
@@ -1124,21 +1170,12 @@
         sheetEl.classList.toggle('fit-one-page', !!state.fitOnePage);
       }
 
-      function applySignPosition(sectionEl, boxEl) {
-        const pos = state.signPos;
-        if (pos && typeof pos.x === 'number' && typeof pos.y === 'number') {
-          sectionEl.classList.add('is-positioned');
-          sectionEl.style.setProperty('--sign-x', pos.x.toFixed(2) + '%');
-          sectionEl.style.setProperty('--sign-y', pos.y.toFixed(2) + '%');
-          boxEl.style.left = pos.x.toFixed(2) + '%';
-          boxEl.style.top = pos.y.toFixed(2) + '%';
-        } else {
-          sectionEl.classList.remove('is-positioned');
-          sectionEl.style.removeProperty('--sign-x');
-          sectionEl.style.removeProperty('--sign-y');
-          boxEl.style.left = '';
-          boxEl.style.top = '';
-        }
+      function applySignPosition(sectionEl) {
+        const pos = normalizeSignPos(state.signPos);
+        sectionEl.style.setProperty('--sign-x', pos.x.toFixed(2) + '%');
+        sectionEl.style.setProperty('--sign-y', pos.y.toFixed(2) + '%');
+        sectionEl.style.left = pos.x.toFixed(2) + '%';
+        sectionEl.style.top = pos.y.toFixed(2) + '%';
       }
 
       function updatePreviewScale() {
@@ -1226,6 +1263,7 @@
         document.body.setAttribute('data-theme', state.theme);
         document.documentElement.style.setProperty('--font-kn', state.font);
         document.documentElement.style.setProperty('--title-size', state.titleSize + 'px');
+        document.documentElement.style.setProperty('--en-title-size', state.enTitleSize + 'px');
         document.documentElement.style.setProperty('--body-size', state.bodySize + 'px');
         document.documentElement.style.setProperty('--sign-size', state.signSize + 'px');
 
@@ -1293,7 +1331,7 @@
         els.signImg.style.display = state.signData ? 'block' : 'none';
         if (state.signData) els.signImg.src = state.signData;
 
-        applySignPosition(els.signSection, els.signBox);
+        applySignPosition(els.signSection);
         renderActivitiesGrid();
         applyPhotoPageMode(els.letterSheet);
         requestAnimationFrame(() => {
@@ -1302,66 +1340,73 @@
         });
       }
 
-      // Scale-aware Pointer Dragging for HM Signature Block
+      // Scale-aware Pointer Dragging for HM Signature Section (#signSection)
       (function initSignDrag() {
         let dragging = false;
+        let activePointerId = null;
         let startClientX = 0, startClientY = 0;
         let origLeftPx = 0, origTopPx = 0;
 
-        els.signDragHandle.addEventListener('pointerdown', (e) => {
+        els.signSection.addEventListener('pointerdown', (e) => {
           if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+          const target = e.target;
+          const isHandle = target === els.signDragHandle || els.signDragHandle.contains(target);
+          const isEditable = target && target.closest && target.closest('[contenteditable="true"]');
+          if (!isHandle && isEditable) return;
+
           e.preventDefault();
           const sheetRect = els.letterSheet.getBoundingClientRect();
-          const boxRect = els.signBox.getBoundingClientRect();
+          const secRect = els.signSection.getBoundingClientRect();
           const scale = sheetRect.width / (els.letterSheet.offsetWidth || 1) || 1;
 
-          if (!els.signSection.classList.contains('is-positioned')) {
-            els.signSection.classList.add('is-positioned');
-          }
-
-          origLeftPx = (boxRect.left - sheetRect.left) / scale;
-          origTopPx = (boxRect.top - sheetRect.top) / scale;
+          origLeftPx = (secRect.left - sheetRect.left) / scale;
+          origTopPx = (secRect.top - sheetRect.top) / scale;
           startClientX = e.clientX;
           startClientY = e.clientY;
+          activePointerId = e.pointerId;
           dragging = true;
-          els.signDragHandle.setPointerCapture(e.pointerId);
+
+          els.signSection.classList.add('is-dragging');
+          try { els.signSection.setPointerCapture(e.pointerId); } catch (_) {}
         });
 
-        els.signDragHandle.addEventListener('pointermove', (e) => {
-          if (!dragging) return;
+        els.signSection.addEventListener('pointermove', (e) => {
+          if (!dragging || e.pointerId !== activePointerId) return;
           const sheetRect = els.letterSheet.getBoundingClientRect();
           const scale = sheetRect.width / (els.letterSheet.offsetWidth || 1) || 1;
           const sheetW = els.letterSheet.offsetWidth || 794;
           const sheetH = els.letterSheet.scrollHeight || 1122;
-          const boxW = els.signBox.offsetWidth || 250;
-          const boxH = els.signBox.offsetHeight || 110;
+          const secW = els.signSection.offsetWidth || 252;
+          const secH = els.signSection.offsetHeight || 110;
 
           const dx = (e.clientX - startClientX) / scale;
           const dy = (e.clientY - startClientY) / scale;
 
-          const nextLeft = Math.max(0, Math.min(sheetW - boxW, origLeftPx + dx));
-          const nextTop = Math.max(0, Math.min(sheetH - boxH - 28, origTopPx + dy));
+          const nextLeft = Math.max(0, Math.min(sheetW - secW, origLeftPx + dx));
+          const nextTop = Math.max(8, Math.min(sheetH - secH - 12, origTopPx + dy));
 
           const xPct = (nextLeft / sheetW) * 100;
           const yPct = (nextTop / sheetH) * 100;
 
-          state.signPos = { x: Number(xPct.toFixed(2)), y: Number(yPct.toFixed(2)) };
-          applySignPosition(els.signSection, els.signBox);
+          state.signPos = normalizeSignPos({ x: Number(xPct.toFixed(2)), y: Number(yPct.toFixed(2)) });
+          applySignPosition(els.signSection);
         });
 
         function stopDrag(e) {
           if (!dragging) return;
           dragging = false;
-          try { els.signDragHandle.releasePointerCapture(e.pointerId); } catch (_) {}
+          els.signSection.classList.remove('is-dragging');
+          try { els.signSection.releasePointerCapture(activePointerId); } catch (_) {}
+          activePointerId = null;
           saveState(false);
         }
 
-        els.signDragHandle.addEventListener('pointerup', stopDrag);
-        els.signDragHandle.addEventListener('pointercancel', stopDrag);
+        els.signSection.addEventListener('pointerup', stopDrag);
+        els.signSection.addEventListener('pointercancel', stopDrag);
       })();
 
       document.getElementById('btnResetSignPos').addEventListener('click', () => {
-        state.signPos = null;
+        state.signPos = { ...DEFAULT_SIGN_POS };
         saveState(false);
         renderAll();
         showToast('ಸಹಿ ಸ್ಥಾನ ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
@@ -1443,6 +1488,8 @@
       });
       document.getElementById('titleMinus').onclick = () => { state.titleSize = Math.max(22, state.titleSize - 2); saveState(false); renderAll(); };
       document.getElementById('titlePlus').onclick = () => { state.titleSize = Math.min(52, state.titleSize + 2); saveState(false); renderAll(); };
+      document.getElementById('enTitleMinus').onclick = () => { state.enTitleSize = Math.max(14, state.enTitleSize - 1); saveState(false); renderAll(); };
+      document.getElementById('enTitlePlus').onclick = () => { state.enTitleSize = Math.min(32, state.enTitleSize + 2); saveState(false); renderAll(); };
       document.getElementById('bodyMinus').onclick = () => { state.bodySize = Math.max(12, state.bodySize - 1); saveState(false); renderAll(); };
       document.getElementById('bodyPlus').onclick = () => { state.bodySize = Math.min(22, state.bodySize + 1); saveState(false); renderAll(); };
       els.marginSelect.onchange = () => { state.margin = els.marginSelect.value; saveState(false); renderAll(); };
@@ -1504,9 +1551,142 @@
           signNameClone.style.fontWeight = '800';
         }
         const secClone = c.querySelector('.sign-section');
-        const boxClone = c.querySelector('.sign-box');
-        if (secClone && boxClone) applySignPosition(secClone, boxClone);
+        if (secClone) applySignPosition(secClone);
         return c;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function buildStandalonePrintHtml() {
+        const c = buildCleanSheetClone();
+        c.style.width = '190mm';
+        c.style.minHeight = '0';
+        applyPhotoPageMode(c);
+        const css = document.getElementById('appStyles').textContent;
+        const themeHex = THEME_COLORS[state.theme] || THEME_COLORS.classic;
+        const marginV = state.margin === 'tight' ? '7mm' : state.margin === 'wide' ? '16mm' : '10mm';
+        const marginH = state.margin === 'tight' ? '8mm' : state.margin === 'wide' ? '16mm' : '10mm';
+
+        const autoScaleSnippet = shouldFitOnePage()
+          ? [
+              'var s=document.querySelector(".sheet");',
+              'if(s){var maxH=277*3.7795;var h=s.scrollHeight;if(h>maxH){var k=(maxH/h).toFixed(4);s.style.transform="scale("+k+")";s.style.transformOrigin="top left";}}'
+            ].join('')
+          : '';
+
+        return [
+          '<!DOCTYPE html><html lang="kn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">',
+          '<title>' + escapeHtml(state.schoolName) + '</title>',
+          '<link rel="preconnect" href="https://fonts.googleapis.com" />',
+          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
+          '<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700;800&family=Baloo+Tamma+2:wght@400;500;600;700;800&family=Inter:wght@600;700;800;900&family=Noto+Sans+Kannada:wght@400;500;600;700;800;900&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet" />',
+          '<style>',
+          css,
+          ':root{--font-kn:' + state.font + ';--accent:' + themeHex + ';--en-title-size:' + state.enTitleSize + 'px;--title-size:' + state.titleSize + 'px;--body-size:' + state.bodySize + 'px;--sign-size:' + state.signSize + 'px;--sheet-pad-v:' + marginV + ';--sheet-pad-h:' + marginH + ';}',
+          '@page{size:A4 portrait;margin:10mm;}',
+          '.quick-print-bar,.toolbar-wrap,.preview-modal,.modal-backdrop,.ambient-bg,.toast,#printFrameHost{display:none!important;}',
+          'body{background:#fff!important;margin:0;padding:0;}',
+          '</style></head><body data-theme="' + escapeHtml(state.theme) + '">',
+          c.outerHTML,
+          '<script>window.addEventListener("load",function(){' + autoScaleSnippet + 'setTimeout(function(){try{window.focus();window.print();}catch(e){}},320);});<\/script>',
+          '</body></html>'
+        ].join('');
+      }
+
+      function printViaHiddenIframe(html) {
+        return new Promise((resolve) => {
+          const frame = els.printFrameHost;
+          if (!frame) return resolve(false);
+          try {
+            const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+            if (!doc) return resolve(false);
+            doc.open();
+            doc.write(html);
+            doc.close();
+            setTimeout(() => {
+              try {
+                const win = frame.contentWindow;
+                if (win) {
+                  win.focus();
+                  win.print();
+                  resolve(true);
+                  return;
+                }
+              } catch (_) {}
+              resolve(false);
+            }, 380);
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      }
+
+      function openStandalonePrintTab() {
+        const html = buildStandalonePrintHtml();
+        let win = null;
+        try {
+          win = window.open('', '_blank');
+        } catch (_) {
+          win = null;
+        }
+        if (win && win.document) {
+          win.document.open();
+          win.document.write(html);
+          win.document.close();
+          showToast('ಹೊಸ ಮುದ್ರಣ ಟ್ಯಾಬ್ ತೆರೆಯಲಾಗಿದೆ.');
+          return true;
+        }
+        try {
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const opened = window.open(url, '_blank');
+          setTimeout(() => URL.revokeObjectURL(url), 12000);
+          if (opened) {
+            showToast('ಹೊಸ ಮುದ್ರಣ ಟ್ಯಾಬ್ ತೆರೆಯಲಾಗಿದೆ.');
+            return true;
+          }
+        } catch (_) {}
+        return false;
+      }
+
+      async function triggerReliablePrint() {
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        const inIframe = window.self !== window.top;
+
+        if (!inIframe) {
+          const prevTransform = els.letterSheet.style.transform;
+          if (shouldFitOnePage()) {
+            const pxPerMm = 3.7795;
+            const maxPx = 277 * pxPerMm;
+            const curPx = els.letterSheet.scrollHeight;
+            if (curPx > maxPx) {
+              els.letterSheet.style.transform = 'scale(' + (maxPx / curPx).toFixed(4) + ')';
+            }
+          }
+          try {
+            window.print();
+            els.letterSheet.style.transform = prevTransform;
+            return;
+          } catch (_) {
+            els.letterSheet.style.transform = prevTransform;
+          }
+        }
+
+        const html = buildStandalonePrintHtml();
+        const framed = await printViaHiddenIframe(html);
+        if (framed) {
+          showToast('ಮುದ್ರಣ ಸಂವಾದ ತೆರೆಯಲಾಗಿದೆ.');
+          return;
+        }
+
+        if (!openStandalonePrintTab()) {
+          showToast('ಪಾಪ್-ಅಪ್ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ — PDF ಡೌನ್‌ಲೋಡ್ ಬಳಸಿ.');
+          downloadPdf();
+        }
       }
 
       document.getElementById('btnOpenPreview').onclick = () => {
@@ -1518,32 +1698,13 @@
         requestAnimationFrame(updateModalPreviewScale);
       };
       document.getElementById('btnClosePreview').onclick = () => els.previewModal.classList.remove('open');
-      document.getElementById('btnPreviewPrint').onclick = () => { els.previewModal.classList.remove('open'); window.print(); };
-      document.getElementById('btnPrintNow').onclick = () => window.print();
-
-      function buildStandalonePrintHtml() {
-        const c = buildCleanSheetClone();
-        c.style.width = '190mm';
-        c.style.minHeight = '0';
-        applyPhotoPageMode(c);
-        const css = document.getElementById('appStyles').textContent;
-        const themeHex = THEME_COLORS[state.theme] || THEME_COLORS.classic;
-        return [
-          '<!DOCTYPE html><html lang="kn"><head><meta charset="UTF-8"><style>',
-          css,
-          ':root{--accent:' + themeHex + ';} body{background:#fff!important;margin:0;}',
-          '</style></head><body data-theme="' + state.theme + '">',
-          c.outerHTML,
-          '<script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>'
-        ].join('');
-      }
-
-      function openStandalone() {
-        const w = window.open('', '_blank');
-        if (w) { w.document.write(buildStandalonePrintHtml()); w.document.close(); }
-      }
-      document.getElementById('btnStandalonePrint').onclick = openStandalone;
-      document.getElementById('btnStandalonePrintRow').onclick = openStandalone;
+      document.getElementById('btnPreviewPrint').onclick = () => {
+        els.previewModal.classList.remove('open');
+        triggerReliablePrint();
+      };
+      document.getElementById('btnPrintNow').onclick = triggerReliablePrint;
+      document.getElementById('btnStandalonePrint').onclick = openStandalonePrintTab;
+      document.getElementById('btnStandalonePrintRow').onclick = openStandalonePrintTab;
 
       async function generatePdfBlob() {
         const host = document.createElement('div');
@@ -1580,13 +1741,19 @@
 
       async function downloadPdf() {
         showToast('PDF ಸಿದ್ಧವಾಗುತ್ತಿದೆ...');
-        const blob = await generatePdfBlob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'GHPS_Karlakoppa_Letterpad_v15.pdf';
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        try {
+          const blob = await generatePdfBlob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'GHPS_Karlakoppa_Letterpad_v19.pdf';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showToast('PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ.');
+        } catch (_) {
+          showToast('PDF ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಹೊಸ ಟ್ಯಾಬ್ ಮುದ್ರಣ ಬಳಸಿ.');
+          openStandalonePrintTab();
+        }
       }
       document.getElementById('btnQuickPdf').onclick = downloadPdf;
       document.getElementById('btnPreviewPdf').onclick = downloadPdf;
@@ -1610,18 +1777,28 @@
 
       document.getElementById('btnShareWaPdf').onclick = async () => {
         els.waStatus.textContent = 'PDF ಸಿದ್ಧವಾಗುತ್ತಿದೆ...';
-        const blob = await generatePdfBlob();
-        const file = new File([blob], 'GHPS_Karlakoppa_Letterpad_v15.pdf', { type: 'application/pdf' });
-        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-          await navigator.share({ title: state.schoolName, text: els.waMessage.value, files: [file] });
-          els.waStatus.textContent = 'ಹಂಚಲಾಗಿದೆ.';
-        } else {
-          downloadPdf();
-          updateWaLink();
-          window.open(els.waDirectLink.href, '_blank', 'noopener');
-          els.waStatus.textContent = 'PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ — ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಲಗತ್ತಿಸಿ.';
+        try {
+          const blob = await generatePdfBlob();
+          const file = new File([blob], 'GHPS_Karlakoppa_Letterpad_v19.pdf', { type: 'application/pdf' });
+          if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+            await navigator.share({ title: state.schoolName, text: els.waMessage.value, files: [file] });
+            els.waStatus.textContent = 'ಹಂಚಲಾಗಿದೆ.';
+          } else {
+            downloadPdf();
+            updateWaLink();
+            window.open(els.waDirectLink.href, '_blank', 'noopener');
+            els.waStatus.textContent = 'PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ — ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಲಗತ್ತಿಸಿ.';
+          }
+        } catch (_) {
+          els.waStatus.textContent = 'ಹಂಚಿಕೆ ರದ್ದಾಗಿದೆ.';
         }
       };
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && els.previewModal.classList.contains('open')) {
+          els.previewModal.classList.remove('open');
+        }
+      });
 
       window.addEventListener('resize', () => {
         updatePreviewScale();
