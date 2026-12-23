@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="kn">
 <head>
@@ -43,6 +42,7 @@
       --bg-c: #f8fafc;
     }
 
+    /* 4 Themes */
     body[data-theme="classic"] {
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
@@ -91,6 +91,7 @@
       -webkit-text-size-adjust: 100%;
     }
 
+    /* Ambient Background (Hidden in Print & PDF Export) */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -116,6 +117,7 @@
       padding: 10px 10px 44px;
     }
 
+    /* Sticky Quick Print Header Bar */
     .quick-print-bar {
       position: sticky;
       top: 6px;
@@ -154,7 +156,16 @@
     .brand-title { font-weight: 800; font-size: 15px; color: var(--ink); line-height: 1.25; }
     .brand-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); display: block; }
     .quick-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .status-strip {
+      width: 100%;
+      text-align: right;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 2px;
+    }
 
+    /* Collapsible 3-Row Toolbar */
     .toolbar-wrap {
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
@@ -163,7 +174,7 @@
       padding: 10px;
       margin-bottom: 14px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      max-height: 2000px;
+      max-height: 2200px;
       opacity: 1;
       overflow: hidden;
       transition: max-height 0.26s ease, opacity 0.2s ease, padding 0.22s ease, margin 0.22s ease;
@@ -250,11 +261,14 @@
     .btn:hover, select.ctrl:hover, .ctrl-check:hover { background: #f1f5f9; border-color: #94a3b8; }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn-primary:hover { filter: brightness(0.94); background: var(--accent); }
     .btn-wa { background: #15803d; color: #ffffff; border-color: #166534; }
+    .btn-wa:hover { background: #166534; }
     .btn-danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
     .btn-toggle.off { background: #f1f5f9; color: #64748b; border-style: dashed; text-decoration: line-through; }
     .btn-toggle.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
+    /* Toast */
     .toast {
       position: fixed;
       bottom: max(16px, env(safe-area-inset-bottom));
@@ -276,6 +290,7 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* Live A4 Preview Stage */
     .sheet-stage {
       width: 100%;
       display: flex;
@@ -294,6 +309,7 @@
       background: #ffffff;
     }
 
+    /* Exact A4 Portrait Sheet (210mm x 297mm) */
     .sheet {
       width: 210mm;
       min-height: 297mm;
@@ -319,6 +335,7 @@
     .sheet.photo-density-6 { --photo-aspect: 16 / 7.2; --photo-gap: 5px; --body-min-h: 12mm; --photo-max-h: 118px; }
     .sheet.photo-density-8 { --photo-aspect: 16 / 6.2; --photo-gap: 4px; --body-min-h: 10mm; --photo-max-h: 96px; }
 
+    /* Letterhead Header */
     .letter-header {
       text-align: center;
       padding-bottom: 8px;
@@ -374,7 +391,7 @@
       color: #1e293b;
       font-weight: 600;
     }
-    .school-meta.hidden { display: none; }
+    .school-meta.hidden { display: none !important; }
     .school-address { font-size: 13.8px; font-weight: 700; }
     .school-ids {
       display: flex;
@@ -404,7 +421,7 @@
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .ref-date-row.hidden { display: none; }
+    .ref-date-row.hidden { display: none !important; }
     .date-col { text-align: right; white-space: nowrap; }
     .meta-val { display: inline-block; font-weight: 600; }
 
@@ -439,7 +456,7 @@
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .subject-row.hidden { display: none; }
+    .subject-row.hidden { display: none !important; }
 
     .letter-flow {
       display: flex;
@@ -459,9 +476,10 @@
       word-break: break-word;
       padding: 4px 2px;
     }
-    .body-area.hidden { display: none; }
+    .body-area.hidden { display: none !important; }
     .body-area:empty::before { content: "ಇಲ್ಲಿ ಪತ್ರದ ವಿವರವನ್ನು ಬರೆಯಿರಿ..."; color: #94a3b8; }
 
+    /* Photo Gallery (z-index: 1 so movable signature z-index: 30 stays above) */
     .photo-gallery-wrap {
       position: relative;
       z-index: 1;
@@ -547,6 +565,7 @@
     .photo-caption { font-size: 11.5px; font-weight: 700; color: #1e293b; padding: 1px 4px; min-height: 15px; overflow-wrap: break-word; }
     .photo-caption:empty::before { content: "ಫೋಟೋ ಶೀರ್ಷಿಕೆ ಬರೆಯಿರಿ..."; color: #94a3b8; font-weight: 500; }
 
+    /* Freely Movable HM Signature Block (z-index: 30 always above photos & footer) */
     .sign-section {
       position: absolute;
       left: var(--sign-x, 62%);
@@ -602,6 +621,7 @@
     .sign-name:empty::before { content: "(ಮುಖ್ಯಗುರುಗಳ ಹೆಸರು)"; color: var(--accent); opacity: 0.55; font-weight: 700; }
     .sign-sub { font-size: 12px; color: #475569; font-weight: 600; cursor: text; }
 
+    /* Footer (z-index: 2) */
     .letter-footer {
       position: relative;
       z-index: 2;
@@ -618,6 +638,7 @@
     }
     .letter-footer.hidden { display: none !important; }
 
+    /* Print Preview Modal */
     .preview-modal, .modal-backdrop { position: fixed; inset: 0; display: none; z-index: 99999; }
     .preview-modal { background: #0f172a; flex-direction: column; overflow-y: auto; }
     .preview-modal.open { display: flex; }
@@ -810,14 +831,16 @@
         </div>
       </div>
       <div class="quick-actions">
-        <button type="button" class="btn btn-primary" id="btnDirectPrint" title="ಪೂರ್ವವೀಕ್ಷಣೆ ಇಲ್ಲದೆ ನೇರ A4 ಮುದ್ರಣ">⚡ ನೇರ ಮುದ್ರಣ</button>
         <button type="button" class="btn btn-primary" id="btnPrintNow">🖨️ ಮುದ್ರಣ</button>
+        <button type="button" class="btn btn-primary" id="btnDirectPrint" title="ಪೂರ್ವವೀಕ್ಷಣೆ ಇಲ್ಲದೆ ನೇರ A4 ಮುದ್ರಣ">⚡ ನೇರ ಮುದ್ರಣ</button>
+        <button type="button" class="btn" id="btnSaveQuick" title="ಈಗಿನ ಪತ್ರವನ್ನು ಉಳಿಸಿ">💾 ಉಳಿಸಿ</button>
         <button type="button" class="btn" id="btnOpenPreview">👁️ ವೀಕ್ಷಣೆ</button>
         <button type="button" class="btn" id="btnStandalonePrint">🗗 ಹೊಸ ಟ್ಯಾಬ್</button>
         <button type="button" class="btn" id="btnQuickPdf">📄 PDF ಡೌನ್‌ಲೋಡ್</button>
         <button type="button" class="btn btn-wa" id="btnOpenWa">💬 ವಾಟ್ಸಾಪ್ PDF</button>
         <button type="button" class="btn" id="btnToggleToolbar" aria-expanded="false">⚙️ ಟೂಲ್‌ಬಾರ್ ▼</button>
       </div>
+      <div id="lastSavedStatus" class="status-strip">ಕೊನೆಯದಾಗಿ ಉಳಿಸಿದ್ದು: —</div>
     </header>
 
     <!-- Collapsible 3-Row Toolbar -->
@@ -909,6 +932,10 @@
             <option value="6">6</option>
             <option value="8">8</option>
           </select>
+          <select class="ctrl" id="photoColsSelect" title="ಫೋಟೋ ಕಾಲಮ್ ವಿನ್ಯಾಸ">
+            <option value="2" selected>2 ಕಾಲಮ್</option>
+            <option value="1">1 ಕಾಲಮ್</option>
+          </select>
           <button type="button" class="btn" id="btnAddPhoto">📷 ಫೋಟೋ ಸೇರಿಸಿ</button>
           <button type="button" class="btn btn-toggle off" id="btnToggleEmptySlots">ಖಾಲಿ ಸ್ಲಾಟ್‌ಗಳು</button>
           <button type="button" class="btn btn-toggle off" id="btnTogglePhotoFit">ಪೂರ್ಣ ಫೋಟೋ (Fit)</button>
@@ -921,11 +948,15 @@
             <option value="128">128px</option>
             <option value="160">160px</option>
           </select>
-          <button type="button" class="btn" id="btnPhotoSpaceMinus" title="ಫೋಟೋ ಕೆಳಗಿನ ಜಾಗ ಕಡಿಮೆ ಮಾಡಿ">ಜಾಗ-</button>
-          <button type="button" class="btn" id="btnPhotoSpacePlus" title="ಫೋಟೋ ಕೆಳಗಿನ ಜಾಗ ಹೆಚ್ಚಿಸಿ">ಜಾಗ+</button>
+          <button type="button" class="btn" id="photoSpaceMinus" title="ಫೋಟೋ ಕೆಳಗಿನ ಜಾಗ ಕಡಿಮೆ ಮಾಡಿ">ಜಾಗ-</button>
+          <button type="button" class="btn" id="photoSpacePlus" title="ಫೋಟೋ ಕೆಳಗಿನ ಜಾಗ ಹೆಚ್ಚಿಸಿ">ಜಾಗ+</button>
           <button type="button" class="btn btn-toggle on" id="btnAutoFitPhotoSpace" title="ಫೋಟೋಗಳನ್ನು 1 ಪುಟಕ್ಕೆ ಹೊಂದಿಸಿ ಕೆಳಗೆ ಜಾಗ ಕಾಯ್ದಿರಿಸಿ">ಆಟೋ-ಫಿಟ್ + ಜಾಗ</button>
           <button type="button" class="btn" id="btnAutofitPhotoNow" title="ಈಗಲೇ ಫೋಟೋ ಹೊಂದಿಸಿ ಜಾಗ ರಚಿಸಿ">📐 ಈಗ ಹೊಂದಿಸಿ</button>
           <input type="file" id="photoInput" accept="image/*" multiple hidden />
+          <button type="button" class="btn btn-primary" id="btnSaveToolbar" title="ಎಲ್ಲಾ ಮಾಹಿತಿಯನ್ನು ಉಳಿಸಿ">💾 ಉಳಿಸಿ</button>
+          <button type="button" class="btn" id="btnExportBackup" title="JSON ಬ್ಯಾಕಪ್ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್">📥 ಬ್ಯಾಕಪ್</button>
+          <button type="button" class="btn" id="btnImportBackup" title="JSON ಬ್ಯಾಕಪ್ ಫೈಲ್ ತೆರೆಯಿರಿ">📤 ತೆರೆಯಿರಿ</button>
+          <input type="file" id="backupFileInput" accept=".json,application/json" hidden />
           <button type="button" class="btn btn-danger" id="btnResetAll">ಮರುಹೊಂದಿಸಿ</button>
         </div>
       </div>
@@ -942,10 +973,10 @@
               <div class="school-name-en" id="schoolNameEn" contenteditable="true" spellcheck="false">GHPS KARLAKOPPA</div>
             </div>
             <div class="school-meta" id="schoolMeta">
-              <div class="school-address" id="schoolAddress" contenteditable="true" spellcheck="false">ತಾ: ಖಾನಾಪುರ, ಜಿ: ಬೆಳಗಾವಿ - 591302</div>
+              <div class="school-address" id="schoolAddress" contenteditable="true" spellcheck="false">ತಾ: ಬಾದಾಮಿ, ಜಿ: ಬಾಗಲಕೋಟೆ</div>
               <div class="school-ids">
-                <span id="schoolDise" contenteditable="true" spellcheck="false">ಡೈಸ್ ಕೋಡ್: 29010504201</span>
-                <span id="schoolContact" contenteditable="true" spellcheck="false">ದೂರವಾಣಿ: 08336-27xxxx</span>
+                <span id="schoolDise" contenteditable="true" spellcheck="false">ಡೈಸ್ ಕೋಡ್: 2902020xxxx</span>
+                <span id="schoolContact" contenteditable="true" spellcheck="false">ದೂರವಾಣಿ: 08357-2xxxxx</span>
                 <span id="schoolEmail" contenteditable="true" spellcheck="false">ಇ-ಮೇಲ್: ghpskarlakoppa@gmail.com</span>
               </div>
             </div>
@@ -953,14 +984,14 @@
 
           <div class="ref-date-row" id="refDateRow">
             <div>ಪತ್ರ ಸಂಖ್ಯೆ: <span class="meta-val" id="refNoVal" contenteditable="true" spellcheck="false">ಸಹಿಪ್ರಾಶಾ/ಕ/2026-27/01</span></div>
-            <div class="date-col">ದಿನಾಂಕ: <span class="meta-val" id="dateVal" contenteditable="true" spellcheck="false">21/12/2026</span></div>
+            <div class="date-col">ದಿನಾಂಕ: <span class="meta-val" id="dateVal" contenteditable="true" spellcheck="false">22/12/2026</span></div>
           </div>
 
           <div class="to-row" id="toRow">
             <span class="to-row-label">ಇವರಿಗೆ,</span>
             <div class="to-body" id="toBody" contenteditable="true" spellcheck="false">ಮಾನ್ಯ ಕ್ಷೇತ್ರ ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು,
 ಸಾರ್ವಜನಿಕ ಶಿಕ್ಷಣ ಇಲಾಖೆ,
-ಖಾನಾಪುರ ತಾಲೂಕು, ಜಿ: ಬೆಳಗಾವಿ.</div>
+ಬಾದಾಮಿ ತಾಲೂಕು, ಜಿ: ಬಾಗಲಕೋಟೆ.</div>
           </div>
 
           <div class="subject-row" id="subjectRow">
@@ -996,7 +1027,7 @@
           </div>
 
           <footer class="letter-footer" id="letterFooter" contenteditable="true" spellcheck="false">
-            ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ • ತಾ: ಖಾನಾಪುರ, ಜಿ: ಬೆಳಗಾವಿ - 591302
+            ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ • ತಾ: ಬಾದಾಮಿ, ಜಿ: ಬಾಗಲಕೋಟೆ
           </footer>
         </article>
       </div>
@@ -1046,8 +1077,27 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'ghps_letterpad_v27_state_v1';
+      const STORAGE_KEY = 'ghps_letterpad_v27_karlakoppa_v2';
       const MAX_PHOTOS = 8;
+
+      const FIELD_IDS = [
+        'schoolNameKn',
+        'schoolNameEn',
+        'schoolAddress',
+        'schoolDise',
+        'schoolContact',
+        'schoolEmail',
+        'refNoVal',
+        'dateVal',
+        'toBody',
+        'subjectVal',
+        'letterBody',
+        'photoGalleryTitle',
+        'signDesignation',
+        'signName',
+        'signSchoolSub',
+        'letterFooter'
+      ];
 
       const DEFAULT_STATE = {
         toolbarCollapsed: true,
@@ -1067,8 +1117,10 @@
         showEmptySlots: false,
         photoFitContain: false,
         photoSlotCount: 4,
+        photoCols: 2,
         signX: '62%',
         signY: '78%',
+        lastSaved: '',
         toggles: {
           english: true,
           meta: true,
@@ -1086,30 +1138,75 @@
         fields: {
           schoolNameKn: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ',
           schoolNameEn: 'GHPS KARLAKOPPA',
-          schoolAddress: 'ತಾ: ಖಾನಾಪುರ, ಜಿ: ಬೆಳಗಾವಿ - 591302',
-          schoolDise: 'ಡೈಸ್ ಕೋಡ್: 29010504201',
-          schoolContact: 'ದೂರವಾಣಿ: 08336-27xxxx',
+          schoolAddress: 'ತಾ: ಬಾದಾಮಿ, ಜಿ: ಬಾಗಲಕೋಟೆ',
+          schoolDise: 'ಡೈಸ್ ಕೋಡ್: 2902020xxxx',
+          schoolContact: 'ದೂರವಾಣಿ: 08357-2xxxxx',
           schoolEmail: 'ಇ-ಮೇಲ್: ghpskarlakoppa@gmail.com',
           refNoVal: 'ಸಹಿಪ್ರಾಶಾ/ಕ/2026-27/01',
-          dateVal: '21/12/2026',
-          toBody: 'ಮಾನ್ಯ ಕ್ಷೇತ್ರ ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು,\nಸಾರ್ವಜನಿಕ ಶಿಕ್ಷಣ ಇಲಾಖೆ,\nಖಾನಾಪುರ ತಾಲೂಕು, ಜಿ: ಬೆಳಗಾವಿ.',
+          dateVal: '22/12/2026',
+          toBody: 'ಮಾನ್ಯ ಕ್ಷೇತ್ರ ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು,\nಸಾರ್ವಜನಿಕ ಶಿಕ್ಷಣ ಇಲಾಖೆ,\nಬಾದಾಮಿ ತಾಲೂಕು, ಜಿ: ಬಾಗಲಕೋಟೆ.',
           subjectVal: 'ಶಾಲಾ ಚಟುವಟಿಕೆಗಳ ಮಾಹಿತಿ ಹಾಗೂ ವರದಿ ಸಲ್ಲಿಕೆ ಕುರಿತು.',
           letterBody: 'ಮಾನ್ಯರೇ,\n\nಮೇಲ್ಕಂಡ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ನಮ್ಮ ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪದಲ್ಲಿ ಜರುಗಿದ ಶೈಕ್ಷಣಿಕ ಹಾಗೂ ಸಹಪಠ್ಯ ಚಟುವಟಿಕೆಗಳ ಸಂಕ್ಷಿಪ್ತ ವರದಿಯನ್ನು ಮತ್ತು ಭಾವಚಿತ್ರಗಳನ್ನು ಈ ಪತ್ರದೊಂದಿಗೆ ಲಗತ್ತಿಸಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.\n\nತಮ್ಮ ಅವಗಾಹನೆಗಾಗಿ ಹಾಗೂ ಮುಂದಿನ ಕ್ರಮಕ್ಕಾಗಿ ಕೋರಲಾಗಿದೆ.\n\nಧನ್ಯವಾದಗಳು.',
           photoGalleryTitle: 'ಚಟುವಟಿಕೆ ಭಾವಚಿತ್ರಗಳು',
           signDesignation: 'ಮುಖ್ಯಗುರುಗಳು',
           signName: '(ಶ್ರೀ/ಶ್ರೀಮತಿ ಮುಖ್ಯಗುರುಗಳು)',
           signSchoolSub: 'ಸ.ಹಿ.ಪ್ರಾ. ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ',
-          letterFooter: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ • ತಾ: ಖಾನಾಪುರ, ಜಿ: ಬೆಳಗಾವಿ - 591302'
+          letterFooter: 'ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕರ್ಲಕೊಪ್ಪ • ತಾ: ಬಾದಾಮಿ, ಜಿ: ಬಾಗಲಕೋಟೆ'
         }
       };
+
+      function cloneDefault() {
+        if (typeof structuredClone === 'function') {
+          return structuredClone(DEFAULT_STATE);
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function normalizeState(parsed) {
+        const base = cloneDefault();
+        if (!parsed || typeof parsed !== 'object') return base;
+        return {
+          ...base,
+          ...parsed,
+          toggles: { ...base.toggles, ...(parsed.toggles || {}) },
+          fields: { ...base.fields, ...(parsed.fields || {}) },
+          photos: Array.from({ length: MAX_PHOTOS }, (_, i) => ({
+            src: (parsed.photos && parsed.photos[i] && typeof parsed.photos[i].src === 'string') ? parsed.photos[i].src : '',
+            caption: (parsed.photos && parsed.photos[i] && typeof parsed.photos[i].caption === 'string') ? parsed.photos[i].caption : ''
+          }))
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefault();
+          return normalizeState(JSON.parse(raw));
+        } catch (_) {
+          return cloneDefault();
+        }
+      }
 
       let state = loadState();
       let activePhotoSlotIndex = 0;
       let toastTimer = null;
+      let autoSaveTimer = null;
 
       const els = {
         body: document.body,
         toast: document.getElementById('toast'),
+        sheet: document.getElementById('letterSheet'),
+        sheetStage: document.getElementById('sheetStage'),
+        sheetScaleBox: document.getElementById('sheetScaleBox'),
+        photoGalleryWrap: document.getElementById('photoGalleryWrap'),
+        photoGrid: document.getElementById('photoGrid'),
+        signSection: document.getElementById('signSection'),
+        signDragHandle: document.getElementById('signDragHandle'),
+        signImgWrap: document.getElementById('signImgWrap'),
+        signImg: document.getElementById('signImg'),
+        headerEmblem: document.getElementById('headerEmblem'),
+        badgeImg: document.getElementById('badgeImg'),
+        badgeFallback: document.getElementById('badgeFallback'),
         toolbarWrap: document.getElementById('toolbarWrap'),
         btnToggleToolbar: document.getElementById('btnToggleToolbar'),
         presetSelect: document.getElementById('presetSelect'),
@@ -1117,31 +1214,25 @@
         themeSelect: document.getElementById('themeSelect'),
         marginSelect: document.getElementById('marginSelect'),
         photoSlotCount: document.getElementById('photoSlotCount'),
+        photoColsSelect: document.getElementById('photoColsSelect'),
         englishNameCheck: document.getElementById('englishNameCheck'),
-        toggleEnglishBtn: document.getElementById('toggleEnglishBtn'),
         directPrintModeCheck: document.getElementById('directPrintModeCheck'),
         btnFitOnePage: document.getElementById('btnFitOnePage'),
         btnAutoFitPhotoOnePage: document.getElementById('btnAutoFitPhotoOnePage'),
         btnToggleEmptySlots: document.getElementById('btnToggleEmptySlots'),
         btnTogglePhotoFit: document.getElementById('btnTogglePhotoFit'),
         photoSpaceSelect: document.getElementById('photoSpaceSelect'),
-        btnPhotoSpaceMinus: document.getElementById('btnPhotoSpaceMinus'),
-        btnPhotoSpacePlus: document.getElementById('btnPhotoSpacePlus'),
+        photoSpaceMinus: document.getElementById('photoSpaceMinus'),
+        photoSpacePlus: document.getElementById('photoSpacePlus'),
         btnAutoFitPhotoSpace: document.getElementById('btnAutoFitPhotoSpace'),
         btnAutofitPhotoNow: document.getElementById('btnAutofitPhotoNow'),
+        btnSaveQuick: document.getElementById('btnSaveQuick'),
+        btnSaveToolbar: document.getElementById('btnSaveToolbar'),
+        btnExportBackup: document.getElementById('btnExportBackup'),
+        btnImportBackup: document.getElementById('btnImportBackup'),
+        backupFileInput: document.getElementById('backupFileInput'),
+        lastSavedStatus: document.getElementById('lastSavedStatus'),
         hmNameInput: document.getElementById('hmNameInput'),
-        badgeImg: document.getElementById('badgeImg'),
-        badgeFallback: document.getElementById('badgeFallback'),
-        headerEmblem: document.getElementById('headerEmblem'),
-        signImgWrap: document.getElementById('signImgWrap'),
-        signImg: document.getElementById('signImg'),
-        sheetStage: document.getElementById('sheetStage'),
-        sheetScaleBox: document.getElementById('sheetScaleBox'),
-        sheet: document.getElementById('letterSheet'),
-        photoGalleryWrap: document.getElementById('photoGalleryWrap'),
-        photoGrid: document.getElementById('photoGrid'),
-        signSection: document.getElementById('signSection'),
-        signDragHandle: document.getElementById('signDragHandle'),
         emblemInput: document.getElementById('emblemInput'),
         signInput: document.getElementById('signInput'),
         photoInput: document.getElementById('photoInput'),
@@ -1156,42 +1247,155 @@
         printFrameHost: document.getElementById('printFrameHost')
       };
 
-      const FIELD_IDS = Object.keys(DEFAULT_STATE.fields);
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return structuredClone(DEFAULT_STATE);
-          const parsed = JSON.parse(raw);
-          return {
-            ...structuredClone(DEFAULT_STATE),
-            ...parsed,
-            toggles: { ...DEFAULT_STATE.toggles, ...(parsed.toggles || {}) },
-            fields: { ...DEFAULT_STATE.fields, ...(parsed.fields || {}) },
-            photos: Array.from({ length: MAX_PHOTOS }, (_, i) => ({
-              src: (parsed.photos && parsed.photos[i] && parsed.photos[i].src) || '',
-              caption: (parsed.photos && parsed.photos[i] && parsed.photos[i].caption) || ''
-            }))
-          };
-        } catch (_) {
-          return structuredClone(DEFAULT_STATE);
-        }
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (_) {
-          showToast('ಸಂಗ್ರಹಣೆ ಮಿತಿ ಮೀರಿದೆ (ಫೋಟೋ ಗಾತ್ರ ಕಡಿಮೆ ಮಾಡಿ).');
-        }
-      }
-
-      function showToast(msg) {
+      function showToast(msg, duration) {
         if (!els.toast) return;
         els.toast.textContent = msg;
         els.toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2800);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), duration || 3000);
+      }
+
+      function formatTimeHHMMSS(isoOrDate) {
+        const d = isoOrDate instanceof Date ? isoOrDate : new Date(isoOrDate);
+        if (Number.isNaN(d.getTime())) return '';
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        const ss = String(d.getSeconds()).padStart(2, '0');
+        return `${hh}:${mm}:${ss}`;
+      }
+
+      function updateLastSavedUI() {
+        if (!els.lastSavedStatus) return;
+        const formatted = state.lastSaved ? formatTimeHHMMSS(state.lastSaved) : '';
+        els.lastSavedStatus.textContent = formatted
+          ? `ಕೊನೆಯದಾಗಿ ಉಳಿಸಿದ್ದು: ${formatted}`
+          : 'ಕೊನೆಯದಾಗಿ ಉಳಿಸಿದ್ದು: —';
+      }
+
+      function saveState(showConfirmToast) {
+        const nowIso = new Date().toISOString();
+        state.lastSaved = nowIso;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          updateLastSavedUI();
+          if (showConfirmToast) {
+            showToast(`ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ! (${formatTimeHHMMSS(nowIso)})`);
+          }
+          return true;
+        } catch (err) {
+          const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014);
+          if (isQuota) {
+            showToast('ಬ್ರೌಸರ್ ಸಂಗ್ರಹಣೆ ತುಂಬಿದೆ! ದಯವಿಟ್ಟು 📥 ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಫೋಟೋಗಳನ್ನು ಕಡಿಮೆ ಮಾಡಿ.', 4800);
+          } else {
+            showToast('ಉಳಿಸುವಲ್ಲಿ ದೋಷ ಉಂಟಾಗಿದೆ. 📥 ಬ್ಯಾಕಪ್ ಬಳಸಿ.', 4000);
+          }
+          return false;
+        }
+      }
+
+      function scheduleAutoSave() {
+        clearTimeout(autoSaveTimer);
+        autoSaveTimer = setTimeout(() => {
+          readFieldsFromDom();
+          saveState(false);
+        }, 450);
+      }
+
+      function manualSave() {
+        clearTimeout(autoSaveTimer);
+        readFieldsFromDom();
+        saveState(true);
+      }
+
+      function exportBackupJson() {
+        readFieldsFromDom();
+        state.lastSaved = new Date().toISOString();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+        updateLastSavedUI();
+
+        try {
+          const ref = (state.fields.refNoVal || 'letterpad').replace(/[^a-zA-Z0-9_-]+/g, '_');
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `GHPS_Karlakoppa_${ref}_backup.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showToast('📥 ಬ್ಯಾಕಪ್ JSON ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!');
+        } catch (_) {
+          showToast('ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.');
+        }
+      }
+
+      function importBackupJson(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            state = normalizeState(parsed);
+            applyFieldsToDom();
+            applyImages();
+            applyStylesAndToggles();
+            renderPhotos();
+            updateSheetScale();
+            saveState(false);
+            showToast('📤 ಬ್ಯಾಕಪ್ ಫೈಲ್ ಯಶಸ್ವಿಯಾಗಿ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ!');
+          } catch (_) {
+            showToast('ಅಮಾನ್ಯ JSON ಬ್ಯಾಕಪ್ ಫೈಲ್.');
+          }
+        };
+        reader.onerror = () => showToast('ಫೈಲ್ ಓದುವಲ್ಲಿ ದೋಷ ಉಂಟಾಗಿದೆ.');
+        reader.readAsText(file);
+      }
+
+      /**
+       * Compress uploaded images via offscreen canvas so base64 data fits
+       * comfortably in localStorage and prints crisply on A4.
+       */
+      function compressImageFile(file, opts, cb) {
+        if (!file) return;
+        const maxWidth = (opts && opts.maxWidth) || 1000;
+        const quality = (opts && typeof opts.quality === 'number') ? opts.quality : 0.78;
+        const keepPng = !!(opts && opts.keepPng);
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+              const targetW = Math.max(1, Math.round(img.width * scale));
+              const targetH = Math.max(1, Math.round(img.height * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = targetW;
+              canvas.height = targetH;
+              const ctx = canvas.getContext('2d');
+              if (!keepPng) {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, targetW, targetH);
+              }
+              ctx.drawImage(img, 0, 0, targetW, targetH);
+              const outMime = keepPng ? 'image/png' : 'image/jpeg';
+              const compressed = keepPng
+                ? canvas.toDataURL('image/png')
+                : canvas.toDataURL(outMime, quality);
+              cb(compressed);
+            } catch (_) {
+              cb(dataUrl);
+            }
+          };
+          img.onerror = () => cb(dataUrl);
+          img.src = dataUrl;
+        };
+        reader.onerror = () => showToast('ಚಿತ್ರವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.');
+        reader.readAsDataURL(file);
       }
 
       function applyFieldsToDom() {
@@ -1263,9 +1467,10 @@
         els.themeSelect.value = state.theme || 'classic';
         els.marginSelect.value = state.margin || 'normal';
         els.photoSlotCount.value = String(state.photoSlotCount || 4);
+        els.photoColsSelect.value = String(state.photoCols === 1 ? 1 : 2);
 
-        const spaceOption = Array.from(els.photoSpaceSelect.options).find((o) => Number(o.value) === photoSpace);
-        if (spaceOption) {
+        const matchingOpt = Array.from(els.photoSpaceSelect.options).find((o) => Number(o.value) === photoSpace);
+        if (matchingOpt) {
           els.photoSpaceSelect.value = String(photoSpace);
         }
 
@@ -1309,14 +1514,17 @@
       }
 
       /**
-       * Auto-fits photo gallery height and reserves --photo-bottom-space below photos
-       * on a single A4 page, clamping/moving the signature block into that reserved gap
-       * if it would overlap the photos or footer.
+       * Computes density class, reserves --photo-bottom-space below photos,
+       * adjusts photo max-height/aspect to keep everything on 1 A4 page,
+       * and clamps the movable signature block above the footer.
        */
       function autoFitPhotosAndReserveSpace(shouldToast) {
         const count = Math.min(MAX_PHOTOS, Math.max(2, Number(state.photoSlotCount) || 4));
         const hasAnyPhoto = state.photos.slice(0, count).some((p) => !!p.src);
         const galleryVisible = state.toggles.activities && (hasAnyPhoto || state.showEmptySlots);
+
+        els.sheet.classList.remove('photo-density-2', 'photo-density-4', 'photo-density-6', 'photo-density-8');
+        els.sheet.classList.add(`photo-density-${count}`);
 
         const baseMaxHMap = { 2: 158, 4: 142, 6: 118, 8: 96 };
         const baseAspectMap = { 2: '16 / 9.2', 4: '16 / 8.4', 6: '16 / 7.2', 8: '16 / 6.2' };
@@ -1329,44 +1537,46 @@
         els.sheet.style.setProperty('--photo-aspect', aspect);
 
         if (galleryVisible && (state.autoFitPhotoSpace || shouldToast)) {
+          const sheetW = Math.max(1, els.sheet.offsetWidth);
+          const sheetH = Math.max(1, els.sheet.offsetHeight || 1122);
           const sheetRect = els.sheet.getBoundingClientRect();
-          const scale = sheetRect.width / Math.max(1, els.sheet.offsetWidth);
-          const targetH = els.sheet.clientHeight || 1122;
-          const footerRect = els.sheet.querySelector('.letter-footer')?.getBoundingClientRect();
-          const footerTop = footerRect ? (footerRect.top - sheetRect.top) / scale : targetH - 42;
-          const galleryRect = els.photoGalleryWrap.getBoundingClientRect();
-          const galleryBottom = (galleryRect.bottom - sheetRect.top) / scale;
+          const scale = sheetRect.width > 0 ? (sheetRect.width / sheetW) : 1;
+
+          const footerEl = els.sheet.querySelector('.letter-footer');
+          const footerTop = footerEl
+            ? (footerEl.getBoundingClientRect().top - sheetRect.top) / scale
+            : sheetH - 42;
+          const galleryBottom = (els.photoGalleryWrap.getBoundingClientRect().bottom - sheetRect.top) / scale;
 
           const desiredBottom = footerTop - reservedSpace;
           const overflow = galleryBottom - desiredBottom;
 
           if (overflow > 0) {
-            const rows = Math.ceil(Math.min(count, Math.max(1, state.photos.slice(0, count).filter((p) => p.src || state.showEmptySlots).length)) / 2);
-            const perRowReduction = Math.ceil(overflow / Math.max(1, rows)) + 6;
-            maxH = Math.max(58, maxH - perRowReduction);
+            const visibleCards = state.photos.slice(0, count).filter((p) => p.src || state.showEmptySlots).length;
+            const cols = state.photoCols === 1 ? 1 : 2;
+            const rows = Math.max(1, Math.ceil(Math.max(1, visibleCards) / cols));
+            const perRowReduction = Math.ceil(overflow / rows) + 6;
+            maxH = Math.max(54, maxH - perRowReduction);
             aspect = count >= 6 ? '16 / 5.4' : '16 / 6.6';
             els.sheet.style.setProperty('--photo-max-h', `${maxH}px`);
             els.sheet.style.setProperty('--photo-aspect', aspect);
           }
 
-          // Clamp / position signature block cleanly inside the reserved space below photos
           if (state.toggles.sign) {
-            const updatedGalleryRect = els.photoGalleryWrap.getBoundingClientRect();
-            const gBottom = (updatedGalleryRect.bottom - sheetRect.top) / scale;
+            const gBottom = (els.photoGalleryWrap.getBoundingClientRect().bottom - sheetRect.top) / scale;
             const signH = els.signSection.offsetHeight || 120;
             const currentTopPct = parseFloat(state.signY) || 78;
-            const currentTopPx = (currentTopPct / 100) * els.sheet.offsetHeight;
-            const minSafeTop = Math.min(
-              Math.max(40, gBottom - reservedSpace + 8),
-              Math.max(40, footerTop - signH - 8)
-            );
-            const overlapsGallery = currentTopPx < gBottom - 12 && currentTopPx + signH > gBottom - reservedSpace;
-            if (shouldToast || overlapsGallery) {
-              const clampedTop = Math.max(minSafeTop, Math.min(footerTop - signH - 6, gBottom - reservedSpace + 8));
-              const nextPct = Math.max(10, Math.min(86, (clampedTop / Math.max(1, els.sheet.offsetHeight)) * 100));
+            const currentTopPx = (currentTopPct / 100) * sheetH;
+            const safeTopCandidate = Math.max(40, gBottom - reservedSpace + 8);
+            const maxSafeTop = Math.max(40, footerTop - signH - 6);
+            const overlapsGallery = currentTopPx < gBottom - 10 && currentTopPx + signH > gBottom - reservedSpace;
+
+            if (shouldToast || overlapsGallery || currentTopPx > maxSafeTop) {
+              const clampedTop = Math.max(40, Math.min(maxSafeTop, safeTopCandidate));
+              const nextPct = Math.max(10, Math.min(86, (clampedTop / sheetH) * 100));
               state.signY = `${nextPct.toFixed(2)}%`;
               document.documentElement.style.setProperty('--sign-y', state.signY);
-              saveState();
+              saveState(false);
             }
           }
         }
@@ -1378,14 +1588,11 @@
 
       function renderPhotos() {
         const count = Math.min(MAX_PHOTOS, Math.max(2, Number(state.photoSlotCount) || 4));
-        els.sheet.classList.remove('photo-density-2', 'photo-density-4', 'photo-density-6', 'photo-density-8');
-        els.sheet.classList.add(`photo-density-${count}`);
-
         const hasAnyPhoto = state.photos.slice(0, count).some((p) => !!p.src);
         const autoFit = !!state.autoFitPhotoOnePage && state.toggles.activities && (hasAnyPhoto || state.showEmptySlots);
         els.sheet.classList.toggle('photo-one-page', autoFit);
 
-        els.photoGrid.classList.toggle('cols-1', count === 1);
+        els.photoGrid.classList.toggle('cols-1', state.photoCols === 1);
         els.photoGrid.innerHTML = '';
 
         for (let i = 0; i < MAX_PHOTOS; i++) {
@@ -1430,9 +1637,8 @@
               ev.stopPropagation();
               state.photos[i].src = '';
               state.photos[i].caption = '';
-              saveState();
+              saveState(false);
               renderPhotos();
-              autoFitPhotosAndReserveSpace(false);
               updateSheetScale();
             });
 
@@ -1458,7 +1664,7 @@
           caption.textContent = item.caption || '';
           caption.addEventListener('input', () => {
             state.photos[i].caption = caption.textContent;
-            saveState();
+            scheduleAutoSave();
           });
 
           card.appendChild(media);
@@ -1503,7 +1709,7 @@
         const styleText = document.getElementById('appStyles').textContent;
         const theme = state.theme || 'classic';
         const autoPrintScript = autoPrint
-          ? '<script>window.addEventListener("load",function(){setTimeout(function(){try{window.focus();window.print();}catch(_){}},220);});<\/script>'
+          ? '<script>window.addEventListener("load",function(){setTimeout(function(){try{window.focus();window.print();}catch(_){}},240);});<\/script>'
           : '';
 
         return `<!DOCTYPE html><html lang="kn"><head><meta charset="UTF-8" /><title>GHPS Karlakoppa Letterpad</title>
@@ -1533,7 +1739,7 @@ ${autoPrintScript}</body></html>`;
               } catch (_) {
                 openStandalonePrintTab();
               }
-            }, 220);
+            }, 240);
           };
           frame.onload = runPrint;
           if ('srcdoc' in frame) {
@@ -1577,17 +1783,18 @@ ${autoPrintScript}</body></html>`;
           if (state.directPrintMode && isSandboxedFrame()) {
             printViaIframeFallback();
             setTimeout(cleanup, 1200);
+            showToast(modeLabel || 'ಮುದ್ರಣ ಸಂವಾದ ತೆರೆಯಲಾಗಿದೆ.');
             return;
           }
           window.print();
           setTimeout(cleanup, 1200);
+          showToast(modeLabel || 'ಮುದ್ರಣ ಸಂವಾದ ತೆರೆಯಲಾಗಿದೆ.');
         } catch (_) {
           cleanup();
           if (!printViaIframeFallback()) {
             openStandalonePrintTab();
           }
         }
-        showToast(modeLabel || 'ಮುದ್ರಣ ಸಂವಾದ ತೆರೆಯಲಾಗಿದೆ.');
       }
 
       function openStandalonePrintTab() {
@@ -1692,26 +1899,27 @@ ${autoPrintScript}</body></html>`;
           els.signSection.classList.add('is-dragging');
           const rect = els.signSection.getBoundingClientRect();
           const sheetRect = els.sheet.getBoundingClientRect();
-          origLeft = rect.left - sheetRect.left;
-          origTop = rect.top - sheetRect.top;
+          const scale = sheetRect.width > 0 ? (sheetRect.width / Math.max(1, els.sheet.offsetWidth)) : 1;
+          origLeft = (rect.left - sheetRect.left) / scale;
+          origTop = (rect.top - sheetRect.top) / scale;
           startX = e.clientX;
           startY = e.clientY;
-          els.signSection.setPointerCapture(e.pointerId);
+          try { els.signSection.setPointerCapture(e.pointerId); } catch (_) {}
           e.preventDefault();
         };
 
         const onPointerMove = (e) => {
           if (!dragging) return;
           const sheetRect = els.sheet.getBoundingClientRect();
-          const scale = sheetRect.width / Math.max(1, els.sheet.offsetWidth);
+          const scale = sheetRect.width > 0 ? (sheetRect.width / Math.max(1, els.sheet.offsetWidth)) : 1;
           const dx = (e.clientX - startX) / scale;
           const dy = (e.clientY - startY) / scale;
           const maxX = Math.max(0, els.sheet.offsetWidth - els.signSection.offsetWidth);
           const maxY = Math.max(0, els.sheet.offsetHeight - els.signSection.offsetHeight);
           const nextX = Math.max(0, Math.min(maxX, origLeft + dx));
           const nextY = Math.max(0, Math.min(maxY, origTop + dy));
-          const pctX = ((nextX / els.sheet.offsetWidth) * 100).toFixed(2) + '%';
-          const pctY = ((nextY / els.sheet.offsetHeight) * 100).toFixed(2) + '%';
+          const pctX = ((nextX / Math.max(1, els.sheet.offsetWidth)) * 100).toFixed(2) + '%';
+          const pctY = ((nextY / Math.max(1, els.sheet.offsetHeight)) * 100).toFixed(2) + '%';
           state.signX = pctX;
           state.signY = pctY;
           document.documentElement.style.setProperty('--sign-x', pctX);
@@ -1723,7 +1931,7 @@ ${autoPrintScript}</body></html>`;
           dragging = false;
           els.signSection.classList.remove('is-dragging');
           try { els.signSection.releasePointerCapture(e.pointerId); } catch (_) {}
-          saveState();
+          saveState(false);
         };
 
         els.signDragHandle.addEventListener('pointerdown', onPointerDown);
@@ -1733,16 +1941,22 @@ ${autoPrintScript}</body></html>`;
         els.signSection.addEventListener('pointercancel', onPointerUp);
       }
 
-      function readImageFile(file, cb) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => cb(String(reader.result || ''));
-        reader.readAsDataURL(file);
-      }
-
       function bindEvents() {
         document.getElementById('btnDirectPrint').addEventListener('click', () => executePrint('ನೇರ A4 ಮುದ್ರಣ ಆರಂಭವಾಗಿದೆ.'));
         document.getElementById('btnPrintNow').addEventListener('click', () => executePrint('ಮುದ್ರಣ ಸಂವಾದ ತೆರೆಯಲಾಗಿದೆ.'));
+
+        els.btnSaveQuick.addEventListener('click', manualSave);
+        els.btnSaveToolbar.addEventListener('click', manualSave);
+        els.btnExportBackup.addEventListener('click', exportBackupJson);
+        els.btnImportBackup.addEventListener('click', () => {
+          els.backupFileInput.value = '';
+          els.backupFileInput.click();
+        });
+        els.backupFileInput.addEventListener('change', () => {
+          const f = els.backupFileInput.files && els.backupFileInput.files[0];
+          importBackupJson(f);
+        });
+
         document.getElementById('btnOpenPreview').addEventListener('click', openPreviewModal);
         document.getElementById('btnClosePreview').addEventListener('click', closePreviewModal);
         document.getElementById('btnPreviewPrint').addEventListener('click', () => executePrint('ಮುದ್ರಣ ಸಂವಾದ ತೆರೆಯಲಾಗಿದೆ.'));
@@ -1766,7 +1980,7 @@ ${autoPrintScript}</body></html>`;
 
         els.btnToggleToolbar.addEventListener('click', () => {
           state.toolbarCollapsed = !state.toolbarCollapsed;
-          saveState();
+          saveState(false);
           applyStylesAndToggles();
           updateSheetScale();
         });
@@ -1788,7 +2002,7 @@ ${autoPrintScript}</body></html>`;
             state.fields.letterBody = DEFAULT_STATE.fields.letterBody;
             applyFieldsToDom();
           }
-          saveState();
+          saveState(false);
           applyStylesAndToggles();
           renderPhotos();
           updateSheetScale();
@@ -1796,111 +2010,154 @@ ${autoPrintScript}</body></html>`;
 
         els.fontSelect.addEventListener('change', () => {
           state.font = els.fontSelect.value;
-          saveState(); applyStylesAndToggles(); updateSheetScale();
+          saveState(false);
+          applyStylesAndToggles();
+          updateSheetScale();
         });
 
         els.themeSelect.addEventListener('change', () => {
           state.theme = els.themeSelect.value;
-          saveState(); applyStylesAndToggles();
+          saveState(false);
+          applyStylesAndToggles();
         });
 
         els.marginSelect.addEventListener('change', () => {
           state.margin = els.marginSelect.value;
-          saveState(); applyStylesAndToggles(); autoFitPhotosAndReserveSpace(false); updateSheetScale();
+          saveState(false);
+          applyStylesAndToggles();
+          autoFitPhotosAndReserveSpace(false);
+          updateSheetScale();
         });
 
         els.englishNameCheck.addEventListener('change', () => {
           state.toggles.english = !!els.englishNameCheck.checked;
-          saveState(); applyStylesAndToggles();
+          saveState(false);
+          applyStylesAndToggles();
         });
 
         document.querySelectorAll('[data-toggle]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const key = btn.getAttribute('data-toggle');
             state.toggles[key] = !state.toggles[key];
-            saveState(); applyStylesAndToggles(); renderPhotos(); updateSheetScale();
+            saveState(false);
+            applyStylesAndToggles();
+            renderPhotos();
+            updateSheetScale();
           });
         });
 
         els.directPrintModeCheck.addEventListener('change', () => {
           state.directPrintMode = !!els.directPrintModeCheck.checked;
-          saveState();
+          saveState(false);
           showToast(state.directPrintMode ? 'ನೇರ ಮುದ್ರಣ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ.' : 'ಸಾಮಾನ್ಯ ಮುದ್ರಣ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ.');
         });
 
         document.getElementById('titleMinus').addEventListener('click', () => {
           state.titleSize = Math.max(22, state.titleSize - 2);
-          saveState(); applyStylesAndToggles(); updateSheetScale();
+          saveState(false); applyStylesAndToggles(); updateSheetScale();
         });
         document.getElementById('titlePlus').addEventListener('click', () => {
           state.titleSize = Math.min(52, state.titleSize + 2);
-          saveState(); applyStylesAndToggles(); updateSheetScale();
+          saveState(false); applyStylesAndToggles(); updateSheetScale();
         });
         document.getElementById('enTitleMinus').addEventListener('click', () => {
           state.enTitleSize = Math.max(14, state.enTitleSize - 1);
-          saveState(); applyStylesAndToggles(); updateSheetScale();
+          saveState(false); applyStylesAndToggles(); updateSheetScale();
         });
         document.getElementById('enTitlePlus').addEventListener('click', () => {
           state.enTitleSize = Math.min(32, state.enTitleSize + 1);
-          saveState(); applyStylesAndToggles(); updateSheetScale();
+          saveState(false); applyStylesAndToggles(); updateSheetScale();
         });
         document.getElementById('bodyMinus').addEventListener('click', () => {
           state.bodySize = Math.max(11, state.bodySize - 1);
-          saveState(); applyStylesAndToggles(); updateSheetScale();
+          saveState(false); applyStylesAndToggles(); updateSheetScale();
         });
         document.getElementById('bodyPlus').addEventListener('click', () => {
           state.bodySize = Math.min(22, state.bodySize + 1);
-          saveState(); applyStylesAndToggles(); updateSheetScale();
+          saveState(false); applyStylesAndToggles(); updateSheetScale();
         });
 
         els.btnFitOnePage.addEventListener('click', () => {
           state.fitOnePage = !state.fitOnePage;
-          saveState(); applyStylesAndToggles(); updateSheetScale();
+          saveState(false); applyStylesAndToggles(); updateSheetScale();
         });
         els.btnAutoFitPhotoOnePage.addEventListener('click', () => {
           state.autoFitPhotoOnePage = !state.autoFitPhotoOnePage;
-          saveState(); applyStylesAndToggles(); renderPhotos(); updateSheetScale();
+          saveState(false); applyStylesAndToggles(); renderPhotos(); updateSheetScale();
         });
 
         els.hmNameInput.addEventListener('input', () => {
           const val = els.hmNameInput.value.trim();
           state.fields.signName = val ? `(${val})` : '(ಶ್ರೀ/ಶ್ರೀಮತಿ ಮುಖ್ಯಗುರುಗಳು)';
           document.getElementById('signName').textContent = state.fields.signName;
-          saveState();
+          scheduleAutoSave();
         });
 
-        document.getElementById('btnUploadEmblem').addEventListener('click', () => { els.emblemInput.value = ''; els.emblemInput.click(); });
-        document.getElementById('btnClearEmblem').addEventListener('click', () => { state.emblemData = ''; saveState(); applyImages(); });
+        document.getElementById('btnUploadEmblem').addEventListener('click', () => {
+          els.emblemInput.value = '';
+          els.emblemInput.click();
+        });
+        document.getElementById('btnClearEmblem').addEventListener('click', () => {
+          state.emblemData = '';
+          saveState(false);
+          applyImages();
+        });
         els.emblemInput.addEventListener('change', () => {
           const f = els.emblemInput.files && els.emblemInput.files[0];
-          readImageFile(f, (data) => { state.emblemData = data; saveState(); applyImages(); });
+          compressImageFile(f, { maxWidth: 420, keepPng: true }, (data) => {
+            state.emblemData = data;
+            saveState(false);
+            applyImages();
+            showToast('ಲಾಂಛನ ಸೇರಿಸಲಾಗಿದೆ.');
+          });
         });
 
-        document.getElementById('btnUploadSign').addEventListener('click', () => { els.signInput.value = ''; els.signInput.click(); });
-        document.getElementById('btnClearSign').addEventListener('click', () => { state.signData = ''; saveState(); applyImages(); });
+        document.getElementById('btnUploadSign').addEventListener('click', () => {
+          els.signInput.value = '';
+          els.signInput.click();
+        });
+        document.getElementById('btnClearSign').addEventListener('click', () => {
+          state.signData = '';
+          saveState(false);
+          applyImages();
+        });
         els.signInput.addEventListener('change', () => {
           const f = els.signInput.files && els.signInput.files[0];
-          readImageFile(f, (data) => { state.signData = data; saveState(); applyImages(); });
+          compressImageFile(f, { maxWidth: 600, keepPng: true }, (data) => {
+            state.signData = data;
+            saveState(false);
+            applyImages();
+            showToast('ಸಹಿ ಚಿತ್ರ ಸೇರಿಸಲಾಗಿದೆ.');
+          });
         });
 
         document.getElementById('btnSignMinus').addEventListener('click', () => {
           state.signSize = Math.max(24, state.signSize - 6);
-          saveState(); applyStylesAndToggles();
+          saveState(false); applyStylesAndToggles();
         });
         document.getElementById('btnSignPlus').addEventListener('click', () => {
           state.signSize = Math.min(110, state.signSize + 6);
-          saveState(); applyStylesAndToggles();
+          saveState(false); applyStylesAndToggles();
         });
         document.getElementById('btnResetSignPos').addEventListener('click', () => {
           state.signX = '62%';
           state.signY = '78%';
-          saveState(); applyStylesAndToggles();
+          saveState(false); applyStylesAndToggles();
           showToast('ಸಹಿ ಸ್ಥಳ ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
         });
 
         els.photoSlotCount.addEventListener('change', () => {
           state.photoSlotCount = Number(els.photoSlotCount.value) || 4;
-          saveState(); renderPhotos(); updateSheetScale();
+          saveState(false);
+          renderPhotos();
+          updateSheetScale();
+        });
+
+        els.photoColsSelect.addEventListener('change', () => {
+          state.photoCols = Number(els.photoColsSelect.value) === 1 ? 1 : 2;
+          saveState(false);
+          renderPhotos();
+          updateSheetScale();
         });
 
         document.getElementById('btnAddPhoto').addEventListener('click', () => {
@@ -1918,26 +2175,33 @@ ${autoPrintScript}</body></html>`;
           files.forEach((file) => {
             if (slot >= MAX_PHOTOS) return;
             const currentSlot = slot++;
-            readImageFile(file, (data) => {
+            compressImageFile(file, { maxWidth: 1000, quality: 0.78, keepPng: false }, (data) => {
               state.photos[currentSlot].src = data;
-              saveState(); renderPhotos(); updateSheetScale();
+              saveState(false);
+              renderPhotos();
+              updateSheetScale();
             });
           });
         });
 
         els.btnToggleEmptySlots.addEventListener('click', () => {
           state.showEmptySlots = !state.showEmptySlots;
-          saveState(); applyStylesAndToggles(); renderPhotos(); updateSheetScale();
+          saveState(false);
+          applyStylesAndToggles();
+          renderPhotos();
+          updateSheetScale();
         });
 
         els.btnTogglePhotoFit.addEventListener('click', () => {
           state.photoFitContain = !state.photoFitContain;
-          saveState(); applyStylesAndToggles(); renderPhotos();
+          saveState(false);
+          applyStylesAndToggles();
+          renderPhotos();
         });
 
         function setPhotoBottomSpace(nextSpace) {
           state.photoBottomSpace = Math.max(0, Math.min(260, Number(nextSpace) || 0));
-          saveState();
+          saveState(false);
           applyStylesAndToggles();
           autoFitPhotosAndReserveSpace(false);
           updateSheetScale();
@@ -1945,12 +2209,12 @@ ${autoPrintScript}</body></html>`;
         }
 
         els.photoSpaceSelect.addEventListener('change', () => setPhotoBottomSpace(els.photoSpaceSelect.value));
-        els.btnPhotoSpaceMinus.addEventListener('click', () => setPhotoBottomSpace((Number(state.photoBottomSpace) || 64) - 16));
-        els.btnPhotoSpacePlus.addEventListener('click', () => setPhotoBottomSpace((Number(state.photoBottomSpace) || 64) + 16));
+        els.photoSpaceMinus.addEventListener('click', () => setPhotoBottomSpace((Number(state.photoBottomSpace) || 64) - 16));
+        els.photoSpacePlus.addEventListener('click', () => setPhotoBottomSpace((Number(state.photoBottomSpace) || 64) + 16));
 
         els.btnAutoFitPhotoSpace.addEventListener('click', () => {
           state.autoFitPhotoSpace = !state.autoFitPhotoSpace;
-          saveState();
+          saveState(false);
           applyStylesAndToggles();
           autoFitPhotosAndReserveSpace(true);
           updateSheetScale();
@@ -1962,12 +2226,13 @@ ${autoPrintScript}</body></html>`;
         });
 
         document.getElementById('btnResetAll').addEventListener('click', () => {
-          localStorage.removeItem(STORAGE_KEY);
-          state = structuredClone(DEFAULT_STATE);
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          state = cloneDefault();
           applyFieldsToDom();
           applyImages();
           applyStylesAndToggles();
           renderPhotos();
+          updateLastSavedUI();
           updateSheetScale();
           showToast('ಎಲ್ಲಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮರುಹೊಂದಿಸಲಾಗಿದೆ.');
         });
@@ -1981,7 +2246,7 @@ ${autoPrintScript}</body></html>`;
               const clean = el.textContent.replace(/^\(|\)$/g, '').trim();
               els.hmNameInput.value = clean === 'ಶ್ರೀ/ಶ್ರೀಮತಿ ಮುಖ್ಯಗುರುಗಳು' ? '' : clean;
             }
-            saveState();
+            scheduleAutoSave();
             updateSheetScale();
           });
         });
@@ -2005,9 +2270,9 @@ ${autoPrintScript}</body></html>`;
       renderPhotos();
       initSignatureDrag();
       bindEvents();
+      updateLastSavedUI();
       updateSheetScale();
     })();
   </script>
 </body>
 </html>
-```
